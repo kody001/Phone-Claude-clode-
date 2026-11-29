@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia Thumbnails</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root { --bg: #f4f4f5; }
+  body { margin: 0; background: var(--bg); }
+  canvas { display: block; width: 1280px; height: 720px; background: #fff; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="icons.js"></script>
+<script>
+(async function () {
+  const cv = document.getElementById('c'); const ctx = cv.getContext('2d');
+  await E.loadImages([
+    ['m_head', '../assets/rig_head.png'], ['m_torso', '../assets/rig_torso.png'],
+    ['m_brow_l', '../assets/rig_brow_l.png'], ['m_brow_r', '../assets/rig_brow_r.png'],
+    ['m_eye_l', '../assets/rig_eye_l.png'], ['m_eye_r', '../assets/rig_eye_r.png'], ['m_mouth', '../assets/rig_mouth.png']
+  ]);
+  const fams = ["400 40px 'Patrick Hand'", "400 40px 'Gochi Hand'", "700 40px 'Kalam'", "900 40px 'Merriweather'", "700 40px 'Merriweather'", "400 40px 'Inter'", "800 40px 'Inter'"];
+  await Promise.all(fams.map(f => document.fonts.load(f)));
+  const C = E.C, I = E.icon, INK = E.INK;
+  ctx.imageSmoothingQuality = 'high';
+
+  // ---- shared pieces in the style of the reference thumbnails ----
+  const card = () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1280, 720); };
+  const grid = (x, y, w, h, n) => { ctx.strokeStyle = '#ececf0'; ctx.lineWidth = 2; for (let i = 0; i <= n; i++) { const gy = y + h * i / n; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + w, gy); ctx.stroke(); } };
+  const axisLabels = (labels, x, y, w) => labels.forEach((l, i) => E.txt(ctx, l, x + w * i / (labels.length - 1), y, { f: 'sans', sz: 22, wt: 600, c: '#52525b' }));
+  const priceLine = (pts, col, lw) => { ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = col; ctx.lineWidth = lw || 6; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); };
+  // stock-like random walk that still lands exactly on the end point
+  const rnd = (i, seed) => { let h = Math.imul(i ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(seed + 1, 0xc2b2ae35); h ^= h >>> 13; h = Math.imul(h, 0x27d4eb2d); h ^= h >>> 15; return (h >>> 0) / 4294967296; };
+  const jag = (x0, y0, x1, y1, n, amp, seed) => { const raw = [0]; for (let i = 1; i <= n; i++) raw.push(raw[i - 1] + (rnd(i, seed) - 0.5) * amp); const out = []; for (let i = 0; i <= n; i++) { const t = i / n; out.push([x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + raw[i] - raw[n] * t]); } return out; };
+  const badge = (x, y, txt, up) => {
+    ctx.save(); ctx.font = "800 40px 'Inter'"; const w = ctx.measureText(txt).width + 78; const h = 66;
+    ctx.fillStyle = up ? '#dcfce7' : '#fde2e2'; ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill();
+    ctx.fillStyle = up ? '#15803d' : '#dc2626'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x + 62, y + h / 2 + 2);
+    // arrow
+    ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; const ax = x + 32, ay = y + h / 2;
+    ctx.beginPath(); if (up) { ctx.moveTo(ax, ay + 16); ctx.lineTo(ax, ay - 16); ctx.moveTo(ax - 11, ay - 5); ctx.lineTo(ax, ay - 16); ctx.lineTo(ax + 11, ay - 5); } else { ctx.moveTo(ax, ay - 16); ctx.lineTo(ax, ay + 16); ctx.moveTo(ax - 11, ay + 5); ctx.lineTo(ax, ay + 16); ctx.lineTo(ax + 11, ay + 5); } ctx.stroke(); ctx.restore();
+    return w;
+  };
+  const title = (s, x, y, sz) => { ctx.save(); ctx.font = `900 ${sz || 96}px 'Merriweather'`; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = '#fff'; ctx.strokeText(s, x, y); ctx.fillStyle = '#111'; ctx.fillText(s, x, y); ctx.restore(); };
+  const redArrow = (a, b, bend, w) => E.arrow(ctx, a, b, { c: '#e11d2e', w: w || 11, bend: bend || 0, head: 42 });
+  // tears drawn over the mascot's cheeks (an overlay; the character art itself is untouched)
+  const tears = (x, y, s, len) => {
+    const eyes = [[659, 290], [734, 290]];
+    ctx.save(); ctx.globalAlpha = 0.88;
+    for (const [ex, ey] of eyes) {
+      const px = x + (ex - 697) * s, py = y + (ey - 767) * s;
+      const g = ctx.createLinearGradient(px, py, px, py + len * s);
+      g.addColorStop(0, '#7dd3fc'); g.addColorStop(1, '#38bdf8');
+      ctx.fillStyle = g; ctx.strokeStyle = '#0c6fb0'; ctx.lineWidth = 2.5 * s;
+      ctx.beginPath(); ctx.moveTo(px - 9 * s, py); ctx.bezierCurveTo(px - 12 * s, py + len * s * 0.5, px - 6 * s, py + len * s, px, py + len * s); ctx.bezierCurveTo(px + 6 * s, py + len * s, px + 12 * s, py + len * s * 0.5, px + 9 * s, py); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  };
+  const mascot = (x, y, s, exp, pose, extra) => E.mascot(ctx, x, y, s, Object.assign({ exp, pose, talk: false, idleArms: false, ph: 0 }, extra || {}), 1.0);
+  const chipLogo = (x, y, s) => I.chip(ctx, x, y, s, { label: 'NVIDIA', lsz: 22 });
+
+  const THUMBS = {
+    // 1. The crash: $1T gone in 11 days
+    1: () => {
+      card();
+      grid(40, 170, 760, 470, 4);
+      const pts = jag(60, 215, 730, 610, 46, 46, 7);
+      priceLine(pts, '#e11d2e', 7);
+      axisLabels(['Nov 12', 'Nov 17', 'Nov 22'], 90, 672, 600);
+      redArrow([170, 250], [330, 400], -40); redArrow([400, 430], [560, 560], -40);
+      badge(40, 40, '$1T in 11 days', false);
+      title('It’s Over?', 470, 105, 88);
+      chipLogo(620, 330, 0.85);
+      I.flagCN(ctx, 330, 560, 0.55); E.cross(ctx, 330, 545, 48, { w: 10 });
+      mascot(1010, 1015, 1.36, 'shock', 'panic');
+      tears(1010, 1015, 1.36, 150);
+    },
+    // 2. The comeback: +31% in one day
+    2: () => {
+      card();
+      grid(40, 170, 760, 470, 4);
+      const down = jag(60, 250, 600, 610, 34, 44, 3); const up = [[600, 610], [618, 575], [632, 330], [650, 300], [668, 318], [690, 262], [712, 280], [740, 225]];
+      priceLine(down, '#e11d2e', 7); priceLine(up, '#16a34a', 9);
+      axisLabels(['Nov 12', 'Nov 17', 'Nov 23'], 90, 672, 600);
+      E.arrow(ctx, [480, 470], [600, 330], { c: '#16a34a', w: 11, bend: -50, head: 40 });
+      badge(40, 40, '31.48%', true);
+      title('He’s Back?!', 340, 105, 92);
+      E.cast(ctx, 'jensen', 330, 640, 0.95, { exp: 'happy', pose: 'cheer', talk: false }, 1.0);
+      mascot(1010, 1015, 1.36, 'surprised', 'cheer');
+    },
+    // 3. The real question: cheap stock or warning?
+    3: () => {
+      card();
+      badge(40, 40, '38%', false);
+      title('Too Cheap?', 300, 105, 92);
+      ctx.save(); ctx.translate(300, 410); ctx.rotate(-0.1);
+      ctx.fillStyle = '#fef08a'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(-200, -110); ctx.lineTo(150, -110); ctx.lineTo(240, 0); ctx.lineTo(150, 110); ctx.lineTo(-200, 110); ctx.closePath(); ctx.fill(); ctx.stroke();
+      E.circ(ctx, 150, 0, 18, { fill: '#fff', w: 6 });
+      E.txt(ctx, '12x', -30, -22, { f: 'marker', sz: 120, c: '#e11d2e' });
+      E.txt(ctx, 'earnings', -30, 66, { f: 'kalam', sz: 46, c: INK });
+      ctx.restore();
+      chipLogo(250, 610, 0.75);
+      I.warning(ctx, 680, 470, 1.25);
+      E.txt(ctx, 'or', 560, 600, { f: 'serif', sz: 64, wt: 900, c: '#111' });
+      redArrow([560, 230], [640, 340], 30, 10);
+      mascot(1010, 1015, 1.36, 'confused', 'scratch');
+      I.qmark(ctx, 1210, 200, 0.9);
+    }
+  };
+  window.drawThumb = (n) => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1280, 720); THUMBS[n](); return cv.toDataURL('image/png'); };
+  window.READY = true;
+  const n = +(new URLSearchParams(location.search).get('n') || 1); drawThumb(n);
+})();
+</script>
+</body>
+</html>
