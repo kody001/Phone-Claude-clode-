@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia Lost China AND Its CEO</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root { --bg: #111; --fg: #eee; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; }
+  #wrap { max-width: 1280px; margin: 0 auto; padding: 16px; }
+  canvas { width: 100%; height: auto; display: block; background: #fff; }
+  .bar { display: flex; gap: 12px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  input[type=range] { flex: 1; min-width: 200px; }
+  body.render #ui { display: none; }
+  body.render #wrap { padding: 0; max-width: none; }
+  body.render canvas { width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <div id="ui" class="bar">
+    <button id="play">Play</button>
+    <input id="seek" type="range" min="0" max="970" step="0.01" value="0">
+    <span id="tc">0:00</span>
+  </div>
+  <audio id="vo" src="../assets/voiceover.mp3" preload="auto"></audio>
+</div>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="icons.js"></script>
+<script src="kit.js"></script>
+<script src="scenes1.js"></script>
+<script src="scenes2.js"></script>
+<script src="scenes3.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  if (params.has('render')) document.body.classList.add('render');
+  const cv = document.getElementById('c'); const ctx = cv.getContext('2d');
+  await E.loadImages([
+    ['m_head', '../assets/rig_head.png'], ['m_torso', '../assets/rig_torso.png'],
+    ['m_brow_l', '../assets/rig_brow_l.png'], ['m_brow_r', '../assets/rig_brow_r.png'],
+    ['m_eye_l', '../assets/rig_eye_l.png'], ['m_eye_r', '../assets/rig_eye_r.png'], ['m_mouth', '../assets/rig_mouth.png']
+  ]);
+  const fams = ["400 40px 'Patrick Hand'", "400 40px 'Gochi Hand'", "700 40px 'Kalam'", "900 40px 'Merriweather'", "700 40px 'Merriweather'", "400 40px 'Inter'", "600 40px 'Inter'", "800 40px 'Inter'", "800 40px 'Poppins'", "700 40px 'Poppins'"];
+  await Promise.all(fams.map(f => document.fonts.load(f)));
+  await document.fonts.ready;
+  window.renderAt = (t) => { E.render(ctx, t); };
+  window.grab = (t, q) => { E.render(ctx, t); return cv.toDataURL('image/jpeg', q || 0.93); };
+  window.READY = true;
+  if (params.has('render')) return;
+  // simple preview player synced to the voiceover
+  const vo = document.getElementById('vo'), seek = document.getElementById('seek'), tc = document.getElementById('tc'), play = document.getElementById('play');
+  seek.max = E.total;
+  play.onclick = () => { if (vo.paused) { vo.play(); play.textContent = 'Pause'; } else { vo.pause(); play.textContent = 'Play'; } };
+  seek.oninput = () => { vo.currentTime = +seek.value; };
+  const loop = () => { const t = vo.currentTime; E.render(ctx, t); seek.value = t; tc.textContent = Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); requestAnimationFrame(loop); };
+  loop();
+})();
+</script>
+</body>
+</html>
