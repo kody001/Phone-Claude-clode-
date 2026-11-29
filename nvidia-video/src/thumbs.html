@@ -113,6 +113,79 @@
       I.qmark(ctx, 1210, 200, 0.9);
     }
   };
+
+  // ===== Style 2: clean data-chart thumbnails (serif headline, small chart title, red year labels) =====
+  const serif = (s, x, y, sz, col, al) => { ctx.save(); ctx.font = `900 ${sz}px 'Merriweather'`; ctx.textBaseline = 'middle'; ctx.textAlign = al || 'left'; ctx.fillStyle = col || '#111'; ctx.fillText(s, x, y); ctx.restore(); };
+  const sans = (s, x, y, sz, col, wt, al) => { ctx.save(); ctx.font = `${wt || 600} ${sz}px 'Inter'`; ctx.textBaseline = 'middle'; ctx.textAlign = al || 'left'; ctx.fillStyle = col || '#222'; ctx.fillText(s, x, y); ctx.restore(); };
+  const areaChart = (x, y, w, h, vals, o) => {
+    const n = vals.length, lo = o.min, hi = o.max; const P = vals.map((v, i) => [x + w * i / (n - 1), y + h * (1 - (v - lo) / (hi - lo))]);
+    ctx.strokeStyle = '#ececf0'; ctx.lineWidth = 2; for (let i = 0; i <= 4; i++) { const gy = y + h * i / 4; ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + w, gy); ctx.stroke(); }
+    if (o.ghost) { ctx.strokeStyle = '#c4c4cc'; ctx.lineWidth = 4; ctx.beginPath(); o.ghost.forEach((v, i) => { const px = x + w * i / (o.ghost.length - 1), py = y + h * (1 - (v - lo) / (hi - lo)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke(); }
+    if (o.fill !== false) { ctx.fillStyle = o.fillCol || 'rgba(239,68,68,0.28)'; ctx.beginPath(); ctx.moveTo(P[0][0], y + h); P.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(P[n - 1][0], y + h); ctx.closePath(); ctx.fill(); }
+    ctx.strokeStyle = o.col || '#e11d2e'; ctx.lineWidth = o.lw || 6; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke();
+    if (o.dot) { const e = P[n - 1]; ctx.fillStyle = o.col || '#e11d2e'; ctx.beginPath(); ctx.arc(e[0], e[1], 10, 0, 7); ctx.fill(); }
+    return P;
+  };
+  const walkVals = (a, b, n, vol, seed) => { const raw = [0]; for (let i = 1; i < n; i++) raw.push(raw[i - 1] + (rnd(i, seed) - 0.5) * vol); return raw.map((r, i) => a + (b - a) * i / (n - 1) + r - raw[n - 1] * i / (n - 1)); };
+  const newspaper = (x, y, s, head) => { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(-0.04);
+    E.shape(ctx, [[-230, -120], [0, -100], [230, -120], [230, 120], [0, 140], [-230, 120]], { fill: '#f5efe0', w: 7, seed: 3 });
+    E.line(ctx, [[0, -100], [0, 140]], { w: 5 });
+    E.txt(ctx, head, -112, -55, { f: 'marker', sz: 44, c: '#111', rot: -0.05 });
+    for (let i = 0; i < 4; i++) E.line(ctx, [[-200, -5 + i * 30], [-40, -5 + i * 30]], { w: 4, c: '#888' });
+    E.txt(ctx, 'NEWS', 115, -40, { f: 'marker', sz: 60, c: '#111', rot: -0.15 });
+    for (let i = 0; i < 4; i++) E.line(ctx, [[40, 20 + i * 28], [200, 10 + i * 28]], { w: 4, c: '#888' });
+    ctx.restore(); };
+  const hbar = (x, y, w, h, fill, label, val, valCol) => { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); ctx.strokeStyle = '#111'; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h); if (label) sans(label, x + 12, y + h / 2 + 1, 26, '#fff', 800); if (val) sans(val, x + w + 14, y + h / 2 + 1, 30, valCol || '#111', 800); };
+
+  Object.assign(THUMBS, {
+    // A. "Not Their Call." — bars like the GDP comparison thumbnail, gov building with eyes
+    4: () => {
+      card();
+      serif('2026', 50, 70, 40, '#111');
+      sans("Nvidia data center revenue vs. what's at risk", 52, 116, 22, '#555', 600);
+      hbar(50, 150, 640, 62, '#4b5563', 'Last quarter', '$107.6B');
+      sans('At risk next year (Jefferies est.)', 52, 262, 24, '#111', 700);
+      hbar(50, 285, 372, 62, '#e11d2e', 'At risk', '$44B–$62B', '#e11d2e');
+      sans('China DC revenue in guidance', 52, 398, 24, '#111', 700);
+      hbar(50, 421, 8, 62, '#e11d2e', '', '$0', '#e11d2e');
+      ctx.strokeStyle = '#ccc'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(50, 520); ctx.lineTo(700, 520); ctx.stroke();
+      ['$0', '$50B', '$100B'].forEach((l, i) => sans(l, 50 + i * 320, 545, 18, '#777', 600, 'center'));
+      serif('Not Their', 1235, 85, 76, '#111', 'right'); serif('Call.', 1235, 172, 76, '#111', 'right');
+      I.gov(ctx, 790, 610, 0.8, { eyes: true, look: 1 });
+      I.flagCN(ctx, 560, 620, 0.7, { face: true, look: 1 });
+      mascot(1090, 1000, 1.0, 'worried', 'idle');
+    },
+    // B. "Cheapest Since 2012." — falling valuation line with a red year label
+    5: () => {
+      card();
+      serif('Cheapest', 50, 80, 74, '#111'); serif('Since 2012.', 50, 165, 74, '#111');
+      sans('Nvidia Forward P/E Falls to a 14-Year Low', 560, 262, 24, '#222', 700);
+      const all = walkVals(32, 80, 12, 10, 11).concat([90], walkVals(84, 12, 17, 10, 5));
+      const X0 = 560, XW = 660, T0 = 2018.5, T1 = 2026.9, yr = v => X0 + XW * (v - T0) / (T1 - T0);
+      const P = areaChart(X0, 300, XW, 320, all, { min: 0, max: 100, dot: true });
+      const pk = P[12]; serif('Late 2021', pk[0] + 22, pk[1] + 6, 34, '#111'); sans('~90x', pk[0] + 22, pk[1] + 48, 30, '#111', 800);
+      serif('2026', 1160, 470, 46, '#e11d2e', 'center'); sans('12x', 1160, 520, 36, '#e11d2e', 800, 'center');
+      [2019, 2021, 2023, 2025].forEach(v => sans(String(v), yr(v), 650, 18, '#888', 600, 'center'));
+      E.cast(ctx, 'investor', 70, 700, 0.55, { exp: 'surprised', talk: false }, 1.0);
+      E.cast(ctx, 'investor2', 150, 712, 0.5, { exp: 'confused', talk: false }, 1.0);
+      mascot(330, 1010, 0.95, 'skeptic', 'shrug');
+    },
+    // C. "He's Back." — newspaper + market value chart, like the "Hiding The Truth" thumbnail
+    6: () => {
+      card();
+      serif('He’s Back.', 50, 95, 82, '#111');
+      sans('Nvidia Market Value: 11 Days of Chaos', 640, 230, 24, '#222', 700);
+      const down = walkVals(4.6, 3.0, 22, 0.18, 21); const vals = down.concat([3.95, 3.92, 3.98]);
+      const P = areaChart(640, 270, 580, 330, vals, { min: 2.6, max: 4.8, ghost: walkVals(4.3, 4.1, 25, 0.12, 4) });
+      const lo = P[21], up = P[22];
+      ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(lo[0], lo[1]); for (let i = 22; i < P.length; i++) ctx.lineTo(P[i][0], P[i][1]); ctx.stroke();
+      serif('-$1.16T', 860, 600, 40, '#e11d2e', 'center');
+      serif('+$952B', 1210, 315, 40, '#16a34a', 'right');
+      ['Nov 12', 'Nov 17', 'Nov 23'].forEach((l, i) => sans(l, 640 + i * 290, 650, 18, '#888', 600, 'center'));
+      mascot(330, 1000, 1.0, 'surprised', 'hold');
+      newspaper(330, 705, 0.9, 'CEO IS BACK');
+    }
+  });
   window.drawThumb = (n) => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, 1280, 720); THUMBS[n](); return cv.toDataURL('image/png'); };
   window.READY = true;
   const n = +(new URLSearchParams(location.search).get('n') || 1); drawThumb(n);

@@ -12,7 +12,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/pn
   await page.goto(`http://127.0.0.1:${srv.address().port}/src/thumbs.html`);
   await page.waitForFunction('window.READY === true');
   const out = path.join(ROOT, 'out/thumbs'); fs.mkdirSync(out, { recursive: true });
-  for (const n of [1, 2, 3]) {
+  for (const n of (process.argv[2] ? process.argv[2].split(',').map(Number) : [1, 2, 3])) {
     const url = await page.evaluate(n => drawThumb(n), n);
     const png = path.join(out, `thumbnail_${n}.png`); fs.writeFileSync(png, Buffer.from(url.split(',')[1], 'base64'));
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', png, '-q:v', '2', path.join(out, `thumbnail_${n}.jpg`)]);
