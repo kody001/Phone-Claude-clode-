@@ -1,0 +1,74 @@
+[more expressive] Two weeks ago... Nvidia reported $115.8 billion in revenue. In ONE quarter.
+That's up 103% from a year ago. It beat Wall Street's estimate by almost $7 billion... and then it told investors to expect $130 billion next quarter.
+[confusion] So, you'd think the stock went up. When a company more than doubles its sales and beats every forecast... the stock is supposed to go UP.
+Except... it didn't.
+The next day, Nvidia fell almost 3%. The day after that, it fell again. And on Friday, November 20th, it dropped 14%... its worst day since the DeepSeek panic in January 2025.
+[surprise] And this past Friday, Nvidia closed at $150.49. That's 37% below its record from October 6th... and it's LOWER than where the stock sat the afternoon before it announced that record quarter.
+[less expressive] At its lowest point, the company at the center of the entire AI boom had lost almost HALF its value... in about six weeks. That's roughly $2.7 trillion in market value... gone.
+And all the easy explanations people usually reach for... don't work here.
+It's not that people stopped wanting the chips. Nvidia's data center business grew 110% from a year ago. That's not what a dying product looks like.
+It's not China either. Nvidia's forecast already assumes ZERO data center chip revenue from China... and it STILL guided to $130 billion for next quarter.
+It's also not just the scandal. On November 12th, Jensen Huang, the man who co-founded Nvidia and ran it for 33 years, resigned as CEO amid reports of affairs and questions about national security. Eleven days later... the board brought him back.
+[elation] The stock jumped 31% in a single day. Its third-best day on record.
+[amusement] And by Wednesday... it had already fallen almost 10% from Monday's close. It's like your team scoring a 90th-minute equalizer... the whole stadium is on its feet... and then you check the table and remember you're still in the relegation zone.
+And remember... the slide started way before any of that. On November 4th, before the scandal, before the earnings, before any of it... Nvidia was already down 16% from its high.
+[determination] What's actually happening is much deeper. Nvidia's customers can't afford Nvidia anymore... at least, not without Nvidia's help. And that changes everything about how this boom works.
+But to understand how we got here... you have to start with who's actually buying these chips.
+There are two kinds of Nvidia customers. The first kind is the tech giants... Microsoft, Google, Amazon, Meta. They pay for chips out of the mountain of cash their businesses already make.
+The second kind is newer. Companies like CoreWeave and Nebius, which people call neoclouds... and AI labs like OpenAI. These companies burn through cash. They're growing fast... but they don't have the profits to pay for hundreds of billions of dollars of hardware on their own.
+And this quarter... Nvidia said the quiet part out loud. In the commentary that came with its earnings, its finance chief, Colette Kress, wrote that many of these customers are "growing faster than their balance sheets and long-term credit profiles can support."
+[low pitch] The translation... our customers are buying more than they can afford.
+So Nvidia stepped in. And it started acting less like a chip company... and more like a BANK.
+It started with the bill. Nvidia now lets some of its biggest, most creditworthy customers pay later... sometimes 90 days... sometimes up to a full YEAR for large data center builds. In January, customers owed Nvidia $38.5 billion. By the end of October... they owed $81 billion. That's more than DOUBLE... in nine months.
+[confusion] And here's what's strange. Last quarter, Nvidia's revenue grew 20%. But the money customers owe it grew 29%. Nvidia is booking sales faster than it's collecting the cash. Two quarters ago, it took Nvidia about 45 days, on average, to get paid. Now it takes 64. And just two customers make up more than a third of everything Nvidia is owed.
+[amusement] It's like a restaurant that lets its two biggest regulars run a tab... the tab gets bigger every single month... and the owner keeps telling everyone that business has never been better.
+Then come the guarantees. A guarantee is basically co-signing someone else's loan. You don't pay anything today... but if they stop paying, the bill comes to YOU. Nvidia has promised to cover up to $118 billion of other companies' obligations... if those companies can't pay. The biggest one, up to $105 billion, backs a massive data center campus in Ohio that OpenAI is leasing. If OpenAI defaults... Nvidia covers the shortfall. And that guarantee only goes away once OpenAI earns what Nvidia's filing calls a "satisfactory credit rating."
+[low pitch] The translation... OpenAI doesn't have the credit that lenders want. So Nvidia is lending them its own.
+Then there are the stakes. In January, Nvidia put $2 billion into CoreWeave at $87.20 a share. On November 5th, CoreWeave closed at $41.50... less than HALF of what Nvidia paid. And this month, Nvidia agreed to buy about $10 billion of Anthropic stock in its IPO, at roughly $83 a share. Within a week... Anthropic was trading below $83. And by mid-November, CoreWeave and Nebius had each lost more than half their value in just three months. These aren't just Nvidia's investments. They're Nvidia's CUSTOMERS. When their stock falls, it gets harder for them to raise money... and harder for them to keep buying chips.
+Bank of America tried to add it all up. It estimated Nvidia had committed roughly $300 billion to the AI ecosystem... about $70 billion in direct investments, and about $230 billion in guarantees and backstops. And JPMorgan's Michael Cembalest pointed out that the list of everything Nvidia has promised to pay or guarantee nearly DOUBLED in a single quarter... to about $530 billion.
+And it doesn't stop there. Nvidia has also agreed to RENT computing power and data center space. Its cloud and data center lease commitments jumped to $102 billion... up from $74 billion just one quarter earlier. Some of those leases run for up to twenty years. So in some cases, Nvidia sells the chips... helps finance the chips... and then pays to rent the computing power back.
+[amusement] It's like lending your friend the money to buy your old car... and then paying him to drive you to work in it.
+[surprise] Half a trillion dollars... in promises... from the company that sells the chips.
+But I know what some of you may be thinking right now.
+[more expressive] Nvidia made $65 billion in profit in three months. How can a company THAT profitable be in trouble?
+And that's fair. Nvidia isn't some startup running out of money. It's one of the most profitable companies on the planet. Bank of America, the same bank that added up all those commitments, still thinks the stock is undervalued. And Nvidia says it hasn't paid a single dollar on any of its guarantees.
+But Nvidia has about $53.5 billion in cash and securities. Its guarantees alone are more than TWICE that. And look at where the profit is actually going. Over the first nine months of this fiscal year, Nvidia reported $183 billion in net income. The cash that actually came in from running the business was about $123 billion. That's a $60 billion gap... and most of it is money customers still owe, parts and chips sitting in inventory, and paper gains on stakes in companies that are ALSO its customers.
+[less expressive] Profit on paper is real... right up until somebody can't pay.
+And Nvidia knew this was a problem. So in August... it tried to hand the risk to someone else.
+That month, Nvidia announced it was teaming up with six of the biggest names on Wall Street... Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs, and KKR. The goal was to bring in more than $500 billion of outside money to finance Nvidia's customers. Wall Street would do the lending... and Nvidia's balance sheet would finally get a break.
+To make it work, Nvidia offered to cover up to 25% of each deal.
+[surprise] Three months later, The New York Times reported how many loans had closed... ZERO. And at least one of the six firms was already talking about walking away.
+The problem? The lenders wanted MORE protection. They were worried that cash-burning AI companies could default... and that the chips themselves might not be worth enough down the road to cover the debt.
+And think about why. The collateral on these loans is the chips. But Nvidia just started shipping its newest platform, Vera Rubin. Every time Nvidia launches something new... the chips it sold last year become last year's model. It's like a bank lending you money against your iPhone... when everybody knows a new one comes out every September.
+Meanwhile, Broadcom reportedly backed more than 70% of a chip-financing deal for Anthropic. So lenders WILL fund this stuff... as long as somebody else is holding most of the risk.
+[amusement] It's the financial version of a landlord asking you for a guarantor... and then asking your guarantor for a guarantor.
+[low pitch] The translation... the smartest money on Wall Street looked at Nvidia's customers and said: we'll lend to them... but only if YOU promise to pay us back when they can't.
+And the person who saw this coming first... was Jensen Huang. Before he ever resigned, he had already started pulling back.
+In August, Nvidia's guarantee for OpenAI's Ohio data center came in at less than HALF of the $250 billion that had been discussed. Later that month, according to The Wall Street Journal, Nvidia paused revenue-sharing deals with neoclouds. And in October, Huang told his neocloud partners to make their customers pay upfront. His words, according to the Journal... "You're not charging what you should be charging."
+The translation... stop selling on credit. Because I can't keep being your bank.
+[less expressive] The man who built the bank... had already started closing the windows.
+And then the market started noticing the same thing.
+On November 5th, after the midterm elections raised fears of tighter limits on data center construction, Nvidia dropped more than 9% in one day... with no company news at all. CoreWeave fell 14%. Oracle fell more than 8%. When your entire business depends on somebody ELSE getting a loan to build a data center... anything that makes those loans harder... hits you first.
+Then, on November 20th, Reuters reported that the SEC is looking into potential accounting issues at Nvidia. Nvidia had already said its detailed quarterly report, which it normally files the same evening as its earnings, would come "in the coming weeks." To be clear... an investigation is not a finding. Nothing has been proven. But when the biggest question about your business is how you're financing your own customers... a question about your accounting lands VERY differently.
+And we've actually seen this movie before.
+[low pitch] In 1999, Lucent Technologies was the biggest telecom equipment maker in North America. Its revenue hit almost $38 billion. And just like Nvidia, a lot of its customers were young, fast-growing companies that couldn't pay for the equipment on their own.
+So Lucent lent them the money. At the peak, Lucent had committed about $8 billion in customer financing. Its rival Nortel extended $3.1 billion. Cisco promised $2.4 billion.
+On paper, it looked like genius. Your customers get equipment they can't afford yet... you get record sales... and everybody's happy. Right up until the customers have to start paying it back.
+One of those customers was a company called Winstar. Lucent extended it $2 billion. Cisco, another $500 million. A finance professor who studied Winstar's balance sheet said it took her about three hours to decide the company had... "absolutely no chance of survival."
+[sadness] In 2001, Winstar went bankrupt... and then sued Lucent for $10 billion. By 2002, Lucent's revenue had collapsed 69%. It never recovered.
+Now... Nvidia is NOT Lucent. It's far more profitable than Lucent ever was. But here's the comparison that matters. At its peak, Lucent's customer financing was about a fifth of one year's revenue. Nvidia's guarantees alone... $118 billion... are bigger than its ENTIRE record quarter.
+And Nvidia can't easily slow down... because it's made promises of its own.
+In just one quarter, the amount Nvidia has committed to buy from its suppliers jumped from $279 billion to $390 billion, mostly long-term memory deals. Its stockpile of raw materials went from $3.8 billion in January to $15.8 billion by October. That's FOUR times as much. And memory has gotten so expensive that Nvidia expects its gross margin to fall from about 75% to as low as 71% next quarter.
+[fear] Those supplier contracts don't care whether Nvidia's customers got their loans. But some of Nvidia's own deals do. Nvidia has $32 billion of agreements with neoclouds that, in its own words, "take effect only if the neoclouds secure financing."
+So what we have is... a company that has to pay for its parts no matter what... selling to customers who can only pay if somebody lends them the money... and lenders who will only lend if Nvidia covers the risk.
+[determination] That's the crack.
+And you can see it in the numbers. On November 20th, Nvidia closed out its seventh losing week in a row... its longest weekly losing streak since 2008. Chip stocks had their worst week since 2001. And that day, the Nasdaq fell more than 5%... wiping out every gain it had made all year.
+Then the CEO came back... and the stock still ended the week 37% below its record.
+[less expressive] Because bringing back Jensen Huang didn't bring back the lenders.
+And this matters even if you've never bought a single share of Nvidia. If you own an index fund... or a retirement account... you almost certainly own Nvidia. On November 5th, it was the single biggest drag on the entire S&P 500. And by November 20th, the S&P 500 was down almost 12% from its peak... and the Nasdaq was down almost 18%. When the AI trade cracks... it doesn't crack quietly. It takes everyone's portfolio with it.
+Nvidia didn't prove that AI is fake. People want these chips. Nvidia still says it can't build them fast enough. The question was never whether people WANT them.
+The question is who's paying for them.
+And for the fastest-growing part of this boom... the honest answer is... Nvidia.
+The company selling the shovels in this gold rush is now lending the miners the money to buy them... co-signing the leases on their land... and buying shares in their mines. And when Wall Street was asked to take some of that risk off its hands... it said, no thanks.
+[low pitch] A boom that needs its own supplier to be its bank... isn't really a boom. It's a tab.
+And sooner or later... somebody has to pay the tab.
