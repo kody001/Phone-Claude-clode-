@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia's Tab</title>
+<style>
+  @font-face { font-family: 'Patrick Hand'; src: url(assets/fonts/PatrickHand.woff2) format('woff2'); }
+  @font-face { font-family: 'Gochi Hand'; src: url(assets/fonts/GochiHand.woff2) format('woff2'); }
+  @font-face { font-family: 'Caveat'; font-weight: 700; src: url(assets/fonts/Caveat.woff2) format('woff2'); }
+  @font-face { font-family: 'Kalam'; font-weight: 700; src: url(assets/fonts/Kalam.woff2) format('woff2'); }
+  html, body { margin: 0; background: #1b1b1b; color: #eee; font-family: system-ui, sans-serif; }
+  canvas { display: block; width: 100%; max-width: 1280px; margin: 0 auto; background: #fff; }
+  #ui { max-width: 1280px; margin: 8px auto; display: flex; gap: 8px; align-items: center; padding: 0 16px; box-sizing: border-box; }
+  #ui input[type=range] { flex: 1; }
+  #ui button { padding: 6px 14px; }
+  body.render #ui { display: none; }
+  body.render canvas { max-width: none; width: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ui"><button id="play">Play</button><input id="seek" type="range" min="0" max="956.7" step="0.01" value="0"><span id="tm">0:00</span></div>
+<audio id="vo" src="assets/voiceover.mp3" preload="auto"></audio>
+<script src="data/timings.js"></script>
+<script src="data/envelope.js"></script>
+<script src="data/docs.js"></script>
+<script src="src/core.js"></script>
+<script src="src/draw.js"></script>
+<script src="src/rig.js"></script>
+<script src="src/mascot.js"></script>
+<script src="src/stick.js"></script>
+<script src="src/props.js"></script>
+<script src="src/doc.js"></script>
+<script src="src/captions.js"></script>
+<script src="src/scenes_a.js"></script>
+<script src="src/scenes_b.js"></script>
+<script src="src/scenes_c.js"></script>
+<script src="src/scenes_d.js"></script>
+<script src="src/scenes.js"></script>
+<script>
+(async function () {
+  const V = window.V;
+  const DURATION = 956.78;
+  window.DURATION = DURATION;
+  const render = location.search.includes('render');
+  if (render) document.body.classList.add('render');
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  await Promise.all(['Patrick Hand', 'Gochi Hand'].map(f => document.fonts.load('60px "' + f + '"')).concat([document.fonts.load('700 60px "Kalam"'), document.fonts.load('700 60px "Caveat"')]));
+  V.initWords();
+  const imgs = V.mascotImages.slice();
+  for (const id of Object.keys(DOCS)) imgs.push(['doc_' + id, 'assets/web/' + id + '.png']);
+  await V.loadImages(imgs);
+  V.resetAuthoring();
+  window.buildScenes(V);
+  V.compile(DURATION);
+  V.buildCaptions();
+  window.renderFrame = (t, q) => { V.drawFrame(ctx, t); return cv.toDataURL('image/jpeg', q || 0.94); };
+  window.drawOnly = (t) => { V.drawFrame(ctx, t); return true; };
+  window.shotList = () => V.shots.map(s => [s.start.toFixed(2), s.phrase]);
+  window.READY = true;
+  // preview player
+  const au = document.getElementById('vo'), seek = document.getElementById('seek'), tm = document.getElementById('tm');
+  const fmt = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  let t0 = parseFloat(new URLSearchParams(location.search).get('t') || '0');
+  V.drawFrame(ctx, t0); seek.value = t0;
+  document.getElementById('play').onclick = () => { if (au.paused) { au.currentTime = parseFloat(seek.value); au.play(); } else au.pause(); };
+  seek.oninput = () => { au.currentTime = parseFloat(seek.value); V.drawFrame(ctx, parseFloat(seek.value)); tm.textContent = fmt(seek.value); };
+  if (!render) (function loop() { if (!au.paused) { const t = au.currentTime; V.drawFrame(ctx, t); seek.value = t; tm.textContent = fmt(t); } requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>
