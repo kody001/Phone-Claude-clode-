@@ -352,6 +352,6 @@ window.PART_D = function (V, H) {
   S('And sooner or later', [
     P('receipt', { x: 640, y: 470, s: 1.6, title: 'THE TAB', rows: 6, vals: ['$$$', '$$$', '$$$', '$$$', '$$$', '$$$'], total: 'TOTAL: ???' }),
     T('somebody has to pay', { x: 640, y: 100, size: 76, c: C.red, at: 'somebody' }),
-    M({ x: 1450, y: 1040, s: 1.0, e: 'talkSerious', pose: 'point', tx: 1460, ty: 1300, acts: [{ at: 'pay the tab', e: 'determined' }] }),
+    M({ x: 1450, y: 1040, s: 1.0, e: 'talkSerious', pose: 'point', tx: 900, ty: 520, acts: [{ at: 'pay the tab', pose: 'present' }] }),
   ]);
 };
