@@ -144,7 +144,7 @@ window.PART_B = function (V, H) {
   ]);
   // L23 --------------------------------------------------------------
   S("It's like a restaurant", [
-    K({ x: 980, y: 860, look: { hat: 'chef', mus: true, skin: 'a', shirt: '#fff' }, pose: 'present', e: 'happy', name: 'OWNER' }),
+    K({ x: 980, y: 1010, look: { hat: 'chef', mus: true, skin: 'a', shirt: '#fff' }, pose: 'present', e: 'happy', name: 'OWNER' }),
     P('counter', { x: 760, y: 880, s: 1.0 }),
     K({ x: 400, y: 980, look: { hat: 'beanie', hatC: '#2980b9', skin: 'b', shirt: '#e74c3c', wide: 1.6 }, pose: 'hold', e: 'happy', at: 'regulars' }),
     K({ x: 600, y: 980, look: { hair: 'bald', mus: true, skin: 'd', shirt: '#27ae60', wide: 1.7 }, pose: 'holdL', e: 'happy', at: 'regulars' }),

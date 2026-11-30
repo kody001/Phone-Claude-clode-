@@ -50,47 +50,52 @@ async function openPage(browser, port) {
     fs.writeFileSync(path.join(ROOT, 'work', 'shots.json'), JSON.stringify(list));
     console.log(list.length, 'shots');
   } else if (mode === 'video') {
+    // usage: video <workers> <segments> [only=3,7]
     const workers = parseInt(process.argv[3] || '3', 10);
-    const dur = parseFloat(process.argv[5] || '0') || null;
-    const startS = parseFloat(process.argv[4] || '0');
+    const nseg = parseInt(process.argv[4] || '24', 10);
+    const only = (process.argv[5] || '').replace('only=', '').split(',').filter(Boolean).map(Number);
     const page0 = await openPage(browser, port);
-    const total = dur || (await page0.evaluate('window.DURATION'));
+    const total = await page0.evaluate('window.DURATION');
     await page0.close();
-    const f0 = Math.round(startS * FPS), f1 = Math.ceil(total * FPS);
+    const f1 = Math.ceil(total * FPS);
     const segDir = path.join(ROOT, 'work', 'segs');
     fs.mkdirSync(segDir, { recursive: true });
-    const n = f1 - f0, per = Math.ceil(n / workers);
+    const per = Math.ceil(f1 / nseg);
+    const queue = [];
+    for (let k = 0; k < nseg; k++) { const a = k * per, b = Math.min(f1, a + per); if (a < b && (!only.length || only.includes(k))) queue.push([k, a, b]); }
+    const n = queue.reduce((s2, q) => s2 + q[2] - q[1], 0);
     const t0 = Date.now();
     let doneFrames = 0;
-    const jobs = [];
-    for (let w = 0; w < workers; w++) {
-      const a = f0 + w * per, b = Math.min(f1, a + per);
-      if (a >= b) continue;
-      jobs.push((async () => {
-        const page = await openPage(browser, port);
-        const file = path.join(segDir, `seg_${String(w).padStart(2, '0')}.mp4`);
+    const worker = async () => {
+      const page = await openPage(browser, port);
+      while (queue.length) {
+        const [k, a, b] = queue.shift();
+        const file = path.join(segDir, `seg_${String(k).padStart(3, '0')}.mp4`);
+        const tmp = file + '.part.mp4';
         const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
           '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '19', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.2',
-          '-g', '120', '-threads', '2', '-r', String(FPS), file], { stdio: ['pipe', 'inherit', 'inherit'] });
+          '-g', '120', '-threads', '2', '-r', String(FPS), tmp], { stdio: ['pipe', 'inherit', 'inherit'] });
         for (let f = a; f < b; f++) {
           const url = await page.evaluate(t => window.renderFrame(t, 0.95), f / FPS);
           const buf = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
           if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
           doneFrames++;
-          if (doneFrames % 600 === 0) {
+          if (doneFrames % 1200 === 0) {
             const el = (Date.now() - t0) / 1000;
             console.log(`frames ${doneFrames}/${n}  ${(doneFrames / el).toFixed(1)} fps  eta ${((n - doneFrames) / (doneFrames / el) / 60).toFixed(1)} min`);
           }
         }
         ff.stdin.end();
         await new Promise(r => ff.on('close', r));
-        await page.close();
-        return file;
-      })());
-    }
-    const files = await Promise.all(jobs);
+        fs.renameSync(tmp, file);
+        console.log('segment', k, 'done');
+      }
+      await page.close();
+    };
+    await Promise.all(Array.from({ length: workers }, worker));
+    const files = fs.readdirSync(segDir).filter(f => /^seg_\d{3}\.mp4$/.test(f)).sort().map(f => path.join(segDir, f));
     fs.writeFileSync(path.join(segDir, 'list.txt'), files.map(f => `file '${f}'`).join('\n'));
-    console.log('segments done in', ((Date.now() - t0) / 60000).toFixed(1), 'min');
+    console.log('all segments done in', ((Date.now() - t0) / 60000).toFixed(1), 'min;', files.length, 'segment files');
   }
   await browser.close();
   srv.close();
