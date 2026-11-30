@@ -97,6 +97,7 @@
       cur, prev, p,
       x: V.lerp(prev.x, cur.x, mv), y: V.lerp(prev.y, cur.y, mv), s: V.lerp(prev.s, cur.s, mv),
       tilt: V.lerp(prev.tilt || 0, cur.tilt || 0, p),
+      rot: V.lerp(prev.rot || 0, cur.rot || 0, mv),
       moving: i > 0 && mv < 1 && (prev.x !== cur.x || prev.y !== cur.y),
       since: t - cur.t,
     };

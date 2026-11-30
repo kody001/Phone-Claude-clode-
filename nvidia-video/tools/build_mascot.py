@@ -102,7 +102,7 @@ def inpaint_rects(img, rects, rad=5):
     mask = cv2.GaussianBlur(mask, (0, 0), 2.0)[..., None]
     return img * (1 - mask) + smooth_skin * mask
 
-MOUTH = [(650, 328, 756, 367)]
+MOUTH = [(646, 325, 766, 370)]
 BROWS = [(626, 242, 682, 265), (710, 242, 764, 265)]
 EYES = [(633, 259, 682, 283), (705, 259, 754, 283)]
 variants = {
