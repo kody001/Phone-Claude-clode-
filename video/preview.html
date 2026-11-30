@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene Preview</title>
+<style>
+  @font-face { font-family: "Patrick Hand"; src: url(assets/fonts/patrick-hand.ttf); }
+  @font-face { font-family: "Permanent Marker"; src: url(assets/fonts/permanent-marker.ttf); }
+  @font-face { font-family: "Gochi Hand"; src: url(assets/fonts/gochi-hand.ttf); }
+  @font-face { font-family: "Baloo 2"; src: url(assets/fonts/baloo-2.ttf); font-weight: 800; }
+  @font-face { font-family: "Merriweather"; src: url(assets/fonts/merriweather.ttf); font-weight: 700; }
+  @font-face { font-family: "Kalam"; src: url(assets/fonts/kalam.ttf); font-weight: 700; }
+  body { margin: 0; background: #111; color: #eee; font: 14px system-ui, sans-serif; }
+  canvas { width: 100%; max-width: 1280px; display: block; margin: 0 auto; background: #fff; }
+  .bar { max-width: 1280px; margin: 8px auto; display: flex; gap: 8px; align-items: center; padding: 0 16px; }
+  input[type=range] { flex: 1; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div class="bar"><button id="play">Play</button><input id="seek" type="range" min="0" max="870" step="0.01" value="0"><span id="time">0.00</span></div>
+<audio id="vo" src="assets/voiceover.mp3" preload="auto"></audio>
+<script type="module">
+  // Same scene code as the MP4 renderer (render.mjs), drawn live in the browser.
+  import { renderFrame } from './src/engine.js';
+  import { buildTimeline, ASSET_FILES } from './src/scenes.js';
+  import { loadAssets } from './src/assets.js';
+  const load = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  await document.fonts.load('40px "Patrick Hand"'); await Promise.all(['Permanent Marker', 'Gochi Hand', 'Merriweather', 'Kalam'].map(f => document.fonts.load(`40px "${f}"`))); await document.fonts.load('800 40px "Baloo 2"');
+  const A = await loadAssets(load, './', p => fetch(p).then(r => r.json()), ASSET_FILES);
+  const dur = (await fetch('data/words.json').then(r => r.json())).dur;
+  const tl = buildTimeline(A.words, dur);
+  const ctx = document.getElementById('c').getContext('2d'), vo = document.getElementById('vo'), seek = document.getElementById('seek'), time = document.getElementById('time');
+  seek.max = dur;
+  const draw = t => { renderFrame(ctx, tl, t, A); time.textContent = t.toFixed(2); };
+  seek.oninput = () => { vo.currentTime = +seek.value; draw(+seek.value); };
+  document.getElementById('play').onclick = e => { if (vo.paused) { vo.play(); e.target.textContent = 'Pause'; } else { vo.pause(); e.target.textContent = 'Play'; } };
+  (function loop() { if (!vo.paused) { seek.value = vo.currentTime; draw(vo.currentTime); } requestAnimationFrame(loop); })();
+  draw(0);
+</script>
+</body>
+</html>

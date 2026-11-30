@@ -1,0 +1,32 @@
+# Sources shown on screen (for the video description)
+
+- Seeking Alpha — Oracle's default risk hits record high, tops 2008 financial crisis peak: https://seekingalpha.com/news/4624308-oracles-default-risk-hits-record-high-tops-2008-financial-crisis-peak
+- Benzinga — CoreWeave Has 'Darwin Moment' As Credit Markets Price In 60% Default Odds: https://www.benzinga.com/node/62412918
+- Reuters (via KSL) — SoftBank raises $11.1 billion in world's biggest high-yield corporate bond sale: https://www.ksl.com/article/51627905/softbank-issues-111-billion-in-bonds-in-openai-financing-push
+- Financial Times (via The Irish Times) — OpenAI partners amass $100bn debt pile to fund its ambitions: https://www.irishtimes.com/business/2025/11/28/openai-partners-amass-100bn-debt-pile-to-fund-its-ambitions
+- Oracle — Q1 FY27 results: https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Q1-Results-Driven-by-Triple-Digit-Growth-in-Cloud-Infrastructure-Revenues/default.aspx
+- Yahoo Finance — OpenAI closes $122 billion funding round: https://finance.yahoo.com/markets/stocks/articles/openai-closes-122-billion-funding-010940572.html
+- GV Wire — OpenAI Secures $11 Billion Funding at $1.25 Trillion Valuation: https://gvwire.com/2026/11/06/openai-secures-11-billion-funding-at-1-25-trillion-valuation-bloomberg-news-reports/
+- TechCrunch — Sam Altman says OpenAI has $20B ARR and about $1.4 trillion in data center commitments: https://techcrunch.com/2025/11/06/sam-altman-says-openai-has-20b-arr-and-about-1-4-trillion-in-data-center-commitments/
+- TechRadar — OpenAI bets $300 billion on Oracle contract: https://www.techradar.com/pro/openai-bets-usd300-billion-on-oracle-contract-to-power-artificial-intelligence-expansion-despite-ongoing-losses
+- The Next Web — Oracle needed the world's biggest bond fund to finance the world's biggest data centre: https://thenextweb.com/news/oracle-data-centre-16-billion-financing-stargate
+- Oracle (via Finviz) — Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes: https://finviz.com/news/413887/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes
+- Fortune / Yahoo — Oracle said it was 'highly confident…': https://finance.yahoo.com/news/oracle-said-highly-confident-openai-233913053.html
+- Reuters (via WSAU) — Oracle expects to turn cash flow positive in second half of fiscal 2028: https://wsau.com/2026/10/28/oracle-expects-to-turn-cash-flow-positive-in-second-half-of-fiscal-2028/
+- BNN Bloomberg — SoftBank secures $40 billion loan to boost OpenAI investments: https://www.bnnbloomberg.ca/business/2026/03/27/softbank-secures-40-billion-loan-to-boost-openai-investments/
+- Tom's Hardware — CoreWeave deal with OpenAI now worth $22.4 billion: https://www.tomshardware.com/tech-industry/coreweave-deal-with-openai-now-worth-usd22-4-billion-another-usd6-4-billion-of-ai-data-center-capacity-added
+- investingLive — CoreWeave bonds trade like distressed debt: https://investinglive.com/stocks/coreweave-bonds-trade-like-distressed-debt-as-ai-spending-outpaces-balance-sheets/
+- PC Gamer — Jensen Huang: $100 billion OpenAI investment "probably not in the cards": https://www.pcgamer.com/software/ai/nvidias-jensen-huang-i-think-the-opportunity-to-invest-usd100-billion-in-openai-is-probably-not-in-the-cards
+- GeekWire — Amazon invests $50B in OpenAI: https://www.geekwire.com/2026/amazon-invests-50b-in-openai-deepens-aws-partnership-with-expanded-100b-cloud-deal/
+- TechCrunch — Oracle sends force majeure notice on its New Mexico Stargate data center: https://techcrunch.com/2026/09/24/oracle-sends-force-majeure-notice-on-its-new-mexico-stargate-data-center/
+- Bisnow — HSBC Sells $300M Of Data Center Debt Tied To Stargate Project At Big Discount: https://www.bisnow.com/news/national/data-center-capital-markets/hsbc-sells-300m-of-data-center-debt-at-steep-discount
+- DatacenterDynamics — ING Bank looks to sell $500m in data center loans: https://www.datacenterdynamics.com/en/news/ing-bank-looks-to-sell-500m-in-data-center-loans-at-once-including-at-stargate-site
+- Reuters (via BusinessDay) — AI credit fears push tech default insurance to record highs: https://www.businessday.co.za/world/international-companies/2026-10-15-ai-credit-fears-push-tech-default-insurance-to-record-highs/
+- Reuters (via The Star) — OpenAI burned $3.7 billion in first quarter of 2026: https://www.thestar.com.my/tech/tech-news/2026/06/17/openai-burned-37-billion-in-first-quarter-of-2026-the-information-reports
+- Reuters (via The Star) — OpenAI forecasts cash burn near $280 billion by 2030, FT reports: https://www.thestar.com.my/tech/tech-news/2026/09/19/openai-forecasts-cash-burn-near-280-billion-by-2030-ft-reports
+- Fox Business — Sam Altman says OpenAI won't go public in 2026: https://foxbusiness.com/markets/sam-altman-says-openai-wont-go-public-2026-amid-ai-safety-concerns
+- Fox Business — Data centers were on the ballot, and voters sent unmistakable message: https://www.foxbusiness.com/politics/data-centers-ballot-voters-sent-unmistakable-message.amp
+- SiliconANGLE — OpenAI makes new data center commitments: https://www.siliconangle.com/2026/11/05/openai-makes-new-data-center-commitments-ai-policy-recommendations/
+- The Register — OpenAI's Altman and Friar walk back remarks about federal loan guarantees: https://www.theregister.com/2025/11/06/openai_cfo_walks_back_remarks/
+- TechCrunch — Sam Altman says he doesn't want the government to bail out OpenAI if it fails: https://techcrunch.com/2025/11/06/sam-altman-says-he-doesnt-want-the-government-to-bail-out-openai-if-it-fails
+- Logos and US map: Wikimedia Commons.

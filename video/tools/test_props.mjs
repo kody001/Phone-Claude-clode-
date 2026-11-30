@@ -1,0 +1,20 @@
+import { createCanvas, loadImage, GlobalFonts } from '@napi-rs/canvas';
+import fs from 'fs';
+import { PROPS, drawProp } from '../src/props.js';
+import { handText } from '../src/core.js';
+for (const f of fs.readdirSync('assets/fonts')) GlobalFonts.registerFromPath('assets/fonts/' + f);
+const A = { img: {} };
+for (const f of fs.readdirSync('assets/logos')) A.img[f.split('.')[0]] = await loadImage(fs.readFileSync('assets/logos/' + f));
+const cv = createCanvas(1920, 2160), ctx = cv.getContext('2d');
+ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1920, 2160);
+const names = Object.keys(PROPS).filter(n => n !== 'pinMap');
+names.forEach((n, i) => {
+  const col = i % 9, row = Math.floor(i / 9);
+  ctx.save(); ctx.translate(110 + col * 212, 120 + row * 250); ctx.scale(.55, .55);
+  drawProp(ctx, n, { label: '', text: n === 'bond' ? '7.5%' : undefined, header: n === 'paper' ? 'LOAN' : undefined, value: .66, month: 'NOV', day: '3', live: true, items: [['Treadmills', '$$$']], total: '$$$' }, 1.3, A);
+  ctx.restore();
+  handText(ctx, n, 110 + col * 212, 120 + row * 250 + 105, { size: 24, color: '#999' });
+});
+const logos = Object.entries(A.img); 
+logos.forEach(([k, im], i) => { const x = 40 + (i % 7) * 270, y = 1700 + Math.floor(i / 7) * 150; const w = Math.min(220, 100 * im.width / im.height); const h = w * im.height / im.width; ctx.drawImage(im, x, y, w, h); handText(ctx, k, x + 110, y + 125, { size: 24, color: '#999' }); });
+fs.writeFileSync(process.argv[2], cv.toBuffer('image/png'));
