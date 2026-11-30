@@ -6,7 +6,8 @@ export function partA(tl) {
   // ---- HOOK
   tl.scene('Last week', s => ({
     els: [
-      prop('calendar', { x: 360, y: 300, s: 1.1, at: s.t + .05, o: { month: 'LAST', day: 'WK' } }),
+      prop('calendar', { x: 360, y: 300, s: 1.1, at: -1, o: { month: 'LAST', day: 'WK' } }),
+      txt('OpenAI’s debt?', { x: 1100, y: 470, size: 110, fam: FONTS.marker, color: C.red, at: -1, write: false, out: s.at('Oracle\'s') - .25 }),
       logo('oracle', { x: 960, y: 210, w: 520, at: s.at('Oracle\'s') - .1 }),
       prop('umbrella', { x: 860, y: 560, s: 1.15, at: s.at('insuring') - .05, o: { color: '#3d7bd9' } }),
       prop('paper', { x: 1080, y: 640, s: .8, at: s.at('debt'), o: { header: 'DEBT', lines: 4 } }),

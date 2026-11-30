@@ -4,13 +4,13 @@ import { handText, wrect, stroke, blob, wcircle, clamp, ease, lerp, font } from 
 import { drawProp } from './props.js';
 import { holdProp } from './scenes_b.js';
 
-const subscribeBtn = (x, y, at, clickAt) => custom((ctx, t) => {
+const subscribeBtn = (x, y, at, clickAt, z = 6) => custom((ctx, t) => {
   const p = ease.back(clamp((t - at) / .35)); ctx.translate(x, y); ctx.scale(p, p);
   const pressed = clickAt && t > clickAt && t < clickAt + .25 ? .92 : 1; ctx.scale(pressed, pressed);
   const done = clickAt && t > clickAt;
   wrect(ctx, -230, -62, 460, 124, { fill: done ? '#9aa0a6' : '#e53935', w: 6, seed: 901 });
   handText(ctx, done ? 'SUBSCRIBED' : 'SUBSCRIBE', 0, 4, { size: 62, fam: FONTS.marker, color: '#fff' });
-}, { at, z: 6 });
+}, { at, z });
 const bell = (x, y, at) => custom((ctx, t) => {
   const p = ease.back(clamp((t - at) / .35)); ctx.translate(x, y); ctx.scale(p, p); ctx.rotate(Math.sin((t - at) * 14) * .25 * clamp(1.5 - (t - at)));
   blob(ctx, [[-60, 40], [-50, -20], [-30, -60], [0, -72], [30, -60], [50, -20], [60, 40]], { fill: '#ffd93b', w: 6, seed: 902 });
@@ -87,7 +87,7 @@ export function partC(tl) {
   ]);
   tl.scene('That same February', s => [
     bars({ x: 300, y: 860, w: 1000, h: 660, at: s.t, max: 1400, items: [{ label: 'Altman (Nov 2025)', value: 1400, color: C.red, text: '$1.4T', at: s.t + .15 }, { label: 'new plan (by 2030)', value: 600, color: '#f2b632', text: '~$600B', at: s.at('$600') }] }),
-    txt('compute spending', { x: 800, y: 120, size: 64, fam: FONTS.chalk, at: s.t + .1 }),
+    txt('compute spending', { x: 1000, y: 150, size: 64, fam: FONTS.chalk, at: s.t + .1 }),
     meR({ x: 1650, at: s.at('Remember'), faces: [[0, 'skeptical']], poses: [[0, 'pointL']] }),
     circ(450, 500, 190, 360, { at: s.at('Remember') + .3 }),
   ]);
@@ -181,7 +181,7 @@ export function partC(tl) {
     prop('arrowUp', { x: 1600, y: 600, s: .8, at: s.at('climbed') }),
   ]);
   tl.scene('Back in October, the cost of insuring', s => [
-    clip(SRC.cdsRecords, { x: 960, y: 140, w: 1250, at: s.t }),
+    clip(SRC.cdsRecords, { x: 960, y: 210, w: 1250, at: s.t }),
     ...['oracle', 'coreweave', 'amazon', 'alphabet', 'meta', 'nvidia'].map((n, i) => logo(n, { x: 260 + (i % 6) * 280, y: 520, w: 220, at: s.at(['Oracle', 'CoreWeave…', 'Amazon,', 'Alphabet,', 'Meta', 'Nvidia.'][i]), card: true })),
     ...[0, 1, 2, 3, 4, 5].map(i => prop('umbrella', { x: 260 + i * 280, y: 760, s: .5, at: s.at(['Oracle', 'CoreWeave…', 'Amazon,', 'Alphabet,', 'Meta', 'Nvidia.'][i]) + .1 })),
     txt('RECORD default-insurance costs', { x: 960, y: 920, size: 60, fam: FONTS.chalk, color: C.red, at: s.at('records') }),
@@ -238,6 +238,8 @@ export function partC(tl) {
       if (t > s.at('$20')) stroke(ctx, [[230, 330], [650, 300]], { w: 9, color: C.red, progress: clamp((t - s.at('$20')) / .3) });
     }, { at: s.t, z: 4 }),
     txt('harder to raise', { x: 960, y: 120, size: 72, fam: FONTS.chalk, color: C.red, at: s.t + .2 }),
+    person('altman', { x: 240, y: 920, s: .9, at: s.t, poses: [[0, 'beg']], faces: [[0, 'worried']] }),
+    ...['banker', 'exec'].map((c, i) => person(c, { x: 1560 + i * 220, y: 920, s: .85, at: s.t + .1 * i, poses: [[0, 'cross']], faces: [[0, 'skeptical']], flip: true, seed: 150 + i })),
   ]);
   tl.scene('And the IPO that was supposed', s => [
     custom((ctx, t) => { ctx.translate(480, 520); wrect(ctx, -170, -260, 340, 520, { fill: '#9a5a33', w: 6, seed: 961 }); wcircle(ctx, 110, 20, 16, { fill: '#f2c94c', w: 4 }); handText(ctx, 'IPO', 0, -170, { size: 90, fam: FONTS.marker, color: '#fff' }); if (t > s.at("won't")) { ctx.rotate(-.2); wrect(ctx, -190, -40, 380, 90, { fill: '#fff59d', w: 5 }); handText(ctx, 'NOT THIS YEAR', 0, 6, { size: 48, fam: FONTS.marker, color: C.red }); } }, { at: s.t, z: 3 }),
@@ -379,6 +381,9 @@ export function partC(tl) {
     ...[['oracle', 380], ['softbank', 620], ['coreweave', 1140]].map(([c, x], i) => person(c, { x, y: 920, s: .95, at: s.t, poses: [[0, i === 1 ? 'facepalm' : 'scared']], faces: [[0, 'shock'], [s.at('ordered'), 'cry']], seed: 140 + i })),
     person('altman', { x: 1350, y: 920, s: 1, at: s.t, poses: [[0, 'waveR']], faces: [[0, 'happy']], move: [[s.at('walk away') - .1, s.at('menu.') + 1.2, 2200]] }),
     txt('…the one who ordered everything on the menu', { x: 960, y: 140, size: 58, fam: FONTS.chalk, color: C.red, at: s.at('ordered') }),
-    meR({ x: 1700, y: 960, s: .38, at: s.at('menu.') - .2, from: 'right', faces: [[0, 'skeptical']], poses: [[0, 'cross']] }),
+    meR({ x: 1700, y: 960, s: .38, z: 10, move: [[s.end('menu.') + .5, s.end('menu.') + 1.3, 1420, 980]], at: s.at('menu.') - .2, from: 'right', faces: [[0, 'skeptical'], [s.end('menu.') + .7, 'happy']], poses: [[0, 'cross'], [s.end('menu.') + .7, 'waveR']] }),
+    custom((ctx, t) => { ctx.fillStyle = `rgba(255,255,255,${.85 * clamp((t - s.end('menu.') - .5) / .4)})`; ctx.fillRect(0, 0, 1920, 1080); }, { at: s.end('menu.') + .5, z: 8 }),
+    txt('thanks for watching!', { x: 900, y: 330, size: 96, fam: FONTS.chalk, at: s.end('menu.') + .7, z: 9 }),
+    subscribeBtn(900, 560, s.end('menu.') + 1.0, s.end('menu.') + 1.9, 10),
   ]);
 }

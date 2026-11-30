@@ -23,7 +23,7 @@ if (args[0] === '--still') {
   process.exit(0);
 }
 const fps = Number((args.find(a => a.startsWith('--fps=')) || '--fps=60').split('=')[1]);
-const t0 = Number(args[0]), t1 = Math.min(Number(args[1]), dur + .5), out = args[2];
+const t0 = Number(args[0]), t1 = Math.min(Number(args[1]), dur + 2.5), out = args[2];
 const f0 = Math.round(t0 * fps), f1 = Math.round(t1 * fps);
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(fps), '-i', '-',
   '-c:v', 'libx264', '-preset', process.env.PRESET || 'medium', '-crf', process.env.CRF || '19', '-tune', 'animation', '-pix_fmt', 'yuv420p',

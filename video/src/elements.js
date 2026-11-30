@@ -212,6 +212,7 @@ export function clip(c, o = {}) {
     const L = this.layout;
     let x = o.x, y = o.y;
     if (o.move) for (const [m0, m1, x1, y1] of o.move) { const p = ease.inOut(clamp((t - m0) / (m1 - m0))); if (t >= m0) { x = lerp(x, x1, p); y = lerp(y, y1 ?? y, p); } }
+    y = Math.max(y, L.h / 2 + 40);  // never let a clipping run off the top of the frame
     withPop(ctx, t, t0, x, y, () => {
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.20)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; ctx.fillStyle = '#fff'; ctx.fillRect(-w / 2, -L.h / 2, w, L.h); ctx.restore();
       ctx.strokeStyle = '#d7d9dd'; ctx.lineWidth = 2; ctx.strokeRect(-w / 2, -L.h / 2, w, L.h);

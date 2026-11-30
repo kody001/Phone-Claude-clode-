@@ -38,7 +38,7 @@ export class Timeline {
   }
   finalize() {
     this.scenes.sort((a, b) => a.start - b.start);
-    this.scenes.forEach((s, i) => { s.end = i + 1 < this.scenes.length ? this.scenes[i + 1].start : this.dur + .6; });
+    this.scenes.forEach((s, i) => { s.end = i + 1 < this.scenes.length ? this.scenes[i + 1].start : this.dur + 3; });
     this.captions = buildCaptions(this.words);
   }
   sceneAt(t) { let lo = 0, hi = this.scenes.length - 1, r = this.scenes[0]; while (lo <= hi) { const m = (lo + hi) >> 1; if (this.scenes[m].start <= t) { r = this.scenes[m]; lo = m + 1; } else hi = m - 1; } return r; }
