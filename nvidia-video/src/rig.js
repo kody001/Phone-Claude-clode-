@@ -102,18 +102,24 @@
     };
   };
   // compute hand target in rig-local coords for pose name
-  V.poseHand = function (poseName, which, S, A, tgtLocal, t, seed) {
-    const P = V.POSES[poseName] || V.POSES.idle;
+  V.poseHand = function (poseName, which, S, A, tgtLocal, t, seed, table) {
+    const P = (table && table[poseName]) || V.POSES[poseName] || V.POSES.idle;
     const side = which === 'L' ? -1 : 1;
     if (P.point && tgtLocal) {
       // choose arm on target side
       const useThis = (tgtLocal[0] < 0 ? 'L' : 'R') === which;
       if (useThis) {
-        const dx = tgtLocal[0] - S[0], dy = tgtLocal[1] - S[1];
-        const d = Math.hypot(dx, dy) || 1;
+        let dx = tgtLocal[0] - S[0], dy = tgtLocal[1] - S[1];
+        let d = Math.hypot(dx, dy) || 1;
+        if (table) { // never point (nearly) straight up: keep the arm clear of the head
+          const ang = Math.atan2(dy, dx), up = -Math.PI / 2, lim = table.__lim || 0.75;
+          const off = ang - up;
+          if (dy < 0 && Math.abs(off) < lim) { const a2 = up + side * lim; dx = Math.cos(a2) * d; dy = Math.sin(a2) * d; }
+        }
         return { T: [S[0] + (dx / d) * A * 0.97, S[1] + (dy / d) * A * 0.97], mode: 'down', pointing: true, dir: [dx / d, dy / d] };
       }
-      return { T: [S[0] + side * 0.13 * A, S[1] + 0.98 * A], mode: 'out' };
+      const id = (table && table.idle) ? table.idle[which] : [0.13, 0.98];
+      return { T: [S[0] + side * id[0] * A, S[1] + id[1] * A], mode: 'out' };
     }
     const h = P[which];
     let ox = h[0], oy = h[1];

@@ -3,6 +3,30 @@
   const V = window.V;
   const K = { head: [0, -372], r: 58, sh: [0, -296], hip: [0, -150], l1: 72, l2: 72, legA: 80, legB: 80, lw: 6.5 };
   V.KRIG = K;
+  // stick-figure poses that keep hands beside (never on) the face
+  const KPOSES = {
+    cheer: { L: [0.7, -0.72], R: [0.7, -0.72] }, celebrate: { L: [0.66, -0.74], R: [0.66, -0.74], jump: 1 },
+    fists: { L: [0.62, -0.55, 'out'], R: [0.62, -0.55, 'out'] }, holdUp: { L: [0.13, 0.98], R: [0.6, -0.55, 'out'] },
+    count: { L: [0.13, 0.98], R: [0.6, -0.5, 'out'] }, wave: { L: [0.13, 0.98], R: [0.62, -0.66, 'out'], wave: 'R' },
+    kscratch: { L: [0.13, 0.98], R: [0.6, -0.84, 'out'], scratch: 1 }, kpanic: { L: [0.6, -0.8, 'out'], R: [0.6, -0.8, 'out'], shake: 1 },
+    idle: { L: [0.16, 0.97], R: [0.16, 0.97] },
+  };
+  const KMAP = { cross: 'hips', think: 'kscratch', facepalm: 'shrug', scratch: 'kscratch', panic: 'kpanic' };
+  // bare stick bodies (no shirt): arms leave the spine at an angle, raised arms stay well clear of the head
+  const KPOSES_BARE = Object.assign({}, KPOSES, {
+    __lim: 1.0,
+    idle: { L: [0.45, 0.86], R: [0.45, 0.86] }, rest: { L: [0.45, 0.86], R: [0.45, 0.86] }, sad: { L: [0.32, 0.92], R: [0.32, 0.92] },
+    cheer: { L: [0.86, -0.48], R: [0.86, -0.48] }, celebrate: { L: [0.86, -0.48], R: [0.86, -0.48], jump: 1 },
+    fists: { L: [0.82, -0.34, 'out'], R: [0.82, -0.34, 'out'] }, holdUp: { L: [0.45, 0.86], R: [0.82, -0.36, 'out'] },
+    count: { L: [0.45, 0.86], R: [0.82, -0.3, 'out'] }, wave: { L: [0.45, 0.86], R: [0.84, -0.42, 'out'], wave: 'R' },
+    kscratch: { L: [0.45, 0.86], R: [0.86, -0.44, 'out'], scratch: 1 }, kpanic: { L: [0.86, -0.44, 'out'], R: [0.86, -0.44, 'out'], shake: 1 },
+    hold: { L: [0.45, 0.86], R: [0.62, 0.5, 'down'] }, holdL: { L: [0.62, 0.5, 'down'], R: [0.45, 0.86] },
+    give: { L: [0.45, 0.86], R: [0.86, 0.28, 'down'] }, giveL: { L: [0.86, 0.28, 'down'], R: [0.45, 0.86] },
+    present: { L: [0.45, 0.86], R: [0.9, 0.12, 'down'] }, presentL: { L: [0.9, 0.12, 'down'], R: [0.45, 0.86] },
+    stop: { L: [0.45, 0.86], R: [0.86, -0.2, 'down'] }, sign: { L: [0.62, -0.12, 'down'], R: [0.62, -0.12, 'down'] },
+    shrug: { L: [0.72, 0.02, 'down'], R: [0.72, 0.02, 'down'] },
+  });
+  const KMAP_BARE = Object.assign({}, KMAP, { hips: 'idle' });
   const SK = { a: '#f6cfa8', b: '#eab386', c: '#cf9465', d: '#9a6440', e: '#6e4429', f: '#fde0c5' };
 
   function hair(ctx, h, col, cx, cy, r, seed) {
@@ -196,34 +220,43 @@
     // torso
     V.line(ctx, [[0, K.head[1] + K.r - 4], [0, hip[1]]], { w: lw, c: ink, seed: el.seed, j: 0.8, step: 40 });
     torsoWear(ctx, L, sh, hip, el.seed);
-    // arms
+    // arms: attached at the shoulders (shirt/jacket corners when clothed, the neck point of the spine otherwise)
+    const clothed = !!(L.suit || L.jacket || L.dress || L.shirt);
+    const tw = 32 * (L.wide || 1);
+    const shoulder = clothed ? { L: [-tw + 5, sh[1] + 2], R: [tw - 5, sh[1] + 2] } : { L: [0, sh[1] + 30], R: [0, sh[1] + 30] };
     const A = K.l1 + K.l2;
+    const MAPX = clothed ? KMAP : KMAP_BARE, TABLE = clothed ? KPOSES : KPOSES_BARE;
+    const pn = (p) => MAPX[p] || p;
     const tgt = (s2) => (s2.tx !== undefined ? toLocal(s2.tx, s2.ty) : null);
     const arms = {};
     for (const w of ['L', 'R']) {
-      const a = V.poseHand(prev.pose, w, sh, A, tgt(prev), t, el.seed);
-      const b = V.poseHand(cur.pose, w, sh, A, tgt(cur), t, el.seed);
+      const a = V.poseHand(pn(prev.pose), w, shoulder[w], A, tgt(prev), t, el.seed, TABLE);
+      const b = V.poseHand(pn(cur.pose), w, shoulder[w], A, tgt(cur), t, el.seed, TABLE);
       const T = V.lerpPt(a.T, b.T, st.p);
-      const k = V.ik(sh, T, K.l1, K.l2, w === 'L' ? -1 : 1, st.p > 0.5 ? b.mode : a.mode);
-      arms[w] = { k, pointing: b.pointing && st.p > 0.6, dir: b.dir, front: b.front };
+      const k = V.ik(shoulder[w], T, K.l1, K.l2, w === 'L' ? -1 : 1, st.p > 0.5 ? b.mode : a.mode);
+      arms[w] = { k, pointing: b.pointing && st.p > 0.6, dir: b.dir };
     }
     const drawArm = (w) => {
       const { k, pointing, dir } = arms[w];
-      const armC = L.jacket || L.suit || ink;
-      if (arms[w].front && (L.jacket || L.suit)) V.limb(ctx, sh, k.E, k.H, lw + 11, '#ffffff');
-      V.limb(ctx, sh, k.E, k.H, (L.jacket || L.suit) ? lw + 5 : lw, armC);
+      const S0 = shoulder[w];
+      const sleeve = L.jacket || L.suit;
+      const q = V.limb(ctx, S0, k.E, k.H, sleeve ? lw + 5 : lw, sleeve || ink);
+      const ha = Math.atan2(k.H[1] - q[1], k.H[0] - q[0]);
       if (pointing && cur.stick) {
         ctx.beginPath(); ctx.moveTo(k.H[0], k.H[1]); ctx.lineTo(k.H[0] + dir[0] * 150, k.H[1] + dir[1] * 150);
-        ctx.lineWidth = 5; ctx.strokeStyle = '#6b4220'; ctx.stroke();
+        ctx.lineCap = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = '#6b4220'; ctx.stroke();
       }
-      ctx.beginPath(); ctx.arc(k.H[0], k.H[1], 4, 0, 7); ctx.fillStyle = ink; ctx.fill();
+      if (sleeve) { // hand continues out of the sleeve
+        ctx.beginPath(); ctx.moveTo(k.H[0], k.H[1]); ctx.lineTo(k.H[0] + Math.cos(ha) * 13, k.H[1] + Math.sin(ha) * 13);
+        ctx.lineCap = 'round'; ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke();
+      }
       if (el.holdDraw && w === (el.holdHand || 'R')) el.holdDraw(ctx, k.H[0], k.H[1], lt, t);
+      if (V.stickDebug) V.stickDebug.push({ name: el.name || '', S: S0, E: k.E, H: k.H, head: [K.head[0], K.head[1]], r: K.r, stick: pointing && cur.stick ? [k.H[0] + dir[0] * 150, k.H[1] + dir[1] * 150] : null });
     };
-    for (const w of ['L', 'R']) if (!arms[w].front) drawArm(w);
     // head
     const [hx, hy0] = K.head; const hy = hy0 + breath;
     ctx.save();
-    ctx.translate(hx, hy + K.r); ctx.rotate(st.tilt + (cur.pose === 'panic' ? Math.sin(t * 25) * 0.05 : 0)); ctx.translate(-hx, -(hy + K.r));
+    ctx.translate(hx, hy + K.r); ctx.rotate(st.tilt + (pn(cur.pose) === 'kpanic' ? Math.sin(t * 25) * 0.04 : 0)); ctx.translate(-hx, -(hy + K.r));
     if (L.hairBack) hair(ctx, L.hairBack, L.hc, hx, hy, K.r, el.seed + 5);
     if (L.chip) {
       const r = K.r * 1.05;
@@ -239,7 +272,7 @@
     hair(ctx, L.hair, L.hc, hx, hy, K.r, el.seed);
     hat(ctx, L.hat, hx, hy, K.r, el.seed + 3, L.hatC);
     ctx.restore();
-    for (const w of ['L', 'R']) if (arms[w].front) drawArm(w);
+    for (const w of ['L', 'R']) drawArm(w); // arms in front of body and head, so nothing hides them
     if (el.name) V.txt(ctx, el.name, 0, K.head[1] - K.r - (L.hat === 'tophat' ? 150 : 50), { size: el.nameSize || 44, font: V.F.bold, weight: 700, c: el.nameC || V.C.ink, stroke: '#fff', sw: 8 });
     ctx.restore();
   };
