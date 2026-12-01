@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Thumbnails</title>
+<style>
+  @font-face { font-family: 'Libre Baskerville'; font-weight: 700; src: url(assets/fonts/LibreBaskerville.woff2) format('woff2'); }
+  @font-face { font-family: 'Patrick Hand'; src: url(assets/fonts/PatrickHand.woff2) format('woff2'); }
+  @font-face { font-family: 'Kalam'; font-weight: 700; src: url(assets/fonts/Kalam.woff2) format('woff2'); }
+  @font-face { font-family: 'Gochi Hand'; src: url(assets/fonts/GochiHand.woff2) format('woff2'); }
+  body { margin: 0; background: #222; }
+  canvas { display: block; margin: 0 0 12px; width: 100%; max-width: 1280px; }
+</style>
+</head>
+<body>
+<canvas id="t1" width="1280" height="720"></canvas>
+<canvas id="t2" width="1280" height="720"></canvas>
+<canvas id="t3" width="1280" height="720"></canvas>
+<script src="data/mascot_rig.js"></script>
+<script src="data/mascot_faces.js"></script>
+<script src="src/core.js"></script>
+<script src="src/draw.js"></script>
+<script src="src/rig.js"></script>
+<script src="src/mascot.js"></script>
+<script src="src/stick.js"></script>
+<script src="src/props.js"></script>
+<script>
+(async function () {
+  const V = window.V, C = V.C;
+  await Promise.all([document.fonts.load('700 60px "Libre Baskerville"'), document.fonts.load('60px "Patrick Hand"'), document.fonts.load('700 60px "Kalam"')]);
+  await V.loadImages(V.mascotImages);
+  const SERIF = '"Libre Baskerville", Georgia, serif';
+  const RED = '#e3262b', PINK = 'rgba(244,150,150,0.45)', GRAY = '#9a9a9a';
+
+  function title(ctx, lines, x = 46, y = 92, size = 64) {
+    ctx.font = '700 ' + size + 'px ' + SERIF; ctx.fillStyle = '#111'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    lines.forEach((l, i) => ctx.fillText(l, x, y + i * size * 1.18));
+  }
+  function label(ctx, s, x, y, size, color, align = 'center', weight = '700') {
+    ctx.font = weight + ' ' + size + 'px ' + SERIF; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+  }
+  // the mascot, placed by where his head centre should go
+  function mascot(ctx, o) {
+    const s = o.s, rot = o.rot || 0;
+    const vx = (700 - 698) * s, vy = (262 - 765) * s;
+    const rx = vx * Math.cos(rot) - vy * Math.sin(rot), ry = vx * Math.sin(rot) + vy * Math.cos(rot);
+    const cur = { pose: o.pose || 'idle', e: o.e || 'smile', tx: o.tx, ty: o.ty, t: -10, stick: o.stick };
+    const st = { cur, prev: cur, p: 1, x: o.hx - rx, y: o.hy - ry, s, rot, since: 1, tilt: 0 };
+    V.drawMascot(ctx, st, 2, 0, { seed: 1, enter: 'none', holdDraw: o.hold });
+  }
+  function axis(ctx, x0, x1, y, years) {
+    ctx.strokeStyle = '#cfcfcf'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+    years.forEach(([yr, x]) => label(ctx, yr, x, y + 22, 17, '#777', 'center', '400'));
+  }
+  function line(ctx, pts, color, w) { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+  function fillUnder(ctx, pts, baseY, color) { ctx.beginPath(); ctx.moveTo(pts[0][0], baseY); pts.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(pts[pts.length - 1][0], baseY); ctx.closePath(); ctx.fillStyle = color; ctx.fill(); }
+  function noisy(x0, x1, y0, y1, n, seed, amp) {
+    const r = V.rng(seed), out = [];
+    for (let i = 0; i <= n; i++) { const f = i / n; out.push([x0 + (x1 - x0) * f, y0 + (y1 - y0) * f + (r() - 0.5) * amp]); }
+    return out;
+  }
+  const bg = (ctx) => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1280, 720); };
+
+  // ---------- 1: We've Seen This Before. (Nvidia's crash vs Lucent) ----------
+  {
+    const ctx = document.getElementById('t1').getContext('2d'); bg(ctx);
+    title(ctx, ['We’ve Seen', 'This Before.']);
+    const base = 560;
+    axis(ctx, 600, 1240, base, [['2024', 650], ['2025', 900], ['2026', 1170]]);
+    const rise = noisy(600, 1060, 480, 160, 46, 7, 26).map((p, i, a) => [p[0], p[1] - Math.sin(i / a.length * 9) * 14]);
+    rise[rise.length - 1] = [1060, 150];
+    const crash = [[1060, 150], [1082, 210], [1098, 190], [1120, 280], [1138, 262], [1160, 345], [1178, 330], [1198, 400], [1222, 392]];
+    line(ctx, rise, GRAY, 3.5);
+    fillUnder(ctx, crash, base, PINK);
+    line(ctx, crash, RED, 6);
+    ctx.setLineDash([7, 7]); ctx.strokeStyle = RED; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1060, 150); ctx.lineTo(1060, base); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(1222, 392, 8, 0, 7); ctx.fillStyle = RED; ctx.fill();
+    label(ctx, '−37%', 1158, 112, 50, RED);
+    label(ctx, 'NVDA', 1180, 60, 26, '#111');
+    // Lucent echo: faint dotted line of the 2000 crash
+    const luc = [[630, 548], [690, 505], [740, 445], [780, 412], [812, 432], [852, 492], [900, 535], [950, 552]];
+    ctx.setLineDash([3, 9]); line(ctx, luc, '#b9b9b9', 3); ctx.setLineDash([]);
+    label(ctx, 'Lucent, 2000–02', 862, 462, 18, '#8a8a8a', 'left', '400'); label(ctx, '−69%', 862, 490, 24, '#8a8a8a', 'left', '700');
+    mascot(ctx, { hx: 250, hy: 470, s: 0.78, rot: 0.1, e: 'shocked', pose: 'mpanic' });
+  }
+  // ---------- 2: They Became The Bank. (guarantees vs cash) ----------
+  {
+    const ctx = document.getElementById('t2').getContext('2d'); bg(ctx);
+    title(ctx, ['They Became', 'The Bank.']);
+    const base = 590;
+    ctx.strokeStyle = '#cfcfcf'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(720, base); ctx.lineTo(1240, base); ctx.stroke();
+    // cash bar (gray) and guarantees bar (red)
+    ctx.fillStyle = '#d4d4d4'; ctx.fillRect(760, base - 190, 150, 190); ctx.strokeStyle = '#555'; ctx.lineWidth = 2.5; ctx.strokeRect(760, base - 190, 150, 190);
+    label(ctx, 'Cash', 835, base - 225, 22, '#333', 'center', '400'); label(ctx, '$53.5B', 835, base - 160, 30, '#222');
+    ctx.fillStyle = RED; ctx.fillRect(1000, base - 420, 170, 420); ctx.strokeStyle = '#7a1010'; ctx.strokeRect(1000, base - 420, 170, 420);
+    label(ctx, '$118B', 1085, base - 375, 40, '#fff'); label(ctx, 'Guaranteed', 1085, base - 330, 20, '#fff', 'center', '400');
+    ctx.setLineDash([7, 7]); ctx.strokeStyle = '#555'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(760, base - 190); ctx.lineTo(1000, base - 190); ctx.stroke(); ctx.setLineDash([]);
+    label(ctx, '2.2×', 935, base - 290, 46, RED);
+    label(ctx, 'NVIDIA', 980, 650, 22, '#4a7a00', 'center', '700');
+    // small bank with NVIDIA label under the title
+    ctx.save(); ctx.translate(165, 330); ctx.scale(0.5, 0.5); V.PROPS.bank(ctx, { seed: 4, label: 'NVIDIA' }); ctx.restore();
+    mascot(ctx, { hx: 470, hy: 470, s: 0.78, rot: -0.02, e: 'determined', pose: 'point', tx: 1000, ty: 210 });
+  }
+  // ---------- 3: Somebody Has To Pay. (money owed to Nvidia doubling) ----------
+  {
+    const ctx = document.getElementById('t3').getContext('2d'); bg(ctx);
+    title(ctx, ['Somebody', 'Has To Pay.']);
+    const base = 575;
+    axis(ctx, 600, 1240, base, [['Jan', 640], ['Apr', 830], ['Jul', 1020], ['Oct', 1205]]);
+    label(ctx, 'Money customers owe Nvidia', 920, 70, 20, '#333', 'center', '400');
+    const flat = noisy(620, 900, 440, 410, 22, 3, 16);
+    const spike = [[900, 410], [940, 395], [975, 360], [1010, 352], [1045, 300], [1080, 285], [1115, 230], [1150, 215], [1190, 160], [1215, 150]];
+    line(ctx, flat, GRAY, 3.5); fillUnder(ctx, spike, base, PINK); line(ctx, spike, RED, 6);
+    ctx.beginPath(); ctx.arc(1215, 150, 8, 0, 7); ctx.fillStyle = RED; ctx.fill();
+    label(ctx, '$38.5B', 700, 390, 26, '#555'); label(ctx, '$81B', 1160, 112, 46, RED);
+    label(ctx, '×2', 1030, 200, 44, RED);
+    // the tab
+    ctx.save(); ctx.translate(470, 548); ctx.rotate(-0.08); ctx.scale(0.55, 0.55); V.PROPS.receipt(ctx, { seed: 5, title: 'TAB', rows: 5, vals: ['$', '$$', '$$$', '$$$$', '$$$$$'], total: 'UNPAID' }, 2); ctx.restore();
+    mascot(ctx, { hx: 230, hy: 485, s: 0.78, rot: 0.06, e: 'worried', pose: 'idle' });
+  }
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
