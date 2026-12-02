@@ -48,8 +48,7 @@ function headline(c, red, white, size = 118) {
 // mascot + where his right hand ended up (world coords), so he can hold things
 function lookAt(o, tx, ty) { const ex = o.x, ey = o.y - (Mascot.RH - 167) * o.s; const dx = tx - ex, dy = ty - ey, d = Math.hypot(dx, dy) || 1; return [dx / d, Math.max(-1, Math.min(1, dy / d * 1.6))]; }
 function drawMascot(c, o, expr, pose, fx) {
-  Mascot.draw(c, T, { ...o, seed: 3, expr, pose, look: o.lookAt ? lookAt(o, ...o.lookAt) : null, lean: o.lean || 0 });
-  if (fx) rigSpace(c, o, fx);
+  Mascot.draw(c, T, { ...o, seed: 3, expr, pose, look: o.lookAt ? lookAt(o, ...o.lookAt) : null, lean: o.lean || 0, turn: o.turn || 0, faceFx: fx });
   const [ts, te] = Mascot.armAngles(pose, 'R', T); const h = Mascot.handPos('R', ts, te); const e = Mascot.E.R;
   const ew = Mascot.toWorld(o, ...[e[0] + (Mascot.S.R[0] - e[0]) * 0, e[1]]);
   return { hand: Mascot.toWorld(o, h[0], h[1]) };
@@ -75,7 +74,7 @@ function thumbA(c) {
   Stick.draw(c, T, { who: 'ding', x: 1300, y: 1070, s: 1.75, pose: 'type', face: 'scared' });
   c.save(); c.translate(1420, 800); c.scale(0.95, 0.95); c.shadowColor = 'rgba(80,255,140,0.9)'; c.shadowBlur = 50; Props.draw(c, 'laptop', T, { screen: 'notes' }); c.restore();
   // flashlight beam from the mascot onto Ding
-  const o = { x: 520, y: 1130, s: 1.55, lookAt: [1300, 420], lean: 2.5 };
+  const o = { x: 520, y: 1130, s: 1.55, lookAt: [1300, 420], lean: 3, turn: 0.45 };
   const pose = Mascot.pointAt(o, 'R', 1260, 560, 0.72);
   const h = drawMascot(c, o, 'shockBig', pose, shockFx).hand;
   c.save(); c.globalCompositeOperation = 'lighter'; const bg = c.createRadialGradient(h[0], h[1], 10, h[0], h[1], 900); bg.addColorStop(0, 'rgba(255,240,170,0.55)'); bg.addColorStop(1, 'rgba(255,240,170,0)');
@@ -117,7 +116,7 @@ function thumbB(c) {
   Stick.draw(c, 0.11, { who: 'ding', x: 1330, y: 1060, s: 1.6, rot: 0.17, pose: { L: [-135, 75], R: [115, -55] }, legs: 'run', face: 'sneaky' });
   c.save(); c.translate(1600, 520); c.rotate(-0.2); c.scale(0.55, 0.55); Props.draw(c, 'ticket', T, { text: 'SFO → BEIJING', sub: 'ONE WAY' }); c.restore();
   // furious mascot pointing at him
-  const o = { x: 470, y: 1130, s: 1.55, lookAt: [1330, 360], lean: 3 };
+  const o = { x: 470, y: 1130, s: 1.55, lookAt: [1330, 360], lean: 4, turn: 0.45 };
   drawMascot(c, o, 'furious', Mascot.pointAt(o, 'R', 1250, 470, 0.95), furyFx);
   vignette(c, 0.5);
   headline(c, 'ONE-WAY', 'TO BEIJING');
@@ -141,7 +140,7 @@ function thumbC(c) {
   hRect(c, 1150, 930, 700, 160, { fillc: '#6d4c41', line: 7, seed: 9 });
   c.save(); c.translate(1600, 870); c.rotate(-0.05); hRound(c, -150, -55, 300, 110, 12, { fillc: '#fff', line: 6, seed: 10 }); hText(c, '175 YEARS', 0, 2, { size: 60, font: BLACKF, col: '#777' }); hLine(c, [[-140, 10], [140, -12]], { line: 12, col: '#e0141c', seed: 11 }); c.restore();
   // furious mascot in the gallery
-  const o = { x: 480, y: 1130, s: 1.6, lookAt: [1420, 380], lean: 3 };
+  const o = { x: 480, y: 1130, s: 1.6, lookAt: [1420, 380], lean: 4, turn: 0.45 };
   drawMascot(c, o, 'furious', Mascot.pointAt(o, 'R', 1380, 560, 0.95), furyFx);
   vignette(c, 0.5);
   headline(c, '12 MONTHS', 'FOR THIS?', 112);

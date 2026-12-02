@@ -202,9 +202,12 @@ const Mascot = (() => {
       if (prev !== undefined && blend < 1) { const q = armAngles(prev, side, t); p = [lerp(q[0], p[0], blend), lerp(q[1], p[1], blend)]; }
       A[side] = p;
     }
-    ctx.drawImage(IMG.mascotBody, 0, 0, RW, RH);
     const exprName = o.exprFn ? o.exprFn(t) : (o.expr || 'neutral');
-    drawFace(ctx, exprName, t, o.seed || 1, o.look);
+    if (!o.noBody) {
+      if (o.turn) ctx.drawImage(bodyTurned(t, o, exprName), 0, 0, RW, RH);
+      else { ctx.drawImage(IMG.mascotBody, 0, 0, RW, RH); drawFace(ctx, exprName, t, o.seed || 1, o.look); if (o.faceFx) o.faceFx(ctx); }
+    }
+    if (o.noArms) { ctx.restore(); return; }
     drawArm(ctx, 'L', A.L[0], A.L[1]);
     drawArm(ctx, 'R', A.R[0], A.R[1]);
     if (o.stick) {
@@ -219,6 +222,32 @@ const Mascot = (() => {
       ctx.lineWidth = 5; ctx.strokeStyle = '#2a1b12'; ctx.lineCap = 'round'; ctx.stroke();
     }
     ctx.restore();
+  }
+  // Head turn (o.turn radians, + = toward screen-right): the head of the original drawing is treated as a cylinder and
+  // re-projected — face/nose/eyes slide toward the turn, the near side foreshortens, the far side widens, the outline stays
+  // put, and the effect fades out down the neck so the body is untouched.
+  function bodyTurned(t, o, exprName) {
+    const k = 2, th = o.turn;
+    const cv = document.createElement('canvas'); cv.width = RW * k; cv.height = RH * k; const g = cv.getContext('2d');
+    g.scale(k, k); g.drawImage(IMG.mascotBody, 0, 0, RW, RH); drawFace(g, exprName, t, o.seed || 1, o.look); if (o.faceFx) o.faceFx(g);
+    const src = g.getImageData(0, 0, cv.width, cv.height), out = g.createImageData(cv.width, cv.height);
+    const S_ = src.data, D = out.data, Wd = cv.width, HP = Math.PI / 2;
+    const cx = 159 * k, R = 112 * k, y1 = 278 * k, y2 = 326 * k;
+    for (let y = 0; y < cv.height; y++) {
+      const w = y >= y2 ? 0 : y <= y1 ? 1 : (y2 - y) / (y2 - y1), tt = th * w;
+      for (let x = 0; x < Wd; x++) {
+        const u = x - cx; let sx = x;
+        if (tt !== 0 && Math.abs(u) < R) {
+          const a1 = Math.asin(u / R);
+          const a = a1 <= tt ? -HP + (a1 + HP) * HP / (tt + HP) : (a1 - tt) * HP / (HP - tt);
+          sx = cx + R * Math.sin(a);
+        }
+        const x0 = Math.max(0, Math.floor(sx)), f = sx - Math.floor(sx), x1 = Math.min(Wd - 1, x0 + 1);
+        const i = (y * Wd + x) * 4, i0 = (y * Wd + x0) * 4, i1 = (y * Wd + x1) * 4;
+        D[i] = S_[i0] * (1 - f) + S_[i1] * f; D[i + 1] = S_[i0 + 1] * (1 - f) + S_[i1 + 1] * f; D[i + 2] = S_[i0 + 2] * (1 - f) + S_[i1 + 2] * f; D[i + 3] = S_[i0 + 3] * (1 - f) + S_[i1 + 3] * f;
+      }
+    }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(out, 0, 0); return cv;
   }
   function handPos(side, ts, te) {
     const s = S[side], e = E[side], h = HND[side];
