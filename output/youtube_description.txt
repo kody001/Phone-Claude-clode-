@@ -26,55 +26,55 @@ This is the story of Linwei Ding: how the alleged theft of Google's TPU and AI s
 14:42 What this means for every AI company
 
 📚 SOURCES
-U.S. Department of Justice (Office of Public Affairs): Chinese National Residing in California Arrested for Theft of AI-Related Trade Secrets from Google (Mar 6, 2024)
+DOJ: Arrest for theft of AI trade secrets from Google (Mar 2024)
 https://www.justice.gov/opa/pr/chinese-national-residing-california-arrested-theft-artificial-intelligence-related-trade
 
-U.S. Attorney's Office, N.D. California: same release (Mar 6, 2024)
+U.S. Attorney's Office, N.D. Cal. (Mar 2024)
 https://www.justice.gov/usao-ndca/pr/chinese-national-residing-california-arrested-theft-artificial-intelligence-related
 
-U.S. Department of Justice: Former Google Engineer Found Guilty of Economic Espionage and Theft of Confidential AI Technology (Jan 30, 2026)
+DOJ: Former Google engineer found guilty (Jan 2026)
 https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology
 
-NBC News: Linwei Ding was a Google software engineer. He was also a prolific thief of trade secrets, say prosecutors.
+NBC News
 https://www.nbcnews.com/tech/innovation/linwei-ding-google-software-engineer-alleged-thief-trade-secrets-rcna146623
 
-Law360: Ex-Google Software Engineer Stole AI Secrets, Feds Say
+Law360
 https://www.law360.com/articles/1810922
 
-TechTarget: Former Google engineer charged with stealing AI trade secrets
+TechTarget
 https://www.techtarget.com/searchsecurity/news/366572637/Former-Google-engineer-charged-with-stealing-AI-trade-secrets
 
-The Register: Ex-Googler nailed for stealing AI secrets for Chinese startups
+The Register
 https://www.theregister.com/2026/01/30/google_engineer_convicted_ai_secrets_china/
 
-Bloomberg Government: Ex-Google Worker Guilty of Stealing AI Tech for Chinese Firm
+Bloomberg Government
 https://news.bgov.com/litigation/ex-google-engineer-guilty-of-stealing-ai-tech-for-chinese-firm
 
-Tampa Free Press: Silicon Valley Double Agent: Jury Convicts Ex-Google Engineer In Landmark AI Espionage Case
+Tampa Free Press
 https://www.tampafp.com/silicon-valley-double-agent-jury-convicts-ex-google-engineer-in-landmark-ai-espionage-case/
 
-The Washington Times (Jan 30, 2026)
+The Washington Times
 https://www.washingtontimes.com/news/2026/jan/30/chinese-software-engineer-convicted-stealing-ai-trade-secrets-google/
 
-Android Headlines: Ex-Google Engineer Linwei Ding Gets Major Legal Break as Federal Judge Tosses Espionage Conviction
+Android Headlines
 https://www.androidheadlines.com/2026/08/ex-google-engineer-linwei-ding-conviction-economic-espionage-overturned.html
 
-Courthouse News Service: Judge acquits ex-Google engineer of economic espionage in AI secrets case
+Courthouse News: Espionage acquittal
 https://www.courthousenews.com/judge-acquits-ex-google-engineer-of-economic-espionage-in-ai-secrets-case/
 
-Courthouse News Service: Ex-Google engineer who stole trade secrets sentenced to nearly 12 months
+Courthouse News: Sentencing
 https://www.courthousenews.com/ex-google-engineer-who-stole-trade-secrets-sentenced-to-nearly-12-months
 
-KQED: Ex-Google Engineer Gets Nearly 1 Year for Stealing AI Secrets
+KQED
 https://www.kqed.org/news/12097760/ex-google-engineer-gets-nearly-1-year-for-stealing-ai-secrets
 
-South China Morning Post: US sanctions 5 Chinese entities over ex-Google engineer's AI trade secrets theft
+South China Morning Post
 https://www.scmp.com/news/china/diplomacy/article/3371434/us-sanctions-5-chinese-entities-over-ex-google-engineers-ai-trade-secrets-theft
 
-Associated Press via KSAT: Beijing blasts US sanctions on 5 Chinese firms tied to ex-Google engineer
+Associated Press (via KSAT)
 https://www.ksat.com/news/politics/2026/10/20/beijing-blasts-us-sanctions-on-5-chinese-firms-tied-to-ex-google-engineer/
 
-Associated Press via ClickOrlando: Beijing blasts US sanctions on 5 Chinese firms tied to ex-Google engineer
+Associated Press (via ClickOrlando)
 https://www.clickorlando.com/news/politics/2026/10/20/beijing-blasts-us-sanctions-on-5-chinese-firms-tied-to-ex-google-engineer/
 
 ⚖️ Note: Ding was convicted of 7 counts of theft of trade secrets and 7 counts of economic espionage in January 2026. In August 2026 the judge acquitted him of the 7 economic espionage counts; the 7 trade-secret theft convictions stand. This video is commentary and news analysis for educational purposes. Article screenshots are shown for commentary and reporting. The animated character is this channel's cartoon mascot; this video is not affiliated with or endorsed by Elon Musk, Google, or any news outlet shown.
