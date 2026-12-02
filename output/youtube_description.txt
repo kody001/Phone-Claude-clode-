@@ -1,0 +1,86 @@
+===== TITLE IDEAS =====
+He Stole Google's AI Secrets With Apple Notes… and Got 12 Months
+The Google Engineer Who Lived a Secret Double Life in China
+How Google Lost 10–15 Years of AI Work to Copy and Paste
+
+
+===== DESCRIPTION (paste into YouTube) =====
+A Google engineer copied thousands of pages of Google's most valuable AI secrets using an app that comes free on every Mac. He spent almost five months in China while he was supposed to be at work in California, and had a coworker scan his badge so it looked like he was in the office. A jury convicted him on all 14 counts. Then the judge threw out the spy part, and he was sentenced to 12 months minus one day.
+
+This is the story of Linwei Ding: how the alleged theft of Google's TPU and AI supercomputer technology happened, how Google finally caught him almost by accident, why the economic espionage convictions were thrown out, and what the case means for every big AI company.
+
+⏱️ CHAPTERS
+0:00 Guilty on all 14 counts… then 12 months
+1:25 Who is Linwei Ding?
+2:34 The Apple Notes trick
+3:40 A secret double life in China
+4:57 His own AI startup
+6:05 The badge
+6:46 How Google finally caught him
+7:58 Google calls in the FBI
+8:41 The arrest
+9:24 Espionage charges, trial and verdict
+11:02 The judge throws out the spy convictions
+12:04 Sentencing day
+13:32 U.S. sanctions and Beijing's response
+14:42 What this means for every AI company
+
+📚 SOURCES
+U.S. Department of Justice (Office of Public Affairs): Chinese National Residing in California Arrested for Theft of AI-Related Trade Secrets from Google (Mar 6, 2024)
+https://www.justice.gov/opa/pr/chinese-national-residing-california-arrested-theft-artificial-intelligence-related-trade
+
+U.S. Attorney's Office, N.D. California: same release (Mar 6, 2024)
+https://www.justice.gov/usao-ndca/pr/chinese-national-residing-california-arrested-theft-artificial-intelligence-related
+
+U.S. Department of Justice: Former Google Engineer Found Guilty of Economic Espionage and Theft of Confidential AI Technology (Jan 30, 2026)
+https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology
+
+NBC News: Linwei Ding was a Google software engineer. He was also a prolific thief of trade secrets, say prosecutors.
+https://www.nbcnews.com/tech/innovation/linwei-ding-google-software-engineer-alleged-thief-trade-secrets-rcna146623
+
+Law360: Ex-Google Software Engineer Stole AI Secrets, Feds Say
+https://www.law360.com/articles/1810922
+
+TechTarget: Former Google engineer charged with stealing AI trade secrets
+https://www.techtarget.com/searchsecurity/news/366572637/Former-Google-engineer-charged-with-stealing-AI-trade-secrets
+
+The Register: Ex-Googler nailed for stealing AI secrets for Chinese startups
+https://www.theregister.com/2026/01/30/google_engineer_convicted_ai_secrets_china/
+
+Bloomberg Government: Ex-Google Worker Guilty of Stealing AI Tech for Chinese Firm
+https://news.bgov.com/litigation/ex-google-engineer-guilty-of-stealing-ai-tech-for-chinese-firm
+
+Tampa Free Press: Silicon Valley Double Agent: Jury Convicts Ex-Google Engineer In Landmark AI Espionage Case
+https://www.tampafp.com/silicon-valley-double-agent-jury-convicts-ex-google-engineer-in-landmark-ai-espionage-case/
+
+The Washington Times (Jan 30, 2026)
+https://www.washingtontimes.com/news/2026/jan/30/chinese-software-engineer-convicted-stealing-ai-trade-secrets-google/
+
+Android Headlines: Ex-Google Engineer Linwei Ding Gets Major Legal Break as Federal Judge Tosses Espionage Conviction
+https://www.androidheadlines.com/2026/08/ex-google-engineer-linwei-ding-conviction-economic-espionage-overturned.html
+
+Courthouse News Service: Judge acquits ex-Google engineer of economic espionage in AI secrets case
+https://www.courthousenews.com/judge-acquits-ex-google-engineer-of-economic-espionage-in-ai-secrets-case/
+
+Courthouse News Service: Ex-Google engineer who stole trade secrets sentenced to nearly 12 months
+https://www.courthousenews.com/ex-google-engineer-who-stole-trade-secrets-sentenced-to-nearly-12-months
+
+KQED: Ex-Google Engineer Gets Nearly 1 Year for Stealing AI Secrets
+https://www.kqed.org/news/12097760/ex-google-engineer-gets-nearly-1-year-for-stealing-ai-secrets
+
+South China Morning Post: US sanctions 5 Chinese entities over ex-Google engineer's AI trade secrets theft
+https://www.scmp.com/news/china/diplomacy/article/3371434/us-sanctions-5-chinese-entities-over-ex-google-engineers-ai-trade-secrets-theft
+
+Associated Press via KSAT: Beijing blasts US sanctions on 5 Chinese firms tied to ex-Google engineer
+https://www.ksat.com/news/politics/2026/10/20/beijing-blasts-us-sanctions-on-5-chinese-firms-tied-to-ex-google-engineer/
+
+Associated Press via ClickOrlando: Beijing blasts US sanctions on 5 Chinese firms tied to ex-Google engineer
+https://www.clickorlando.com/news/politics/2026/10/20/beijing-blasts-us-sanctions-on-5-chinese-firms-tied-to-ex-google-engineer/
+
+⚖️ Note: Ding was convicted of 7 counts of theft of trade secrets and 7 counts of economic espionage in January 2026. In August 2026 the judge acquitted him of the 7 economic espionage counts; the 7 trade-secret theft convictions stand. This video is commentary and news analysis for educational purposes. Article screenshots are shown for commentary and reporting. The animated character is this channel's cartoon mascot; this video is not affiliated with or endorsed by Elon Musk, Google, or any news outlet shown.
+
+#Google #AI #LinweiDing #ArtificialIntelligence #TechNews #Espionage #TradeSecrets #China #SiliconValley #BusinessNews
+
+
+===== TAGS (paste into YouTube's Tags box) =====
+linwei ding, google engineer, google ai secrets, ex google engineer convicted, ai trade secrets, economic espionage, google tpu, tpu chips, apple notes, google engineer china, ai espionage case, trade secret theft, us china ai race, shanghai zhisuan, miracleplus sanctions, google security breach, ai news, tech news, silicon valley spy, judge chhabria
