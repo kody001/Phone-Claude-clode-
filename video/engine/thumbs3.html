@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Thumbnails v3</title>
+<style>html, body { margin: 0; background: #222; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="js/data_rig.js"></script>
+<script src="js/core.js"></script>
+<script src="js/props.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/stick.js"></script>
+<script>
+// Third round: clean white "explainer channel" look — Times-style headline, minimal chart with a red highlight,
+// the mascot peeking up from the bottom with a strong emotion, and a tiny side character in a corner.
+const TIMES = 'Tinos, "Times New Roman", serif', SANS = 'Arimo, Arial, sans-serif';
+const T = 2.0, RED = '#e3141b', GREY = '#9e9e9e';
+Object.assign(Mascot.EXPR, {
+  terrified: { brow: { dy: -16, tilt: -12 }, eyes: 'wide', eyeScale: 1.34, mouth: 'bigO' },
+  furious: { brow: { dy: 7, tilt: 24 }, eyes: 'wide', eyeScale: 1.12, mouth: 'shout' },
+  suspicious: { browL: { dy: 5, rot: 12 }, browR: { dy: -12, rot: 6 }, eyes: 'squint', mouth: 'flat' },
+});
+function rigSpace(c, o, fn) { c.save(); c.translate(o.x, o.y); c.scale(o.s, o.s * (1 + 0.006 * Math.sin(T * 2.1 + 3))); c.translate(-Mascot.CX, -Mascot.RH); fn(c); c.restore(); }
+function drop(c, x, y, k = 1) { c.save(); c.translate(x, y); c.scale(k, k); c.beginPath(); c.moveTo(0, -22); c.quadraticCurveTo(16, 6, 0, 14); c.quadraticCurveTo(-16, 6, 0, -22); c.fillStyle = '#8fdcff'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#1d5f8a'; c.stroke(); c.beginPath(); c.arc(-4, 2, 3.5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.restore(); }
+function fxTerrified(c) {
+  c.save(); c.beginPath(); c.ellipse(159, 136, 76, 28, 0, 0, 7); c.clip();
+  const g = c.createLinearGradient(0, 105, 0, 165); g.addColorStop(0, 'rgba(70,90,200,0.5)'); g.addColorStop(1, 'rgba(70,90,200,0)'); c.fillStyle = g; c.fillRect(60, 100, 200, 70);
+  c.strokeStyle = 'rgba(40,50,140,0.85)'; c.lineWidth = 3; for (let x = 104; x <= 216; x += 14) { c.beginPath(); c.moveTo(x, 110); c.lineTo(x, 132 + (x % 28 ? 8 : 0)); c.stroke(); }
+  c.restore();
+  drop(c, 268, 118, 1.3); drop(c, 52, 160, 1.0); drop(c, 262, 205, 0.8);
+  c.strokeStyle = INK; c.lineWidth = 5; c.lineCap = 'round';
+  for (const [x, y, d] of [[22, 110, -1], [14, 160, -1], [300, 100, 1], [308, 150, 1]]) { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + d * 12, y + 12, x, y + 26); c.stroke(); }
+}
+// tint only the pixels of the mascot's own artwork (inside a face-shaped area), so nothing spills past his outline
+function faceTint(c, paint) {
+  const off = document.createElement('canvas'); off.width = Mascot.RW; off.height = Mascot.RH; const o = off.getContext('2d');
+  o.drawImage(IMG.mascotBody, 0, 0, Mascot.RW, Mascot.RH); o.globalCompositeOperation = 'source-in'; paint(o);
+  o.globalCompositeOperation = 'destination-in'; o.beginPath(); o.ellipse(159, 200, 96, 112, 0, 0, 7); o.fill();
+  c.save(); c.globalCompositeOperation = 'multiply'; c.drawImage(off, 0, 0); c.restore();
+}
+function fxFurious(c) {
+  faceTint(c, (o) => { const g = o.createRadialGradient(159, 215, 10, 159, 215, 125); g.addColorStop(0, 'rgba(255,40,30,0.42)'); g.addColorStop(1, 'rgba(255,40,30,0.08)'); o.fillStyle = g; o.fillRect(0, 0, 320, 400); });
+  c.save(); c.translate(236, 92); c.strokeStyle = RED; c.lineWidth = 7; c.lineCap = 'round';
+  for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) { c.save(); c.rotate(a); c.beginPath(); c.moveTo(6, -18); c.quadraticCurveTo(6, -6, 18, -6); c.stroke(); c.restore(); }
+  c.restore();
+}
+function headline(c, lines, x, y, size, align = 'left', lh = 1.06) { c.save(); c.font = `700 ${size}px ${TIMES}`; c.fillStyle = '#111'; c.textAlign = align; c.textBaseline = 'alphabetic'; lines.forEach((l, i) => c.fillText(l, x, y + i * size * lh)); c.restore(); }
+function txt(c, s, x, y, size, { font = TIMES, weight = 700, col = '#111', align = 'left' } = {}) { c.save(); c.font = `${weight} ${size}px ${font}`; c.fillStyle = col; c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillText(s, x, y); c.restore(); }
+function fileIcon(c, x, y, w, h, fillc) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + w * 0.7, y); c.lineTo(x + w, y + h * 0.24); c.lineTo(x + w, y + h); c.lineTo(x, y + h); c.closePath(); c.fillStyle = fillc; c.fill(); c.lineWidth = 3; c.strokeStyle = '#7a0d0d'; c.stroke(); c.strokeStyle = 'rgba(122,13,13,0.55)'; c.lineWidth = 2.5; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(x + w * 0.18, y + h * (0.42 + i * 0.17)); c.lineTo(x + w * 0.82, y + h * (0.42 + i * 0.17)); c.stroke(); } }
+function hbar(c, x, y, w, h, col) { c.fillStyle = col; c.fillRect(x, y, w, h); c.lineWidth = 3; c.strokeStyle = col === RED ? '#8a0b0f' : '#5f5f5f'; c.strokeRect(x, y, w, h); }
+
+// ---------- 1: "500 Secret Files."
+function thumb1(c) {
+  headline(c, ['500 Secret', 'Files.'], 70, 170, 150);
+  // unit chart: 50 icons, 1 icon = 10 files
+  const x0 = 1040, y0 = 205;
+  txt(c, 'Confidential Google Files He Uploaded', x0, 160, 34, { font: SANS });
+  for (let i = 0; i < 50; i++) { const col = i % 10, row = Math.floor(i / 10); fileIcon(c, x0 + col * 80, y0 + row * 92, 58, 74, '#ffd9d9'); }
+  txt(c, '500+', 1860, 790, 160, { col: RED, align: 'right' });
+  txt(c, '1 icon = 10 files', x0, 700, 28, { font: SANS, weight: 700, col: '#555' });
+  txt(c, 'May 2022 – May 2023 · U.S. DOJ', x0, 740, 26, { font: SANS, weight: 700, col: '#888' });
+  // tiny culprit in the corner
+  Stick.draw(c, T, { who: 'ding', x: 1700, y: 1062, s: 0.55, pose: 'holdOut', held: 'notes', heldScale: 0.7, face: 'sneaky' });
+  // terrified mascot peeking up
+  const o = { x: 560, y: H + 370, s: 1.6 };
+  Mascot.draw(c, T, { ...o, seed: 3, expr: 'terrified', pose: 'headGrab' });
+  rigSpace(c, o, fxTerrified);
+}
+
+// ---------- 2: "That's It?"
+function thumb2(c) {
+  headline(c, ["That's", 'It?'], 1855, 170, 150, 'right');
+  txt(c, '2026', 80, 120, 44, { col: '#111' });
+  txt(c, 'Prison Sentence, in Months', 80, 172, 32, { font: SANS });
+  const bx = 80, k = 9.4; // px per month
+  txt(c, 'Prosecutors asked:', bx, 252, 34, { weight: 400, col: '#333' });
+  hbar(c, bx, 268, 70 * k, 84, RED); txt(c, '70 months', bx + 24, 326, 46, { col: '#fff' });
+  txt(c, 'He got:', bx, 430, 34, { weight: 400, col: '#333' });
+  hbar(c, bx, 446, 12 * k, 84, GREY); txt(c, '12 months', bx + 12 * k + 22, 504, 46, { col: RED });
+  txt(c, '(minus one day)', bx + 12 * k + 22, 548, 28, { weight: 400, col: '#555' });
+  txt(c, 'Defense asked:', bx, 622, 34, { weight: 400, col: '#333' });
+  hbar(c, bx, 638, 3 * k, 84, GREY); txt(c, '3 months', bx + 3 * k + 22, 696, 44, { col: '#333' }); txt(c, '(home confinement)', bx + 3 * k + 22, 738, 28, { weight: 400, col: '#555' });
+  // axis
+  c.strokeStyle = '#bbb'; c.lineWidth = 2; c.beginPath(); c.moveTo(bx, 790); c.lineTo(bx + 72 * k, 790); c.stroke();
+  for (const m of [0, 24, 48, 72]) { c.beginPath(); c.moveTo(bx + m * k, 784); c.lineTo(bx + m * k, 796); c.stroke(); txt(c, String(m), bx + m * k, 826, 24, { font: SANS, col: '#888', align: 'center' }); }
+  // tiny judge with gavel in the corner
+  Stick.draw(c, T, { who: 'judge', x: 860, y: 1062, s: 0.55, pose: 'gavel', held: 'gavel', heldScale: 0.95, heldOpts: { rot: -1.2 }, face: 'flat' });
+  // furious mascot peeking up on the right
+  const o = { x: 1480, y: H + 380, s: 1.6 };
+  Mascot.draw(c, T, { ...o, seed: 3, expr: 'furious', pose: 'hips' });
+  rigSpace(c, o, fxFurious);
+}
+
+// ---------- 3: "Nobody Noticed."
+function thumb3(c) {
+  headline(c, ['Nobody', 'Noticed.'], 70, 170, 150);
+  const x0 = 1000;
+  txt(c, 'His 2022–23 Trip to China', x0, 160, 34, { font: SANS });
+  txt(c, 'Days in China (Oct 29 – Mar 25):', x0, 240, 32, { weight: 400, col: '#333' });
+  hbar(c, x0, 258, 147 * 5.4, 84, RED); txt(c, '147 days', x0 + 24, 316, 46, { col: '#fff' });
+  txt(c, 'Times Google noticed:', x0, 420, 32, { weight: 400, col: '#333' });
+  hbar(c, x0, 438, 6, 84, GREY); txt(c, '0', x0 + 30, 500, 64, { col: RED });
+  txt(c, 'Source: U.S. DOJ indictment', x0, 580, 24, { font: SANS, col: '#888' });
+  // sleepy Google building with a face (objects get eyes in this style)
+  c.save(); c.translate(1580, 820); c.scale(1.15, 1.15); Props.draw(c, 'building', T, { google: true });
+  c.fillStyle = '#e9eef3'; c.fillRect(-100, -40, 200, 90);
+  c.lineWidth = 6; c.strokeStyle = INK; c.lineCap = 'round';
+  for (const ex of [-42, 42]) { c.beginPath(); c.arc(ex, -10, 22, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke(); }
+  c.beginPath(); c.ellipse(0, 30, 14, 9, 0, 0, 7); c.stroke();
+  c.restore();
+  txt(c, 'z', 1745, 640, 52, { font: SANS, col: '#4285F4' }); txt(c, 'z', 1785, 590, 66, { font: SANS, col: '#4285F4' }); txt(c, 'Z', 1830, 530, 82, { font: SANS, col: '#4285F4' });
+  // tiny Ding sneaking past with a suitcase
+  Stick.draw(c, 0.4, { who: 'ding', x: 1180, y: 1062, s: 0.55, pose: 'hold', held: 'briefcase', heldScale: 0.45, legs: 'walk', face: 'sneaky' });
+  // suspicious mascot
+  const o = { x: 540, y: H + 380, s: 1.6 };
+  Mascot.draw(c, T, { ...o, seed: 3, expr: 'suspicious', pose: 'idle' });
+  rigSpace(c, o, (cc) => drop(cc, 262, 120, 1.0));
+}
+
+(async () => {
+  const fonts = [['Patrick Hand', 'assets/fonts/patrick-hand.woff2', '400'], ['Nunito', 'assets/fonts/nunito-900.woff2', '900'],
+                 ['Tinos', 'assets/fonts/tinos-700.woff2', '700'], ['Tinos', 'assets/fonts/tinos-400.woff2', '400'], ['Arimo', 'assets/fonts/arimo-700.woff2', '700']];
+  await Promise.all(fonts.map(([f, u, w]) => new FontFace(f, `url(${u})`, { weight: w }).load().then(ff => document.fonts.add(ff))));
+  await Promise.all([
+    loadImage('mascotBody', 'assets/mascot/body.png'),
+    ...['armL_up', 'armL_lo', 'armR_up', 'armR_lo'].map(k => loadImage(k, `assets/mascot/${k}.png`)),
+    ...['eyeL', 'eyeR', 'browL', 'browR', 'mouth'].map(k => loadImage('feat_' + k, `assets/mascot/feat_${k}.png`)),
+  ]);
+  const c = document.getElementById('c').getContext('2d');
+  window.draw = (n) => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); ({ A: thumb1, B: thumb2, C: thumb3 })[n](c); return true; };
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
