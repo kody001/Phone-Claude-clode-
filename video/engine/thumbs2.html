@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Thumbnails v2</title>
+<style>html, body { margin: 0; background: #222; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="js/data_rig.js"></script>
+<script src="js/data_shots.js"></script>
+<script src="js/core.js"></script>
+<script src="js/props.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/stick.js"></script>
+<script>
+// Second round of thumbnails: louder compositions and a strongly emotional mascot.
+const SERIF = '"Libre Baskerville", Georgia, serif', BLACKF = '"Archivo Black", "Nunito", sans-serif';
+const T = 2.0;
+// stronger, thumbnail-only expressions (still built from the mascot's own eye/brow sprites)
+Object.assign(Mascot.EXPR, {
+  terrified: { brow: { dy: -16, tilt: -12 }, eyes: 'wide', eyeScale: 1.34, mouth: 'bigO' },
+  furious: { brow: { dy: 7, tilt: 24 }, eyes: 'wide', eyeScale: 1.12, mouth: 'shout' },
+  suspicious: { browL: { dy: 5, rot: 12 }, browR: { dy: -12, rot: 6 }, eyes: 'squint', mouth: 'smirk' },
+});
+
+// run fn in the mascot's own (rig) coordinates
+function rigSpace(c, o, fn) { const s = o.s; c.save(); c.translate(o.x, o.y); c.scale(s, s * (1 + 0.006 * Math.sin(T * 2.1 + 3))); c.translate(-Mascot.CX, -Mascot.RH); fn(c); c.restore(); }
+function drop(c, x, y, k = 1) { c.save(); c.translate(x, y); c.scale(k, k); c.beginPath(); c.moveTo(0, -22); c.quadraticCurveTo(16, 6, 0, 14); c.quadraticCurveTo(-16, 6, 0, -22); c.fillStyle = '#8fdcff'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#1d5f8a'; c.stroke(); c.beginPath(); c.arc(-4, 2, 3.5, 0, 7); c.fillStyle = '#fff'; c.fill(); c.restore(); }
+function fxTerrified(c) {
+  // cold "gloom" lines across the forehead, sweat drops, shake marks
+  c.save(); c.beginPath(); c.ellipse(159, 136, 76, 28, 0, 0, 7); c.clip();
+  const g = c.createLinearGradient(0, 95, 0, 165); g.addColorStop(0, 'rgba(70,90,200,0.55)'); g.addColorStop(1, 'rgba(70,90,200,0)'); c.fillStyle = g; c.fillRect(60, 90, 200, 80);
+  c.strokeStyle = 'rgba(40,50,140,0.85)'; c.lineWidth = 3; for (let x = 104; x <= 216; x += 14) { c.beginPath(); c.moveTo(x, 110); c.lineTo(x, 110 + 22 + (x % 28 ? 8 : 0)); c.stroke(); }
+  c.restore();
+  drop(c, 268, 118, 1.3); drop(c, 52, 160, 1.0); drop(c, 262, 205, 0.8);
+  c.strokeStyle = INK; c.lineWidth = 5; c.lineCap = 'round';
+  for (const [x, y, d] of [[22, 110, -1], [14, 160, -1], [300, 100, 1], [308, 150, 1]]) { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + d * 12, y + 12, x, y + 26); c.stroke(); }
+}
+function fxFurious(c) {
+  c.save(); c.beginPath(); c.ellipse(159, 205, 92, 105, 0, 0, 7); c.clip();
+  const g = c.createRadialGradient(159, 215, 10, 159, 215, 120); g.addColorStop(0, 'rgba(255,40,30,0.38)'); g.addColorStop(1, 'rgba(255,40,30,0.05)');
+  c.globalCompositeOperation = 'multiply'; c.fillStyle = g; c.fillRect(60, 90, 200, 240); c.restore();
+  // anger vein mark
+  c.save(); c.translate(236, 92); c.strokeStyle = '#e0141c'; c.lineWidth = 7; c.lineCap = 'round';
+  for (const a of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) { c.save(); c.rotate(a); c.beginPath(); c.moveTo(6, -18); c.quadraticCurveTo(6, -6, 18, -6); c.stroke(); c.restore(); }
+  c.restore();
+  // steam puffs from the ears
+  for (const [x, y, d] of [[30, 150, -1], [290, 150, 1]]) { for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(x + d * i * 18, y - i * 22, 14 + i * 4, 0, 7); c.fillStyle = '#ffffff'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#999'; c.stroke(); } }
+}
+function bigText(c, parts, x, y, size, { stroke = 20, align = 'center' } = {}) {
+  // parts: [{t, fill, box}] drawn in one line
+  c.save(); c.font = `400 ${size}px ${BLACKF}`; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  const sp = size * 0.28; const ws = parts.map(p => c.measureText(p.t).width); const total = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
+  let cx = align === 'center' ? x - total / 2 : x;
+  parts.forEach((p, i) => {
+    if (p.box) { c.fillStyle = p.box; c.beginPath(); c.roundRect(cx - size * 0.14, y - size * 0.62, ws[i] + size * 0.28, size * 1.22, size * 0.14); c.fill(); c.lineWidth = 8; c.strokeStyle = '#000'; c.stroke(); }
+    c.lineWidth = stroke; c.strokeStyle = '#000'; c.strokeText(p.t, cx, y + size * 0.04); c.fillStyle = p.fill || '#fff'; c.fillText(p.t, cx, y + size * 0.04);
+    cx += ws[i] + sp;
+  });
+  c.restore();
+}
+function sunburst(c, cx, cy, a, b, n = 22) { for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2; c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 2400, a0, a0 + Math.PI * 2 / n + 0.002); c.closePath(); c.fillStyle = i % 2 ? a : b; c.fill(); } }
+
+// ---------- 1: "500 SECRET FILES" — files pouring out of Google, terrified mascot
+function thumb1(c) {
+  const g = c.createRadialGradient(700, 600, 60, 700, 600, 1300); g.addColorStop(0, '#5a0d14'); g.addColorStop(0.5, '#25060c'); g.addColorStop(1, '#070205'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // glowing laptop with Google's G
+  c.save(); c.translate(430, 760); c.scale(1.75, 1.75); c.shadowColor = 'rgba(255,60,60,0.8)'; c.shadowBlur = 50; Props.draw(c, 'laptop', T, { screenCol: '#0d1b2a' }); c.restore();
+  c.save(); c.translate(430, 655); Props.draw(c, 'gLogo', T, { w: 120 }); c.restore();
+  // stream of secret files arcing out of the laptop
+  for (let i = 0; i < 16; i++) {
+    const k = i / 15; const x = 470 + k * 760 + Math.sin(i * 2.3) * 40, y = 560 - Math.sin(k * Math.PI) * 330 + Math.cos(i * 1.7) * 30;
+    c.save(); c.translate(x, y); c.rotate((rnd(i + 2) - 0.5) * 1.2); const s = 0.42 + k * 0.28; c.scale(s, s); c.shadowColor = 'rgba(255,200,80,0.6)'; c.shadowBlur = 25;
+    Props.draw(c, i % 3 === 0 ? 'pdf' : 'page', T, { title: 'TOP\nSECRET', tcol: '#d62828', tsize: 26, seed: 40 + i, stamp: i % 3 === 1 ? 'SECRET' : null }); c.restore();
+  }
+  // Ding sneaking off with an armful
+  Stick.draw(c, 0.4, { who: 'ding', x: 1070, y: 1085, s: 1.0, pose: 'hold', held: 'stack', heldScale: 0.55, heldOpts: { n: 6, title: 'SECRET', tcol: '#d62828' }, legs: 'walk', face: 'sneaky' });
+  // terrified mascot
+  const o = { x: 1560, y: H + 300, s: 1.8 };
+  Mascot.draw(c, T, { ...o, seed: 3, expr: 'terrified', pose: 'headGrab' });
+  rigSpace(c, o, fxTerrified);
+  // headline + arrow
+  bigText(c, [{ t: '500', fill: '#ffd60a' }, { t: 'SECRET', box: '#e8141c' }, { t: 'FILES' }], 960, 118, 150);
+  hArrow(c, [560, 235], [700, 360], { col: '#ffd60a', line: 14, head: 42, bend: -0.25 });
+}
+
+// ---------- 2: "STOLEN WITH NOTES?!" — loud sunburst, furious mascot
+function thumb2(c) {
+  sunburst(c, 760, 560, '#ff7a00', '#ff9f1c'); const v = c.createRadialGradient(760, 560, 300, 760, 560, 1300); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(60,0,0,0.55)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  // giant notes icon swallowing Google's AI chip
+  c.save(); c.translate(720, 620); c.rotate(-0.08); c.scale(2.3, 2.3); c.shadowColor = 'rgba(0,0,0,0.45)'; c.shadowBlur = 30; c.shadowOffsetY = 12; Props.draw(c, 'notes', T, {}); c.restore();
+  c.save(); c.translate(700, 650); c.rotate(-0.08); c.scale(0.95, 0.95); c.shadowColor = 'rgba(60,255,120,0.9)'; c.shadowBlur = 50; Props.draw(c, 'chip', T, { label: 'TPU' }); c.restore();
+  c.save(); c.translate(360, 420); Props.draw(c, 'gLogo', T, { w: 150 }); c.restore();
+  hArrow(c, [420, 470], [560, 560], { col: '#fff', line: 12, head: 34, bend: 0.2 });
+  // smug Ding
+  Stick.draw(c, T, { who: 'ding', x: 230, y: 1080, s: 1.0, pose: 'hips', face: 'smug' });
+  // furious mascot pointing at it
+  const o = { x: 1540, y: H + 300, s: 1.8 };
+  Mascot.draw(c, T, { ...o, seed: 3, expr: 'furious', pose: Mascot.pointAt(o, 'L', 900, 560, 0.95) });
+  rigSpace(c, o, fxFurious);
+  bigText(c, [{ t: 'STOLEN WITH' }, { t: 'NOTES?!', fill: '#ffe14d', box: '#111' }], 960, 112, 128);
+}
+
+// ---------- 3: "Not Him." — white, serif headline, circled security-cam frame, suspicious mascot
+function thumb3(c) {
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  c.save(); c.font = `700 150px ${SERIF}`; c.fillStyle = INK; c.fillText('Not Him.', 70, 175); c.restore();
+  c.save(); c.font = `700 44px ${SERIF}`; c.fillStyle = '#e01b1b'; c.fillText('Badge scanned: Dec 4, 6, 8', 76, 250); c.fillStyle = '#333'; c.fillText('(he was in China)', 76, 305); c.restore();
+  // security monitor with the coworker at the badge reader
+  c.save(); c.translate(1300, 470); c.scale(2.55, 2.55);
+  Props.draw(c, 'monitor', T, { rec: true, stamp: 'DEC 04 2023', bg: '#3d4a3d', draw: (cc, t) => { cc.save(); cc.translate(-40, 74); cc.scale(0.34, 0.34); Stick.draw(cc, T, { who: 'coworker', x: 0, y: 0, s: 1, pose: 'holdOut', held: 'badge', heldScale: 0.5, face: 'nervous' }); cc.restore(); cc.save(); cc.translate(40, 30); cc.scale(0.28, 0.28); Props.draw(cc, 'scanner', 0.1, { beep: true }); cc.restore(); } });
+  c.restore();
+  hLoop(c, 1215, 500, 150, 225, 1, { line: 12, col: '#e01b1b', seed: 4 });
+  hText(c, 'WHO IS THIS?', 1300, 960, { size: 72, col: '#e01b1b', font: BLACKF });
+  // suspicious mascot pointing with the stick
+  const o = { x: 520, y: H + 380, s: 1.7 };
+  Mascot.draw(c, T, { ...o, seed: 3, expr: 'suspicious', pose: Mascot.pointAt(o, 'R', 1150, 520, 0.7), stick: [1150, 520], stickSide: 'R', stickLen: 360 });
+  rigSpace(c, o, (cc) => { drop(cc, 262, 120, 0.9); });
+}
+
+(async () => {
+  const fonts = [['Patrick Hand', 'assets/fonts/patrick-hand.woff2', '400'], ['Gochi Hand', 'assets/fonts/gochi-hand.woff2', '400'],
+                 ['Nunito', 'assets/fonts/nunito-900.woff2', '900'], ['Libre Baskerville', 'assets/fonts/libre-baskerville-700.woff2', '700'], ['Archivo Black', 'assets/fonts/archivo-black.woff2', '400']];
+  await Promise.all(fonts.map(([f, u, w]) => new FontFace(f, `url(${u})`, { weight: w }).load().then(ff => document.fonts.add(ff))));
+  await Promise.all([
+    loadImage('mascotBody', 'assets/mascot/body.png'),
+    ...['armL_up', 'armL_lo', 'armR_up', 'armR_lo'].map(k => loadImage(k, `assets/mascot/${k}.png`)),
+    ...['eyeL', 'eyeR', 'browL', 'browR', 'mouth'].map(k => loadImage('feat_' + k, `assets/mascot/feat_${k}.png`)),
+    loadImage('gLogo', 'assets/img/Google_G_logo.svg'),
+  ]);
+  const c = document.getElementById('c').getContext('2d');
+  window.draw = (n) => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); ({ A: thumb1, B: thumb2, C: thumb3 })[n](c); return true; };
+  window.READY = true;
+})();
+</script>
+</body>
+</html>

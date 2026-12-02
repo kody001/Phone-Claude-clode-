@@ -8,7 +8,7 @@ const path = require('path'), fs = require('fs');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.on('pageerror', e => console.log('PAGEERROR', e.message));
-  await page.goto('http://127.0.0.1:8795/thumbs.html');
+  await page.goto('http://127.0.0.1:8795/' + (process.argv[3] || 'thumbs.html'));
   await page.waitForFunction(() => window.READY === true);
   for (const n of ['A', 'B', 'C']) {
     const url = await page.evaluate(n => { window.draw(n); return document.getElementById('c').toDataURL('image/png'); }, n);
