@@ -1,0 +1,846 @@
+{
+ "doj_opa_2024__head": {
+  "url": "https://www.justice.gov/opa/pr/chinese-national-residing-california-arrested-theft-artificial-intelligence-related-trade",
+  "source": "U.S. Department of Justice, Mar 6 2024",
+  "w": 1280,
+  "h": 720,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "Chinese National Residing in California Arrested for Theft of Artificial Intelligence-Related Trade Secrets from Google",
+    "rects": [
+     [
+      160,
+      540.484375,
+      918.484375,
+      49
+     ],
+     [
+      160,
+      591.234375,
+      916.96875,
+      49
+     ],
+     [
+      160,
+      641.984375,
+      219.25,
+      49
+     ]
+    ]
+   }
+  ]
+ },
+ "doj_opa_2024__applenotes": {
+  "url": "https://www.justice.gov/opa/pr/chinese-national-residing-california-arrested-theft-artificial-intelligence-related-trade",
+  "source": "U.S. Department of Justice, Mar 6 2024",
+  "w": 1032,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "he allegedly copied data from Google source files into the Apple Notes application on his Google-issued MacBook laptop",
+    "rects": [
+     [
+      268.84375,
+      259.953125,
+      718.734375,
+      19
+     ],
+     [
+      36,
+      283.953125,
+      172.609375,
+      19
+     ]
+    ]
+   },
+   {
+    "quote": "By then converting the Apple Notes into PDF files and uploading them from the Google network into as separate account, Ding allegedly evaded detection by Google\u2019s data loss prevention systems",
+    "rects": [
+     [
+      215.96875,
+      283.953125,
+      759.015625,
+      19
+     ],
+     [
+      36,
+      307.953125,
+      681.203125,
+      19
+     ]
+    ]
+   }
+  ]
+ },
+ "doj_ndca_2024__cto_trip": {
+  "url": "https://www.justice.gov/usao-ndca/pr/chinese-national-residing-california-arrested-theft-artificial-intelligence-related",
+  "source": "U.S. Attorney's Office N.D. Cal., Mar 6 2024",
+  "w": 1032,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "Ding had been offered the position of Chief Technology Officer for the company",
+    "rects": [
+     [
+      243.40625,
+      260,
+      587.171875,
+      19
+     ]
+    ]
+   },
+   {
+    "quote": "Ding allegedly traveled to the PRC on Oct. 29, 2022, and remained there until March 25, 2023",
+    "rects": [
+     [
+      837.9375,
+      260,
+      106.609375,
+      19
+     ],
+     [
+      36,
+      284,
+      579.453125,
+      19
+     ]
+    ]
+   },
+   {
+    "quote": "Ding was the new company\u2019s Chief Technology Officer and that Ding owned 20% of the company\u2019s stock",
+    "rects": [
+     [
+      770.59375,
+      308,
+      212.046875,
+      19
+     ],
+     [
+      36,
+      332,
+      552.140625,
+      19
+     ]
+    ]
+   }
+  ]
+ },
+ "doj_ndca_2024__tenk": {
+  "url": "https://www.justice.gov/usao-ndca/pr/chinese-national-residing-california-arrested-theft-artificial-intelligence-related",
+  "source": "U.S. Attorney's Office N.D. Cal., Mar 6 2024",
+  "w": 1032,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "we have experience with Google's ten-thousand-card computational power platform; we just need to replicate and upgrade it",
+    "rects": [
+     [
+      884.9375,
+      260,
+      59.953125,
+      19
+     ],
+     [
+      36,
+      284,
+      857.390625,
+      19
+     ]
+    ]
+   }
+  ]
+ },
+ "nbc_double_life__head": {
+  "url": "https://www.nbcnews.com/tech/innovation/linwei-ding-google-software-engineer-alleged-thief-trade-secrets-rcna146623",
+  "source": "NBC News",
+  "w": 1280,
+  "h": 640,
+  "dsf": 2,
+  "highlights": []
+ },
+ "nbc_double_life__selman": {
+  "url": "https://www.nbcnews.com/tech/innovation/linwei-ding-google-software-engineer-alleged-thief-trade-secrets-rcna146623",
+  "source": "NBC News",
+  "w": 632,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "representing 10 to 15 years of work by Google scientists",
+    "rects": [
+     [
+      350.828125,
+      260,
+      235.25,
+      21
+     ],
+     [
+      36,
+      287,
+      206.234375,
+      21
+     ]
+    ]
+   }
+  ]
+ },
+ "nbc_double_life__travel": {
+  "url": "https://www.nbcnews.com/tech/innovation/linwei-ding-google-software-engineer-alleged-thief-trade-secrets-rcna146623",
+  "source": "NBC News",
+  "w": 632,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "Google did not have systems in place to monitor the travel of employees working on sensitive technology",
+    "rects": [
+     [
+      36,
+      259.5,
+      492.34375,
+      21
+     ],
+     [
+      36,
+      286.5,
+      351.890625,
+      21
+     ]
+    ]
+   }
+  ]
+ },
+ "nbc_double_life__figliuzzi": {
+  "url": "https://www.nbcnews.com/tech/innovation/linwei-ding-google-software-engineer-alleged-thief-trade-secrets-rcna146623",
+  "source": "NBC News",
+  "w": 632,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "No question there was a ball dropped here",
+    "rects": [
+     [
+      44.953125,
+      259.5,
+      344.984375,
+      21
+     ]
+    ]
+   }
+  ]
+ },
+ "doj_verdict_2026__head": {
+  "url": "https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology",
+  "source": "U.S. Department of Justice, Jan 30 2026",
+  "w": 1280,
+  "h": 720,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "Former Google Engineer Found Guilty of Economic Espionage and Theft of Confidential AI Technology",
+    "rects": [
+     [
+      160,
+      311.953125,
+      722.640625,
+      18
+     ]
+    ]
+   }
+  ]
+ },
+ "doj_verdict_2026__firstever": {
+  "url": "https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology",
+  "source": "U.S. Department of Justice, Jan 30 2026",
+  "w": 784,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "first-ever conviction on AI-related economic espionage charges",
+    "rects": [
+     [
+      615.109375,
+      260,
+      68.65625,
+      19
+     ],
+     [
+      36,
+      284,
+      394.625,
+      19
+     ]
+    ]
+   }
+  ]
+ },
+ "doj_verdict_2026__talent": {
+  "url": "https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology",
+  "source": "U.S. Department of Justice, Jan 30 2026",
+  "w": 784,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "in late 2023 Ding applied for a government sponsored \u201ctalent plan\u201d in Shanghai",
+    "rects": [
+     [
+      364.40625,
+      260,
+      316.75,
+      19
+     ],
+     [
+      36,
+      284,
+      265.484375,
+      19
+     ]
+    ]
+   },
+   {
+    "quote": "help China to have computing power infrastructure capabilities that are on par with the international level",
+    "rects": [
+     [
+      269.125,
+      356,
+      465.3125,
+      19
+     ],
+     [
+      36,
+      380,
+      309.59375,
+      19
+     ]
+    ]
+   }
+  ]
+ },
+ "doj_verdict_2026__quotes": {
+  "url": "https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology",
+  "source": "U.S. Department of Justice, Jan 30 2026",
+  "w": 784,
+  "h": 820,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "This conviction exposes a calculated breach of trust",
+    "rects": [
+     [
+      43.046875,
+      260,
+      382.796875,
+      19
+     ]
+    ]
+   },
+   {
+    "quote": "Linwei Ding betrayed both the U.S. and his employer",
+    "rects": [
+     [
+      580.140625,
+      420,
+      155.890625,
+      19
+     ],
+     [
+      36,
+      444,
+      224,
+      19
+     ]
+    ]
+   }
+  ]
+ },
+ "law360__badge": {
+  "url": "https://www.law360.com/articles/1810922",
+  "source": "Law360",
+  "w": 712,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "another employee scann[ed] Ding's access badge on December 4, 6, and 8, 2023, making it appear as though Ding had been working from his U.S. Google office",
+    "rects": [
+     [
+      572.953125,
+      259.59375,
+      51.015625,
+      15
+     ],
+     [
+      36,
+      283.59375,
+      605.5,
+      15
+     ],
+     [
+      36,
+      307.59375,
+      381.296875,
+      15
+     ]
+    ]
+   }
+  ]
+ },
+ "register_2026__head": {
+  "url": "https://www.theregister.com/2026/01/30/google_engineer_convicted_ai_secrets_china/",
+  "source": "The Register",
+  "w": 1280,
+  "h": 680,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "Ex-Googler nailed for stealing AI secrets for Chinese startups",
+    "rects": [
+     [
+      51.1875,
+      353.953125,
+      1037.203125,
+      52
+     ],
+     [
+      51.1875,
+      404.546875,
+      165.109375,
+      52
+     ]
+    ]
+   }
+  ]
+ },
+ "register_2026__timeline": {
+  "url": "https://www.theregister.com/2026/01/30/google_engineer_convicted_ai_secrets_china/",
+  "source": "The Register",
+  "w": 1072,
+  "h": 900,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "signed a Self-Deletion Affidavit",
+    "rects": [
+     [
+      531.234375,
+      117.328125,
+      244.09375,
+      21
+     ]
+    ]
+   },
+   {
+    "quote": "On December 26, 2023, he emailed his manager to resign from Google",
+    "rects": [
+     [
+      240.078125,
+      248.6875,
+      559,
+      21
+     ]
+    ]
+   },
+   {
+    "quote": "suspended Ding's network access, remotely locked his Google laptop",
+    "rects": [
+     [
+      408.28125,
+      322.453125,
+      405.515625,
+      21
+     ],
+     [
+      47.1875,
+      351.25,
+      139.703125,
+      21
+     ]
+    ]
+   },
+   {
+    "quote": "They found surveillance footage that showed another employee scanning Ding's building access badge",
+    "rects": [
+     [
+      47.1875,
+      396.21875,
+      765.796875,
+      21
+     ],
+     [
+      47.1875,
+      425.015625,
+      49.703125,
+      21
+     ]
+    ]
+   }
+  ]
+ },
+ "techtarget__garland": {
+  "url": "https://www.techtarget.com/searchsecurity/news/366572637/Former-Google-engineer-charged-with-stealing-AI-trade-secrets",
+  "source": "TechTarget",
+  "w": 687,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "will not tolerate the theft of artificial intelligence",
+    "rects": [
+     [
+      246,
+      259.859375,
+      399.59375,
+      23
+     ]
+    ]
+   }
+  ]
+ },
+ "bgov__head": {
+  "url": "https://news.bgov.com/litigation/ex-google-engineer-guilty-of-stealing-ai-tech-for-chinese-firm",
+  "source": "Bloomberg Government",
+  "w": 1032,
+  "h": 620,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "Ex-Google Worker Guilty of Stealing AI Tech for Chinese Firm",
+    "rects": [
+     [
+      36,
+      216,
+      892.8125,
+      47
+     ],
+     [
+      36,
+      258,
+      71.53125,
+      47
+     ]
+    ]
+   }
+  ]
+ },
+ "tampafp__head": {
+  "url": "https://www.tampafp.com/silicon-valley-double-agent-jury-convicts-ex-google-engineer-in-landmark-ai-espionage-case/",
+  "source": "Tampa Free Press",
+  "w": 787.296875,
+  "h": 620,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "Silicon Valley Double Agent",
+    "rects": [
+     [
+      36,
+      172,
+      370.734375,
+      35
+     ]
+    ]
+   }
+  ]
+ },
+ "androidh__head": {
+  "url": "https://www.androidheadlines.com/2026/08/ex-google-engineer-linwei-ding-conviction-economic-espionage-overturned.html",
+  "source": "Android Headlines",
+  "w": 1280,
+  "h": 900,
+  "dsf": 1,
+  "style": "underline",
+  "highlights": [
+   {
+    "quote": "Federal Judge Tosses Espionage Conviction",
+    "rects": [
+     [
+      153,
+      268,
+      620,
+      46
+     ],
+     [
+      153,
+      318,
+      204,
+      46
+     ]
+    ]
+   }
+  ]
+ },
+ "courthouse__sentence": {
+  "url": "https://www.courthousenews.com/ex-google-engineer-who-stole-trade-secrets-sentenced-to-nearly-12-months",
+  "source": "Courthouse News Service",
+  "w": 712,
+  "h": 860,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "sentenced Linwei Ding to 12 months, minus one day, with two years of supervised release",
+    "rects": [
+     [
+      343.234375,
+      119.765625,
+      328.71875,
+      28
+     ],
+     [
+      36,
+      151.765625,
+      459.53125,
+      28
+     ]
+    ]
+   },
+   {
+    "quote": "the government sought a sentence of 70 months in prison",
+    "rects": [
+     [
+      143.71875,
+      659.765625,
+      510.625,
+      28
+     ]
+    ]
+   },
+   {
+    "quote": "requested a sentence of three months\u2019 home confinement",
+    "rects": [
+     [
+      524.890625,
+      357.765625,
+      102.84375,
+      28
+     ],
+     [
+      36,
+      389.765625,
+      405.96875,
+      28
+     ]
+    ]
+   }
+  ]
+ },
+ "kqed__brazen": {
+  "url": "https://www.kqed.org/news/12097760/ex-google-engineer-gets-nearly-1-year-for-stealing-ai-secrets",
+  "source": "KQED",
+  "w": 922,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "systematic, brazen effort to steal Google\u2019s property",
+    "rects": [
+     [
+      774.78125,
+      259.671875,
+      89.4375,
+      22
+     ],
+     [
+      36,
+      292.671875,
+      313.234375,
+      22
+     ]
+    ]
+   }
+  ]
+ },
+ "kqed__restitution": {
+  "url": "https://www.kqed.org/news/12097760/ex-google-engineer-gets-nearly-1-year-for-stealing-ai-secrets",
+  "source": "KQED",
+  "w": 922,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "he owes restitution of more than $189,000",
+    "rects": [
+     [
+      720.8125,
+      259.6875,
+      151.09375,
+      22
+     ],
+     [
+      36,
+      292.6875,
+      182.1875,
+      22
+     ]
+    ]
+   }
+  ]
+ },
+ "scmp__head": {
+  "url": "https://www.scmp.com/news/china/diplomacy/article/3371434/us-sanctions-5-chinese-entities-over-ex-google-engineers-ai-trade-secrets-theft",
+  "source": "South China Morning Post",
+  "w": 920,
+  "h": 640,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "US sanctions 5 Chinese entities over ex-Google engineer\u2019s AI trade secrets theft",
+    "rects": [
+     [
+      292.171875,
+      18,
+      460.84375,
+      16
+     ]
+    ]
+   }
+  ]
+ },
+ "ksat__sigtheft": {
+  "url": "https://www.ksat.com/news/politics/2026/10/20/beijing-blasts-us-sanctions-on-5-chinese-firms-tied-to-ex-google-engineer/",
+  "source": "Associated Press via KSAT",
+  "w": 864,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "has knowingly engaged in, or benefitted from, significant theft of trade secrets of United States persons",
+    "rects": [
+     [
+      104.921875,
+      259.515625,
+      705.015625,
+      22
+     ],
+     [
+      36,
+      291.515625,
+      60.0625,
+      22
+     ]
+    ]
+   }
+  ]
+ },
+ "clickorlando__erroneous": {
+  "url": "https://www.clickorlando.com/news/politics/2026/10/20/beijing-blasts-us-sanctions-on-5-chinese-firms-tied-to-ex-google-engineer/",
+  "source": "Associated Press via ClickOrlando",
+  "w": 864,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "correct its erroneous practice",
+    "rects": [
+     [
+      302.671875,
+      259.515625,
+      219.140625,
+      22
+     ]
+    ]
+   }
+  ]
+ },
+ "cn_acquit__feeble": {
+  "url": "https://www.courthousenews.com/judge-acquits-ex-google-engineer-of-economic-espionage-in-ai-secrets-case/",
+  "source": "Courthouse News Service",
+  "w": 712,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "ad hoc, disorganized and feeble",
+    "rects": [
+     [
+      476.90625,
+      260,
+      183.625,
+      28
+     ],
+     [
+      36,
+      292,
+      92.28125,
+      28
+     ]
+    ]
+   }
+  ]
+ },
+ "cn_acquit__jeopardy": {
+  "url": "https://www.courthousenews.com/judge-acquits-ex-google-engineer-of-economic-espionage-in-ai-secrets-case/",
+  "source": "Courthouse News Service",
+  "w": 712,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "the order mandates acquittal of the charges, rather than opening the possibility of a new trial, due to protections against double jeopardy",
+    "rects": [
+     [
+      183.71875,
+      260,
+      452.453125,
+      28
+     ],
+     [
+      36,
+      292,
+      609.78125,
+      28
+     ],
+     [
+      36,
+      324,
+      142.03125,
+      28
+     ]
+    ]
+   }
+  ]
+ },
+ "doj_verdict_2026__maxsentence": {
+  "url": "https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology",
+  "source": "U.S. Department of Justice, Jan 30 2026",
+  "w": 784,
+  "h": 760,
+  "dsf": 2,
+  "highlights": [
+   {
+    "quote": "maximum sentence of 10 years in prison for each count of theft of trade secrets",
+    "rects": [
+     [
+      668.15625,
+      260,
+      72.65625,
+      19
+     ],
+     [
+      36,
+      284,
+      508.734375,
+      19
+     ]
+    ]
+   },
+   {
+    "quote": "15 years in prison for each count of economic espionage",
+    "rects": [
+     [
+      107.78125,
+      308,
+      412.6875,
+      19
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+[
+ {"id": "androidh", "source": "Android Headlines", "url": "https://www.androidheadlines.com/2026/08/ex-google-engineer-linwei-ding-conviction-economic-espionage-overturned.html",
+  "views": [
+   {"name": "head", "top": 0, "keepHeader": true, "x": 0, "width": 1280, "height": 720, "quotes": ["Federal Judge Tosses Espionage Conviction"]},
+   {"name": "feeble", "quotes": ["ad hoc, disorganized, and feeble"]}
+ ]},
+ {"id": "cn_acquit", "source": "Courthouse News Service", "url": "https://www.courthousenews.com/judge-acquits-ex-google-engineer-of-economic-espionage-in-ai-secrets-case/", "views": [
+   {"name": "feeble", "quotes": ["ad hoc, disorganized and feeble"]},
+   {"name": "jeopardy", "quotes": ["the order mandates acquittal of the charges, rather than opening the possibility of a new trial, due to protections against double jeopardy"]}
+ ]},
+ {"id": "doj_verdict_2026", "source": "U.S. Department of Justice, Jan 30 2026", "url": "https://www.justice.gov/opa/pr/former-google-engineer-found-guilty-economic-espionage-and-theft-confidential-ai-technology", "views": [
+   {"name": "maxsentence", "quotes": ["maximum sentence of 10 years in prison for each count of theft of trade secrets", "15 years in prison for each count of economic espionage"]}
+ ]},
+ {"id": "fox", "source": "Fox Business", "url": "https://www.foxbusiness.com/fox-news-crime/ex-google-engineer-found-guilty-stealing-ai-secrets-chinese-companies", "views": [
+   {"name": "fondo", "quotes": ["We respect the jury’s verdict, but we are obviously disappointed"]}
+ ]}
+]

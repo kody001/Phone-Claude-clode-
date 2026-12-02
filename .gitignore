@@ -1,4 +1,5 @@
 __pycache__/
 *.pyc
 node_modules/
-video/render/frames/
+output/*.mp4
+video/render/out/

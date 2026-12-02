@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Google AI Secrets Case</title>
+<style>
+  html, body { margin: 0; background: #111; }
+  canvas { display: block; width: 100vw; max-width: 1920px; aspect-ratio: 16/9; background: #fff; margin: 0 auto; }
+  #bar { color: #ddd; font: 14px sans-serif; padding: 8px; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="bar"></div>
+<script src="js/data_words.js"></script>
+<script src="js/data_rig.js"></script>
+<script src="js/data_shots.js"></script>
+<script src="js/core.js"></script>
+<script src="js/props.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/stick.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/tl0_helpers.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/timeline2.js"></script>
+<script src="js/timeline3.js"></script>
+<script src="js/timeline4.js"></script>
+<script>
+(async () => {
+  const fonts = [['Patrick Hand', 'assets/fonts/patrick-hand.woff2', '400'], ['Gochi Hand', 'assets/fonts/gochi-hand.woff2', '400'],
+                 ['Nunito', 'assets/fonts/nunito-900.woff2', '900'], ['Nunito', 'assets/fonts/nunito-800.woff2', '800'], ['Kalam', 'assets/fonts/kalam-700.woff2', '700']];
+  await Promise.all(fonts.map(([f, u, w]) => new FontFace(f, `url(${u})`, { weight: w }).load().then(ff => document.fonts.add(ff))));
+  const loads = [
+    loadImage('mascotBody', 'assets/mascot/body.png'),
+    ...['armL_up', 'armL_lo', 'armR_up', 'armR_lo'].map(k => loadImage(k, `assets/mascot/${k}.png`)),
+    ...['eyeL', 'eyeR', 'browL', 'browR', 'mouth'].map(k => loadImage('feat_' + k, `assets/mascot/feat_${k}.png`)),
+    loadImage('googleLogo', 'assets/img/Google_2015_logo.svg'), loadImage('gLogo', 'assets/img/Google_G_logo.svg'),
+    loadImage('nvidiaLogo', 'assets/img/Nvidia_logo.svg'), loadImage('dojSeal', 'assets/img/Seal_of_the_United_States_Department_of_Justice.svg'),
+    loadImage('fbiSeal', 'assets/img/Seal_of_the_Federal_Bureau_of_Investigation.svg'),
+    ...Object.keys(window.SHOTS).map(k => loadImage('shot_' + k, `assets/shots/${k}.png`)),
+  ];
+  await Promise.all(loads);
+  const ctx = document.getElementById('c').getContext('2d');
+  const TOTAL = window.TOTAL_DURATION;
+  window.render = (t) => { Scene.renderFrame(ctx, t); return true; };
+  window.READY = true;
+  const params = new URLSearchParams(location.search);
+  if (params.has('t')) { window.render(parseFloat(params.get('t'))); }
+  if (params.has('preview')) {
+    const audio = new Audio('assets/voiceover.mp3');
+    const bar = document.getElementById('bar'); bar.textContent = 'Click the picture to play / pause';
+    document.getElementById('c').onclick = () => audio.paused ? audio.play() : audio.pause();
+    const loop = () => { window.render(audio.currentTime); requestAnimationFrame(loop); }; loop();
+  }
+  if (Scene.errors.length) console.warn('TIMELINE ERRORS\n' + Scene.errors.join('\n'));
+})();
+</script>
+</body>
+</html>
