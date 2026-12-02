@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Video Thumbnails</title>
+<style>html, body { margin: 0; background: #222; } canvas { display: block; }</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="js/data_rig.js"></script>
+<script src="js/data_shots.js"></script>
+<script src="js/core.js"></script>
+<script src="js/props.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/stick.js"></script>
+<script>
+// Three YouTube thumbnails (drawn at 1920x1080, downscaled to 1280x720 when saved).
+const SERIF = '"Libre Baskerville", Georgia, serif', BLACKF = '"Archivo Black", "Nunito", sans-serif';
+const T = 2.0; // fixed animation time so blinking etc. is deterministic (eyes open)
+
+function serifText(c, str, x, y, size, col = INK, align = 'left') { c.save(); c.font = `700 ${size}px ${SERIF}`; c.fillStyle = col; c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillText(str, x, y); c.restore(); }
+function mascot(c, o) { Mascot.draw(c, T, { seed: 3, ...o }); }
+
+// ---------- A: "Copy. Paste." — clean white, serif headline, bar chart (Casual Finance-inspired)
+function thumbA(c) {
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  serifText(c, '“Copy.', 70, 190, 150);
+  serifText(c, 'Paste.”', 70, 360, 150);
+  // chart
+  const bx = 1230, base = 930;
+  serifText(c, 'Prison Time: On Paper vs. Actual', 1215, 150, 34, '#222');
+  c.strokeStyle = '#333'; c.lineWidth = 3; c.beginPath(); c.moveTo(1200, base); c.lineTo(1880, base); c.stroke();
+  c.fillStyle = '#e01b1b'; c.fillRect(bx, 210, 260, base - 210); c.strokeStyle = '#7a0d0d'; c.lineWidth = 4; c.strokeRect(bx, 210, 260, base - 210);
+  serifText(c, '175', bx + 130, 330, 96, '#fff', 'center'); serifText(c, 'years', bx + 130, 400, 54, '#fff', 'center');
+  c.fillStyle = '#9e9e9e'; c.fillRect(bx + 330, base - 30, 260, 30); c.strokeStyle = '#555'; c.strokeRect(bx + 330, base - 30, 260, 30);
+  serifText(c, '12', bx + 460, base - 120, 96, '#e01b1b', 'center'); serifText(c, 'months', bx + 460, base - 60, 46, '#222', 'center');
+  serifText(c, 'On paper', bx + 130, base + 55, 34, '#333', 'center'); serifText(c, 'Actual', bx + 460, base + 55, 34, '#333', 'center');
+  // little culprit in the corner
+  Stick.draw(c, T, { who: 'ding', x: 180, y: 1050, s: 0.75, pose: 'holdOut', held: 'notes', heldScale: 0.6, face: 'sneaky' });
+  // mascot, shocked, pointing at the chart
+  const o = { x: 760, y: H + 330, s: 1.55 };
+  mascot(c, { ...o, expr: 'shock', pose: Mascot.pointAt(o, 'R', 1230, 420, 0.95) });
+}
+
+// ---------- B: "NOBODY NOTICED" — dark, dramatic, bold outlined caps (Paper Billions-inspired)
+function thumbB(c) {
+  const g = c.createRadialGradient(960, 560, 80, 960, 560, 1150); g.addColorStop(0, '#2a1f5c'); g.addColorStop(0.55, '#140f33'); g.addColorStop(1, '#05040d');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // red security lasers
+  c.save(); c.globalCompositeOperation = 'lighter';
+  for (const [a, b] of [[[-50, 760], [1970, 420]], [[-50, 980], [1970, 620]], [[200, 1100], [1300, 160]], [[700, 1100], [1970, 300]]]) {
+    for (const [w, al] of [[26, 0.08], [12, 0.18], [4, 0.9]]) { c.strokeStyle = `rgba(255,40,40,${al})`; c.lineWidth = w; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); }
+  }
+  c.restore();
+  // sleeping Google building
+  c.save(); c.translate(330, 640); c.scale(1.55, 1.55); c.shadowColor = 'rgba(90,160,255,0.7)'; c.shadowBlur = 40; Props.draw(c, 'building', T, { google: true }); c.restore();
+  c.save(); c.fillStyle = '#9fd0ff'; c.font = `400 84px ${BLACKF}`; c.fillText('Z', 520, 420); c.font = `400 62px ${BLACKF}`; c.fillText('Z', 600, 350); c.font = `400 44px ${BLACKF}`; c.fillText('Z', 660, 298); c.restore();
+  // Ding sneaking off with a glowing TPU
+  Stick.draw(c, 0.35, { who: 'ding', x: 900, y: 1075, s: 1.15, pose: { L: [-55, -135], R: [55, -135] }, legs: 'walk', face: 'sneaky' });
+  c.save(); c.shadowColor = 'rgba(80,255,120,0.9)'; c.shadowBlur = 60; c.translate(900, 455); c.rotate(-0.08); c.scale(0.95, 0.95); Props.draw(c, 'chip', T, { label: 'TPU' }); c.restore();
+  // mascot, shocked
+  mascot(c, { x: 1560, y: H + 300, s: 1.75, expr: 'shock', pose: 'headGrab' });
+  // headline
+  c.save(); c.font = `400 128px ${BLACKF}`; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  const w1 = c.measureText('NOBODY ').width, w2 = c.measureText('NOTICED').width, x0 = 960 - (w1 + w2 + 30) / 2, y = 120;
+  c.fillStyle = '#e8141c'; c.beginPath(); c.roundRect(x0 + w1 - 14, y - 78, w2 + 44, 156, 18); c.fill(); c.lineWidth = 8; c.strokeStyle = '#000'; c.stroke();
+  c.lineWidth = 18; c.strokeStyle = '#000'; c.strokeText('NOBODY', x0, y + 4); c.fillStyle = '#fff'; c.fillText('NOBODY', x0, y + 4);
+  c.strokeText('NOTICED', x0 + w1 + 8, y + 4); c.fillText('NOTICED', x0 + w1 + 8, y + 4);
+  c.restore();
+}
+
+// ---------- C: "Minus One Day." — white, serif headline, highlighted real article snippet
+function thumbC(c) {
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  serifText(c, 'Minus', 70, 190, 150);
+  serifText(c, 'One Day.', 70, 360, 150);
+  // real Courthouse News paragraph with the sentence highlighted
+  const cap = window.SHOTS.courthouse__sentence, im = IMG.shot_cn, k = cap.dsf;
+  const sx = 24, sy = 100, sw = 680, sh = 120;              // CSS px crop
+  const dx = 1010, dy = 520, dw = 860, dh = dw * sh / sw;
+  c.save(); c.shadowColor = 'rgba(0,0,0,0.25)'; c.shadowBlur = 24; c.fillStyle = '#fff'; c.fillRect(dx - 14, dy - 14, dw + 28, dh + 28); c.restore();
+  c.drawImage(im, sx * k, sy * k, sw * k, sh * k, dx, dy, dw, dh);
+  c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = '#ffe600';
+  for (const [x, y, w, h] of cap.highlights[0].rects) c.fillRect(dx + (x - sx - 2) * dw / sw, dy + (y - sy + 1) * dw / sw, (w + 4) * dw / sw, (h - 1) * dw / sw);
+  c.restore();
+  c.strokeStyle = '#d0d0d0'; c.lineWidth = 2; c.strokeRect(dx - 14, dy - 14, dw + 28, dh + 28);
+  serifText(c, 'Courthouse News Service, Sept. 2026', dx - 10, dy - 40, 28, '#666');
+  // stats strip like a chart label
+  serifText(c, 'Could have faced:', 1010, 170, 40, '#333');
+  serifText(c, '175 years', 1010, 270, 110, '#9e9e9e');
+  c.strokeStyle = '#e01b1b'; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath(); c.moveTo(1000, 235); c.lineTo(1560, 225); c.stroke();
+  serifText(c, 'Got: 12 months', 1010, 380, 72, '#e01b1b');
+  // calendar + mascot
+  c.save(); c.translate(1220, 900); c.scale(1.05, 1.05); Props.draw(c, 'calendar', T, { month: '12 MO', day: '-1', year: 'DAY', dsize: 90 }); c.restore();
+  mascot(c, { x: 560, y: H + 380, s: 1.6, expr: 'confused', pose: 'shrug' });
+}
+
+(async () => {
+  const fonts = [['Patrick Hand', 'assets/fonts/patrick-hand.woff2', '400'], ['Gochi Hand', 'assets/fonts/gochi-hand.woff2', '400'],
+                 ['Nunito', 'assets/fonts/nunito-900.woff2', '900'], ['Libre Baskerville', 'assets/fonts/libre-baskerville-700.woff2', '700'], ['Archivo Black', 'assets/fonts/archivo-black.woff2', '400']];
+  await Promise.all(fonts.map(([f, u, w]) => new FontFace(f, `url(${u})`, { weight: w }).load().then(ff => document.fonts.add(ff))));
+  await Promise.all([
+    loadImage('mascotBody', 'assets/mascot/body.png'),
+    ...['armL_up', 'armL_lo', 'armR_up', 'armR_lo'].map(k => loadImage(k, `assets/mascot/${k}.png`)),
+    ...['eyeL', 'eyeR', 'browL', 'browR', 'mouth'].map(k => loadImage('feat_' + k, `assets/mascot/feat_${k}.png`)),
+    loadImage('googleLogo', 'assets/img/Google_2015_logo.svg'), loadImage('shot_cn', 'assets/shots/courthouse__sentence.png'),
+  ]);
+  const c = document.getElementById('c').getContext('2d');
+  window.draw = (n) => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; ({ A: thumbA, B: thumbB, C: thumbC })[n](c); return true; };
+  window.READY = true;
+})();
+</script>
+</body>
+</html>
