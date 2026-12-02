@@ -1,0 +1,86 @@
+[less expressive] On January 29th, 2026... a jury in San Francisco took about THREE hours... to decide that a former Google engineer had stolen some of the most valuable AI secrets in the world.
+Fourteen counts. Guilty on ALL of them.
+The FBI called it the first conviction EVER on AI-related economic espionage charges. On paper... he was looking at up to 175 years in prison.
+[surprise] He got twelve months. Minus... ONE day.
+And somewhere between the verdict and the sentence... the judge looked at the case again... and threw out the spy part. All of it.
+So you'd think the trial was the craziest part of this story. It wasn't. While I was making this research, the part that honestly shocked me the most... is how this man worked inside Google for almost two years... while living a secret double life in China... and for most of that time, Google didn't notice.
+He took thousands of pages of Google's AI secrets... using an app that comes FREE on every Mac. He spent almost FIVE months in China... while he was supposed to be at work in California. He even had a coworker scan his badge... so it looked like he was showing up to the office.
+And when Google finally caught him... it wasn't because of some genius security system. It came together... almost by accident.
+But to understand how Google caught him... you have to start with what he was taking.
+His name is Linwei Ding. He also goes by Leon. Google hired him in 2019 as a software engineer... and he wasn't working on Gmail or YouTube. He was working on the software behind Google's AI supercomputing data centers.
+[more expressive] Basically... the machines that TRAIN Google's AI.
+Here's what the jury found he took. Details of Google's custom TPU chips... its GPU systems... the software that lets thousands of chips talk to each other and work like ONE giant supercomputer... and Google's custom SmartNIC... a special network card that moves data between those machines.
+If that sounds like a lot of tech words... here's the simple version. Everybody in AI right now is fighting over the same thing... computing power. Most companies buy their chips from Nvidia. But Google is one of the very few companies that designs its OWN AI chips... and builds its own supercomputers around them. That's the TPU. And that's the world Linwei Ding was working in.
+When NBC News looked into this case... Cornell professor Bart Selman told them this technology represented ten to fifteen YEARS of Google's work.
+[awe] Ten... to fifteen years.
+[amusement] And according to prosecutors... it walked out the door through Apple Notes. And no... I'm not making this up.
+Here's how it worked. According to the indictment, starting in May 2022, Ding copied data from Google's source files... "into the Apple Notes application on his Google-issued MacBook laptop." Then he turned those notes into PDF files... and uploaded them to his own personal Google Cloud account.
+Why all the extra steps? Because Google watches for data leaving its network. It has data loss prevention systems built to catch EXACTLY this kind of thing. But copying text into a notes app... and exporting it as a PDF... slipped right past them.
+[amusement] It's like copying your friend's homework by hand... in your own handwriting... so the plagiarism checker never flags it. Except the homework... is a supercomputer.
+He kept this up from May 2022 to April 2023. By the end, prosecutors said more than two THOUSAND pages of confidential Google files were sitting in his personal account.
+And while all of this was happening... he was quietly building a whole other career.
+In June 2022, about a month after the uploads started, Ding got emails from the CEO of a Chinese tech startup called Beijing Rongshu Lianzhi Technology... offering him the job of Chief Technology Officer. According to the Justice Department, he later told investors he WAS that company's CTO... and that he owned 20 percent of its stock.
+Then, on October 29th, 2022... he flew to China. And he stayed there until March 25th, 2023.
+[surprise] That's almost FIVE months... while he was still a full-time Google engineer... supposedly working in California.
+And I know what some of you are thinking right now. How does Google not notice an employee has been on another continent for five months? Well... according to NBC News, a person familiar with the matter said Google had no system for tracking the travel of employees who worked on sensitive technology.
+[confusion] None.
+Imagine that for a second. Most of us can't take a long lunch without our manager noticing. This guy disappeared to another country for almost half a year... and the badge system, the payroll, the whole machine... just kept going like nothing happened.
+While he was over there, he went to investor meetings to raise money for the startup. And by early 2023... he wasn't just working FOR a Chinese company. He was starting his own. It was called Shanghai Zhisuan Technology... and Ding was the CEO.
+Now this is where the story goes from bad... to almost unbelievable. In November 2023, Ding presented Zhisuan at an investor conference in Beijing. And a document about the company told investors this... "we have experience with Google's ten-thousand-card computational power platform."
+And the plan, basically... was to copy it... and make it better.
+[amusement] In my opinion... that's not a pitch deck. That's a confession... with a logo on it.
+And it didn't stop with investors. In late 2023, he applied to a government-sponsored talent program in Shanghai. In his application, he said he wanted to help China "have computing power infrastructure capabilities that are on par with the international level."
+[less expressive] The translation... he wanted to help China build what Google had ALREADY built.
+Which brings us to the badge.
+In December 2023, Ding was back in China. But in California... his Google badge was still being scanned at the office. On December 4th... December 6th... and December 8th.
+It wasn't him. It was another Google employee... who later told the company that Ding had asked them to scan his badge every now and then while he was traveling... so it would look like he was working from the US office.
+[amusement] It's the grown-up version of asking your friend to say "present" for you during roll call. Except your friend isn't covering for you with a teacher... they're covering for you with one of the most powerful tech companies on Earth.
+So how did Google FINALLY catch him?
+It started that same month. In December 2023, Google spotted Ding uploading more files to a personal account. So they asked him about it.
+And he had an answer ready. He said he was just keeping records of his own work. He said he had no plans to leave Google. He agreed to delete the files... and he even signed a statement saying he had.
+[disgust] What he didn't mention... was the Chinese startup. Or that he was its CEO. Or ANY of it.
+Then... less than two weeks after downloading the stolen files to his personal computer... on December 26th... he quit.
+And he had a one-way ticket to Beijing.
+Now here's the part that gets me. Google had already questioned him once... and let it go. The full picture only came together... AFTER he walked out the door.
+Three days after he resigned, Google's security team went back through its surveillance footage... and there it was. Another employee... using Ding's badge. And around the same time... Google learned about his investor pitches as the CEO of Zhisuan.
+[determination] And suddenly... everything clicked. The uploads. The trips. The badge. The startup.
+On January 4th, 2024, Google froze his laptop and cut off his network access. Then it handed everything to law enforcement. Google later said that after an investigation, it found the employee had stolen numerous documents... and it quickly referred the case to the authorities.
+The FBI got a warrant... and found the 500 files sitting in his Google Cloud account. And just days before Ding was supposed to get on that one-way flight to China... agents searched his home.
+[low pitch] He never made it to Beijing.
+And think about how close that was. If that flight had left a few days earlier... the files, the startup, and Linwei Ding himself... would all have been on the other side of the world. And honestly... there probably wouldn't be a trial to talk about today.
+On March 6th, 2024, the FBI arrested Linwei Ding at his home in Newark, California. And the Attorney General at the time, Merrick Garland, announced it himself at a conference in San Francisco... saying the Justice Department "will not tolerate the theft of artificial intelligence."
+But not everybody saw this as a win for Google. Frank Figliuzzi, a former FBI counterintelligence official, told NBC News... "No question there was a ball dropped here."
+[amusement] And honestly... he's right. Google didn't catch a master spy with some genius security system. One of the most advanced AI companies on the planet... got beaten by copy... and paste. And it only caught him... after he'd already quit.
+In February 2025, prosecutors took the case to another level. They added seven counts of economic espionage... on top of seven counts of theft of trade secrets. Economic espionage is the BIG one. It means you stole trade secrets intending to help a foreign government. And it carries up to 15 years in prison... PER count.
+After an eleven-day trial... on January 29th, 2026... the jury came back in about three hours. Guilty on all fourteen counts.
+And the headlines that week said it all. Bloomberg Government... "Ex-Google Worker Guilty of Stealing AI Tech for Chinese Firm." The Register... "Ex-Googler nailed for stealing AI secrets for Chinese startups." The Tampa Free Press went with... "Silicon Valley Double Agent."
+The FBI's Roman Rozhavsky said Ding "betrayed both the U.S. and his employer." And John Eisenberg, who runs national security at the Justice Department, called it "a calculated breach of trust."
+Ding's lawyer, Grant Fondo, told the Washington Times... "We respect the jury's verdict, but are disappointed by it." And here's a detail most people missed... right after the verdict, the judge ruled Ding wasn't a flight risk. So the man who once had a one-way ticket to Beijing... was allowed to stay free while he waited for his sentence.
+According to the Washington Times... the maximum on paper was 70 years for the theft charges... and 105 years for the espionage charges.
+[awe] That's 175 years.
+[surprise] And then... the story took a turn that NOBODY saw coming.
+In August 2026... before sentencing... the judge in the case, Vince Chhabria, threw out all seven economic espionage convictions.
+Android Headlines put it like this... "Federal Judge Tosses Espionage Conviction."
+His reasoning? The evidence showed Ding was acting overwhelmingly to boost his OWN startup... not to help the Chinese government. The talent program applications and the meetings with local officials came MONTHS after the uploads. So there just wasn't enough proof that he meant to help the Chinese state when he actually took the files.
+And then the judge described Ding's methods as... "ad hoc, disorganized, and feeble."
+[amusement] Imagine being so bad at spying... that a federal judge decides you can't POSSIBLY be a spy.
+And because of double jeopardy, this wasn't a do-over. It was a full acquittal on those seven counts. The Justice Department is now appealing that decision. But the seven theft convictions... those stayed.
+Which brings us to September 1st, 2026. Sentencing day.
+Prosecutors asked for 70 months... that's almost SIX years. Ding's lawyers asked for three months of home confinement... so he could keep taking care of his 8-year-old son. They argued the guideline range was zero to six months... because Google didn't actually lose any money. They also argued he'd already been punished enough by the case itself... and the headlines. In their sentencing memo, they wrote that Ding will never again be trusted with a job at a technology company.
+Judge Chhabria didn't fully buy it. He called the theft a "systematic, brazen effort to steal Google's property." And he said a sentence with no prison time at all would be very hard for him to accept.
+And then he gave Ding... twelve months. Minus... one day.
+[confusion] Not even a full year.
+Plus two years of supervised release... and roughly 190 thousand dollars in restitution to Google.
+[less expressive] Now think about that for a second. Ten to fifteen years of Google's work. A startup built on the promise of copying it. And the bill comes out to about 190 thousand dollars.
+[amusement] For a company that brings in hundreds of BILLIONS of dollars a year... that's not even a rounding error. That's what falls between the couch cushions. And for Ding... he went from facing decades on paper... to less than a year. In my opinion... that's INSANE.
+But Washington wasn't done.
+On October 19th, 2026, the State Department went after the companies AROUND him. It sanctioned five Chinese entities under a law called the Protecting American Intellectual Property Act.
+On that list... Ding's own startup, Shanghai Zhisuan. And a Beijing venture firm called MiraclePlus... which, according to the State Department, gave Zhisuan seed money in exchange for a piece of the company. Bloomberg has called MiraclePlus... China's Y Combinator.
+The State Department said Zhisuan had engaged in or benefited from "significant theft of trade secrets of United States persons."
+[anger] And Beijing was NOT happy. China's commerce ministry said the move hurt the rights of Chinese businesses... told the United States to "correct its erroneous practice"... and warned that China would take its own measures in response. And this isn't new. Back when Ding was first arrested, China's embassy told NBC News that the Chinese government has never taken part in, or supported, anyone stealing commercial secrets.
+So let's put the whole thing together.
+A court says he wasn't a spy. The government is sanctioning the companies around him anyway. The prosecutors are appealing. And Google... only put the pieces together after he'd already handed in his resignation.
+[fear] And the scary part isn't really Linwei Ding. It's what this case tells you about every big AI company right now. These companies are sitting on secrets worth billions of dollars... and those secrets don't live in a vault. They live on the laptops of thousands of engineers... who can open a notes app... and press copy.
+And the next Linwei Ding probably won't use Apple Notes. He probably won't ask a coworker to scan his badge. He'll be smarter... more careful... and a lot more patient. The real question is whether these companies will be smarter too.
+[less expressive] Google spent more than a decade building one of the most advanced AI systems on Earth.
+And the man who walked out with a piece of it... will spend less time in prison... than it took Google to notice he was gone.
