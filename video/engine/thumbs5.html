@@ -46,8 +46,9 @@ function headline(c, red, white, size = 118) {
   c.restore();
 }
 // mascot + where his right hand ended up (world coords), so he can hold things
+function lookAt(o, tx, ty) { const ex = o.x, ey = o.y - (Mascot.RH - 167) * o.s; const dx = tx - ex, dy = ty - ey, d = Math.hypot(dx, dy) || 1; return [dx / d, Math.max(-1, Math.min(1, dy / d * 1.6))]; }
 function drawMascot(c, o, expr, pose, fx) {
-  Mascot.draw(c, T, { ...o, seed: 3, expr, pose });
+  Mascot.draw(c, T, { ...o, seed: 3, expr, pose, look: o.lookAt ? lookAt(o, ...o.lookAt) : null, lean: o.lean || 0 });
   if (fx) rigSpace(c, o, fx);
   const [ts, te] = Mascot.armAngles(pose, 'R', T); const h = Mascot.handPos('R', ts, te); const e = Mascot.E.R;
   const ew = Mascot.toWorld(o, ...[e[0] + (Mascot.S.R[0] - e[0]) * 0, e[1]]);
@@ -74,7 +75,7 @@ function thumbA(c) {
   Stick.draw(c, T, { who: 'ding', x: 1300, y: 1070, s: 1.75, pose: 'type', face: 'scared' });
   c.save(); c.translate(1420, 800); c.scale(0.95, 0.95); c.shadowColor = 'rgba(80,255,140,0.9)'; c.shadowBlur = 50; Props.draw(c, 'laptop', T, { screen: 'notes' }); c.restore();
   // flashlight beam from the mascot onto Ding
-  const o = { x: 520, y: 1130, s: 1.55 };
+  const o = { x: 520, y: 1130, s: 1.55, lookAt: [1300, 420], lean: 2.5 };
   const pose = Mascot.pointAt(o, 'R', 1260, 560, 0.72);
   const h = drawMascot(c, o, 'shockBig', pose, shockFx).hand;
   c.save(); c.globalCompositeOperation = 'lighter'; const bg = c.createRadialGradient(h[0], h[1], 10, h[0], h[1], 900); bg.addColorStop(0, 'rgba(255,240,170,0.55)'); bg.addColorStop(1, 'rgba(255,240,170,0)');
@@ -102,17 +103,22 @@ function thumbB(c) {
   [['BEIJING  PEK', 'BOARDING', '#ffd400'], ['TOKYO    HND', 'ON TIME', '#9be564'], ['SEOUL    ICN', 'DELAYED', '#ff7a7a']].forEach(([a, b, col], i) => { c.fillStyle = '#ffd400'; c.fillText(a, -280, -50 + i * 70); c.fillStyle = col; c.fillText(b, 90, -50 + i * 70); });
   c.restore();
   c.save(); c.globalCompositeOperation = 'lighter'; glow(c, 1500, 200, 160, 'rgba(255,212,0,0.35)'); c.restore();
-  // Ding running with an overflowing, glowing suitcase
-  c.save(); c.translate(1480, 900); c.rotate(-0.08);
+  // Ding sprinting for the gate, dragging a suitcase stuffed with glowing secrets
+  c.save(); c.globalAlpha = 0.75; c.strokeStyle = '#ffffff'; c.lineCap = 'round';
+  for (const [x, y, w, lw] of [[1010, 470, 170, 8], [960, 560, 230, 10], [1030, 650, 150, 7], [980, 760, 200, 9]]) { c.lineWidth = lw; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.stroke(); }
+  c.restore();
+  for (const [x, y, r] of [[1200, 1050, 26], [1160, 1040, 18], [1240, 1060, 20], [1120, 1055, 14]]) { hEllipse(c, x, y, r, r * 0.8, { fillc: 'rgba(220,220,230,0.85)', line: 3, col: '#888', seed: x }); }
+  c.save(); c.translate(960, 930); c.rotate(-0.32); c.scale(0.85, 0.85);
   for (let i = 0; i < 6; i++) { c.save(); c.translate(-90 + i * 36, -120 - (i % 2) * 30); c.rotate((rnd(i + 4) - 0.5) * 0.9); c.scale(0.32, 0.32); c.shadowColor = 'rgba(80,255,140,0.9)'; c.shadowBlur = 40; Props.draw(c, i === 2 ? 'chip' : 'page', T, { title: 'SECRET', tcol: '#d62828', label: 'TPU', seed: 90 + i }); c.restore(); }
   hRound(c, -150, -110, 300, 200, 22, { fillc: '#c62828', line: 7, seed: 5 }); hLine(c, [[-150, -10], [150, -10]], { line: 5, col: '#8e1b1b', seed: 6 });
   hEllipse(c, -110, 100, 18, 18, { fillc: '#222', line: 5, seed: 7 }); hEllipse(c, 110, 100, 18, 18, { fillc: '#222', line: 5, seed: 8 });
+  hLine(c, [[130, -110], [190, -200]], { line: 8, seed: 9 });
   c.restore();
-  Stick.draw(c, 0.3, { who: 'ding', x: 1180, y: 1060, s: 1.65, pose: { L: [-80, 30], R: [120, 40] }, legs: 'run', face: 'sneaky' });
-  c.save(); c.translate(1020, 700); c.rotate(-0.25); c.scale(0.55, 0.55); Props.draw(c, 'ticket', T, { text: 'SFO → BEIJING', sub: 'ONE WAY' }); c.restore();
+  Stick.draw(c, 0.11, { who: 'ding', x: 1330, y: 1060, s: 1.6, rot: 0.17, pose: { L: [-135, 75], R: [115, -55] }, legs: 'run', face: 'sneaky' });
+  c.save(); c.translate(1600, 520); c.rotate(-0.2); c.scale(0.55, 0.55); Props.draw(c, 'ticket', T, { text: 'SFO → BEIJING', sub: 'ONE WAY' }); c.restore();
   // furious mascot pointing at him
-  const o = { x: 470, y: 1130, s: 1.55 };
-  drawMascot(c, o, 'furious', Mascot.pointAt(o, 'R', 1180, 520, 0.95), furyFx);
+  const o = { x: 470, y: 1130, s: 1.55, lookAt: [1330, 360], lean: 3 };
+  drawMascot(c, o, 'furious', Mascot.pointAt(o, 'R', 1250, 470, 0.95), furyFx);
   vignette(c, 0.5);
   headline(c, 'ONE-WAY', 'TO BEIJING');
 }
@@ -135,7 +141,7 @@ function thumbC(c) {
   hRect(c, 1150, 930, 700, 160, { fillc: '#6d4c41', line: 7, seed: 9 });
   c.save(); c.translate(1600, 870); c.rotate(-0.05); hRound(c, -150, -55, 300, 110, 12, { fillc: '#fff', line: 6, seed: 10 }); hText(c, '175 YEARS', 0, 2, { size: 60, font: BLACKF, col: '#777' }); hLine(c, [[-140, 10], [140, -12]], { line: 12, col: '#e0141c', seed: 11 }); c.restore();
   // furious mascot in the gallery
-  const o = { x: 480, y: 1130, s: 1.6 };
+  const o = { x: 480, y: 1130, s: 1.6, lookAt: [1420, 380], lean: 3 };
   drawMascot(c, o, 'furious', Mascot.pointAt(o, 'R', 1380, 560, 0.95), furyFx);
   vignette(c, 0.5);
   headline(c, '12 MONTHS', 'FOR THIS?', 112);
@@ -148,6 +154,7 @@ function thumbC(c) {
     loadImage('mascotBody', 'assets/mascot/body.png'),
     ...['armL_up', 'armL_lo', 'armR_up', 'armR_lo'].map(k => loadImage(k, `assets/mascot/${k}.png`)),
     ...['eyeL', 'eyeR', 'browL', 'browR', 'mouth'].map(k => loadImage('feat_' + k, `assets/mascot/feat_${k}.png`)),
+    ...['eyeL', 'eyeR'].flatMap(k => ['white', 'pupil', 'mask'].map(p => loadImage(`${k}_${p}`, `assets/mascot/${k}_${p}.png`))),
   ]);
   const c = document.getElementById('c').getContext('2d');
   window.draw = (n) => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, W, H); ({ A: thumbA, B: thumbB, C: thumbC })[n](c); return true; };

@@ -1,0 +1,18 @@
+{
+ "eyeL": {
+  "openW": 25,
+  "openH": 10,
+  "pupilW": 10,
+  "pupilH": 10,
+  "maxDx": 6.0,
+  "maxDy": 2.0
+ },
+ "eyeR": {
+  "openW": 27,
+  "openH": 11,
+  "pupilW": 12,
+  "pupilH": 11,
+  "maxDx": 6.0,
+  "maxDy": 2.0
+ }
+}

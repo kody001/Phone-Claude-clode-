@@ -150,7 +150,20 @@ const Mascot = (() => {
     ctx.stroke();
   }
 
-  function drawFace(ctx, exprName, t, seed) {
+  // Shift the original pupils inside the eye opening (look = [-1..1, -1..1] direction), keeping lids on top.
+  const LOOK = { maxDx: 6.0, maxDy: 2.0 };
+  function drawEyeLook(ctx, key, sc, look) {
+    drawFeature(ctx, key, { sc });
+    const W_ = IMG[key + '_white'], P_ = IMG[key + '_pupil'], M_ = IMG[key + '_mask'];
+    if (!look || !W_ || !P_ || !M_) return;
+    const m = SPR[key];
+    const off = document.createElement('canvas'); off.width = m.w * 4; off.height = m.h * 4; const o = off.getContext('2d');
+    o.scale(4, 4); o.drawImage(W_, 0, 0, m.w, m.h);
+    o.drawImage(P_, look[0] * LOOK.maxDx, look[1] * LOOK.maxDy, m.w, m.h);
+    o.globalCompositeOperation = 'destination-in'; o.drawImage(M_, 0, 0, m.w, m.h);
+    ctx.save(); ctx.translate(m.cx, m.cy); ctx.scale(sc, sc); ctx.translate(-m.cx, -m.cy); ctx.drawImage(off, m.x, m.y, m.w, m.h); ctx.restore();
+  }
+  function drawFace(ctx, exprName, t, seed, look) {
     const ex = EXPR[exprName] || EXPR.neutral;
     // blinking (deterministic): ~every 3.5s
     const period = 3.3 + rnd(seed) * 1.6; const ph = (t + rnd(seed + 3) * period) % period;
@@ -163,7 +176,7 @@ const Mascot = (() => {
     else if (ex.eyes === 'squint') {
       for (const k of ['eyeL', 'eyeR']) { const m = SPR[k]; ctx.save(); ctx.beginPath(); ctx.rect(m.x, m.cy - 3, m.w, m.h); ctx.clip(); drawFeature(ctx, k); ctx.restore();
         ctx.beginPath(); ctx.moveTo(m.cx - 18, m.cy - 2); ctx.lineTo(m.cx + 18, m.cy - 3); ctx.lineWidth = 3.4; ctx.strokeStyle = LC; ctx.stroke(); }
-    } else { const sc = ex.eyeScale || 1; drawFeature(ctx, 'eyeL', { sc }); drawFeature(ctx, 'eyeR', { sc }); }
+    } else { const sc = ex.eyeScale || 1; drawEyeLook(ctx, 'eyeL', sc, look); drawEyeLook(ctx, 'eyeR', sc, look); }
     drawFeature(ctx, 'browL', { dy: bl.dy, rot: bl.rot });
     drawFeature(ctx, 'browR', { dy: br.dy, rot: br.rot });
     if (!ex.mouth) drawFeature(ctx, 'mouth'); else mouthPath(ctx, ex.mouth);
@@ -191,7 +204,7 @@ const Mascot = (() => {
     }
     ctx.drawImage(IMG.mascotBody, 0, 0, RW, RH);
     const exprName = o.exprFn ? o.exprFn(t) : (o.expr || 'neutral');
-    drawFace(ctx, exprName, t, o.seed || 1);
+    drawFace(ctx, exprName, t, o.seed || 1, o.look);
     drawArm(ctx, 'L', A.L[0], A.L[1]);
     drawArm(ctx, 'R', A.R[0], A.R[1]);
     if (o.stick) {
