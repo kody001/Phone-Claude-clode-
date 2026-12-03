@@ -1,0 +1,45 @@
+{
+ "id": "wallst_26b",
+ "url": "https://247wallst.com/investing/2026/11/10/google-nvidia-and-microsoft-are-among-7-tech-giants-putting-26-billion-into-anthropics-ipo/",
+ "ok": true,
+ "status": 200,
+ "title": "Google, Nvidia and Microsoft Are Among 7 Tech Giants Putting $26 Billion Into Anthropic’s IPO - 24/7 Wall St.",
+ "h1": "Google, Nvidia and Microsoft Are Among 7 Tech Giants Putting $26 Billion Into Anthropic’s IPO",
+ "found": [
+  {
+   "phrase": "$26 billion",
+   "sentence": "ET on Monday, November 9, 2026, said seven chip and cloud companies would invest $26 billion at Anthropic's IPO price."
+  }
+ ],
+ "file": "wallst_26b.png",
+ "size": {
+  "w": 1155,
+  "h": 2841
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 1035,
+  "h": 213.8203125
+ },
+ "highlights": [
+  {
+   "phrase": "$26 billion",
+   "sentence": "ET on Monday, November 9, 2026, said seven chip and cloud companies would invest $26 billion at Anthropic's IPO price.",
+   "lines": [
+    {
+     "x": 400.7109375,
+     "y": 2125.5703125,
+     "w": 676.171875,
+     "h": 37.5
+    },
+    {
+     "x": 60,
+     "y": 2173.2890625,
+     "w": 834.3046875,
+     "h": 37.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+[
+ {"id":"investor_accredited","url":"https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated-investor-bulletin-accredited-investors","find":["$1 million","$200,000"]},
+ {"id":"npr_spacex","url":"https://www.npr.org/2026/06/12/nx-s1-5855004/stock-ai-spacex-ipo-elon-musk","find":["19%"]},
+ {"id":"tnw_ff50b","url":"https://thenextweb.com/news/founders-fund-spacex-50-billion-windfall","find":["600 million","50 billion","$50bn","$600m"]},
+ {"id":"bgov_spacex1","url":"https://news.bgov.com/mergers-and-acquisitions/spacex-investors-at-us-retail-brokers-got-at-least-one-ipo-share","find":["at least one","eligible"]},
+ {"id":"cnbc_fblockup","url":"https://www.cnbc.com/2012/08/16/facebook-shares-hit-new-low-as-lockup-expires.html","find":["$19.69","19.69"]},
+ {"id":"fortune_fbipo38","url":"https://fortune.com/2012/05/16/facebook-increases-ipo-size-again/","find":["$38","insiders"]},
+ {"id":"investor_lockup","url":"https://www.investor.gov/introduction-investing/investing-basics/glossary/lock-agreements","find":["lock-up","lockup"]},
+ {"id":"wiki_global","url":"https://en.wikipedia.org/wiki/Global_Settlement","find":["spinning","$1.4 billion"]},
+ {"id":"pbs_settlement","url":"https://www.pbs.org/wgbh/pages/frontline/shows/wallstreet/fixing/settlement.html","find":["spinning","$1.4 billion"]},
+ {"id":"nasaa_settlement","url":"https://www.nasaa.org/7992/ten-of-nations-top-investment-firms-settle-enforcement-actions-involving-conflicts-of-interest-between-research-and-investment-banking/?qoid=newsroom","find":["spinning","$1.4 billion"]},
+ {"id":"wiki_valinux","url":"https://en.wikipedia.org/wiki/VA_Software","find":["698"]},
+ {"id":"linuxtoday_valinux","url":"https://www.linuxtoday.com/news/infoworld-va-linux-ipo-soars-almost-700-percent","find":["percent"]},
+ {"id":"wiki_quattrone","url":"https://en.wikipedia.org/wiki/Frank_Quattrone","find":["Friends of Frank"]}
+]

@@ -1,0 +1,21 @@
+{
+ "id": "cnbc_fblockup",
+ "url": "https://www.cnbc.com/2012/08/16/facebook-shares-hit-new-low-as-lockup-expires.html",
+ "ok": false,
+ "status": 403,
+ "title": "Access Denied",
+ "h1": "Access Denied",
+ "found": [],
+ "file": "cnbc_fblockup.png",
+ "size": {
+  "w": 1920,
+  "h": 1350
+ },
+ "headline": {
+  "x": 12,
+  "y": 12,
+  "w": 1896,
+  "h": 55.5
+ },
+ "highlights": []
+}

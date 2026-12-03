@@ -1,0 +1,39 @@
+{
+ "id": "cryptobriefing_day2",
+ "url": "https://cryptobriefing.com/anthropic-shares-down-10-percent-second-day/",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic trades 10% lower at $87.25 after trimming losses",
+ "h1": "Anthropic trades 10% lower at $87.25 after trimming losses",
+ "found": [
+  {
+   "phrase": "$87.25",
+   "sentence": "Shares recovered from an early afternoon low but were still down 10% at $87.25."
+  }
+ ],
+ "file": "cryptobriefing_day2.png",
+ "size": {
+  "w": 1200,
+  "h": 1562
+ },
+ "headline": {
+  "x": 120,
+  "y": 180,
+  "w": 780,
+  "h": 252.703125
+ },
+ "highlights": [
+  {
+   "phrase": "$87.25",
+   "sentence": "Shares recovered from an early afternoon low but were still down 10% at $87.25.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 897.234375,
+     "w": 983.9296875,
+     "h": 34.5
+    }
+   ]
+  }
+ ]
+}

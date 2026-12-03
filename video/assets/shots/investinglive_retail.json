@@ -1,0 +1,45 @@
+{
+ "id": "investinglive_retail",
+ "url": "https://investinglive.com/stocks/anthropic-reserves-up-to-20-of-its-64-billion-ipo-for-retail-investors/",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic reserves up to 20% of its $64 billion IPO for retail investors",
+ "h1": "Anthropic reserves up to 20% of its $64 billion IPO for retail investors",
+ "found": [
+  {
+   "phrase": "20%",
+   "sentence": "Anthropic plans to allocate up to 20% of its IPO shares to retail investors, double Arm's 10% in 2023."
+  }
+ ],
+ "file": "investinglive_retail.png",
+ "size": {
+  "w": 1395,
+  "h": 1104
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 1275,
+  "h": 114
+ },
+ "highlights": [
+  {
+   "phrase": "20%",
+   "sentence": "Anthropic plans to allocate up to 20% of its IPO shares to retail investors, double Arm's 10% in 2023.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 402,
+     "w": 1241.625,
+     "h": 36
+    },
+    {
+     "x": 60,
+     "y": 438,
+     "w": 84.984375,
+     "h": 36
+    }
+   ]
+  }
+ ]
+}

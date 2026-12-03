@@ -1,0 +1,45 @@
+{
+ "id": "fm_twotier",
+ "url": "https://www.financemagnates.com/forex/anthropics-two-tier-debut-who-got-83-shares-and-who-financed-the-11150-open/",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic’s Two-Tier Debut: Who Got $83 Shares and Who Financed the $111.50 Open",
+ "h1": "Anthropic’s Two-Tier Debut: Who Got $83 Shares and Who Financed the $111.50 Open",
+ "found": [
+  {
+   "phrase": "$83",
+   "sentence": "Anthropic sold 980 million Class A shares at $83 each before trading began under the ANT ticker on 19 November."
+  }
+ ],
+ "file": "fm_twotier.png",
+ "size": {
+  "w": 1449,
+  "h": 2102
+ },
+ "headline": {
+  "x": 22.5,
+  "y": 180,
+  "w": 1329,
+  "h": 96
+ },
+ "highlights": [
+  {
+   "phrase": "$83",
+   "sentence": "Anthropic sold 980 million Class A shares at $83 each before trading began under the ANT ticker on 19 November.",
+   "lines": [
+    {
+     "x": 22.5,
+     "y": 1401.375,
+     "w": 1326.5390625,
+     "h": 37.5
+    },
+    {
+     "x": 22.5,
+     "y": 1434.375,
+     "w": 177,
+     "h": 37.5
+    }
+   ]
+  }
+ ]
+}

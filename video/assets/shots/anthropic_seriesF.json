@@ -1,0 +1,39 @@
+{
+ "id": "anthropic_seriesF",
+ "url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic raises $13B Series F at $183B valuation \\ Anthropic",
+ "h1": "Anthropic raises $13B Series F at $183B post-money valuation",
+ "found": [
+  {
+   "phrase": "$183 billion",
+   "sentence": "This financing values Anthropic at $183 billion post-money."
+  }
+ ],
+ "file": "anthropic_seriesF.png",
+ "size": {
+  "w": 937,
+  "h": 1024
+ },
+ "headline": {
+  "x": -172.8046875,
+  "y": 120,
+  "w": 1282.3125,
+  "h": 107.390625
+ },
+ "highlights": [
+  {
+   "phrase": "$183 billion",
+   "sentence": "This financing values Anthropic at $183 billion post-money.",
+   "lines": [
+    {
+     "x": 165.375,
+     "y": 364.453125,
+     "w": 686.6015625,
+     "h": 30
+    }
+   ]
+  }
+ ]
+}

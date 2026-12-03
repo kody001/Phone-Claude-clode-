@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"></head>
+<body style="margin:0"><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { init, renderFrame } from './src/main.js';
+const c = document.getElementById('c'), ctx = c.getContext('2d', { alpha: false });
+window.info = await init('./');
+window.errors = [];
+// render a batch of frames, return JPEG data URLs
+window.renderBatch = (f0, n, fps, q) => {
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    try { renderFrame(ctx, (f0 + i) / fps); } catch (e) { window.errors.push(String(e)); }
+    out.push(c.toDataURL('image/jpeg', q));
+  }
+  return out;
+};
+window.ready = true;
+</script></body></html>

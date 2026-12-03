@@ -1,0 +1,61 @@
+{
+ "id": "uniqus_window",
+ "url": "https://uniqus.com/the-open-window/",
+ "ok": true,
+ "status": 200,
+ "title": "The Open Window - Uniqus",
+ "h1": "The Open Window",
+ "found": [
+  {
+   "phrase": "2021",
+   "sentence": "US IPOs raised $147.5 billion in the first nine months of 2026, more than in all of 2021."
+  },
+  {
+   "phrase": "12.5%",
+   "sentence": "A 17.8% median first-day gain has become a −12.5% median return from IPO price to the October 16, 2026 close, and 26 of the 40 trade below issue."
+  }
+ ],
+ "file": "uniqus_window.png",
+ "size": {
+  "w": 1698,
+  "h": 12317
+ },
+ "headline": {
+  "x": 423.1875,
+  "y": 478.7578125,
+  "w": 851.625,
+  "h": 104.390625
+ },
+ "highlights": [
+  {
+   "phrase": "2021",
+   "sentence": "US IPOs raised $147.5 billion in the first nine months of 2026, more than in all of 2021.",
+   "lines": [
+    {
+     "x": 233.4375,
+     "y": 1350,
+     "w": 1017.5859375,
+     "h": 28.5
+    }
+   ]
+  },
+  {
+   "phrase": "12.5%",
+   "sentence": "A 17.8% median first-day gain has become a −12.5% median return from IPO price to the October 16, 2026 close, and 26 of the 40 trade below issue.",
+   "lines": [
+    {
+     "x": 613.4296875,
+     "y": 11619.328125,
+     "w": 996.1171875,
+     "h": 28.5
+    },
+    {
+     "x": 123,
+     "y": 11658.328125,
+     "w": 745.3125,
+     "h": 28.5
+    }
+   ]
+  }
+ ]
+}

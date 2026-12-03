@@ -1,0 +1,51 @@
+{
+ "id": "ritter_age",
+ "url": "https://site.warrington.ufl.edu/ritter/files/IPOs-Age.pdf",
+ "ok": true,
+ "file": "ritter_age.png",
+ "size": {
+  "w": 1700,
+  "h": 480
+ },
+ "headline": null,
+ "title": "Jay R. Ritter, IPO data (University of Florida)",
+ "pdf": true,
+ "highlights": [
+  {
+   "phrase": "Median Age and Fraction of IPOs with VC and Buyout Backing, 1980-2025",
+   "sentence": "Median Age and Fraction of IPOs with VC and Buyout Backing, 1980-2025",
+   "lines": [
+    {
+     "x": 313.11042118547203,
+     "y": 102.86638888888844,
+     "w": 1081.747945404152,
+     "h": 44.44444444444444
+    }
+   ]
+  },
+  {
+   "phrase": "1999-2000 856 5",
+   "sentence": "1999-2000 856 5",
+   "lines": [
+    {
+     "x": 150.77793595333335,
+     "y": 322.4768888888889,
+     "w": 371.24719583834764,
+     "h": 38.77777777777788
+    }
+   ]
+  },
+  {
+   "phrase": "2001-2025 2,824 11",
+   "sentence": "2001-2025 2,824 11",
+   "lines": [
+    {
+     "x": 150.77793595333335,
+     "y": 361.8096666666667,
+     "w": 374.9137246552985,
+     "h": 38.77777777777788
+    }
+   ]
+  }
+ ]
+}

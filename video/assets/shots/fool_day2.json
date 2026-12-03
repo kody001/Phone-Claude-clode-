@@ -1,0 +1,51 @@
+{
+ "id": "fool_day2",
+ "url": "https://www.fool.com/investing/2026/11/20/why-anthropic-stock-is-falling-today/",
+ "ok": true,
+ "status": 200,
+ "title": "Why Anthropic Stock Is Falling Today | The Motley Fool",
+ "h1": "Why Anthropic Stock Is Falling Today",
+ "found": [
+  {
+   "phrase": "Anthropic",
+   "sentence": "Anthropic's stock is falling on its second day of trading as the excitement around its market debut fades and AI stocks sell off more broadly."
+  }
+ ],
+ "file": "fool_day2.png",
+ "size": {
+  "w": 1347,
+  "h": 1373
+ },
+ "headline": {
+  "x": -3,
+  "y": 180,
+  "w": 1320,
+  "h": 86.390625
+ },
+ "highlights": [
+  {
+   "phrase": "Anthropic",
+   "sentence": "Anthropic's stock is falling on its second day of trading as the excitement around its market debut fades and AI stocks sell off more broadly.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 613.640625,
+     "w": 1184.0859375,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 643.640625,
+     "w": 303.375,
+     "h": 28.5
+    },
+    {
+     "x": 27,
+     "y": 685.640625,
+     "w": 45.9609375,
+     "h": 57
+    }
+   ]
+  }
+ ]
+}

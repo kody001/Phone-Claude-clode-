@@ -1,0 +1,21 @@
+{
+ "id": "sec_global",
+ "url": "https://www.sec.gov/news/press/2003-54.htm",
+ "ok": false,
+ "status": 403,
+ "title": "SEC.gov | Request Rate Threshold Exceeded",
+ "h1": "Automated access to our sites must comply with SEC.gov's Privacy and Security Policy.",
+ "found": [],
+ "file": "sec_global.png",
+ "size": {
+  "w": 1920,
+  "h": 1350
+ },
+ "headline": {
+  "x": 472.5,
+  "y": 169.5,
+  "w": 975,
+  "h": 69
+ },
+ "highlights": []
+}

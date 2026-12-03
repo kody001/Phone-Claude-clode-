@@ -1,0 +1,39 @@
+{
+ "id": "tc_trillionaire",
+ "url": "https://techcrunch.com/2026/06/12/spacex-ipo-closes-up-19-and-delivers-the-worlds-first-trillionaire/",
+ "ok": true,
+ "status": 200,
+ "title": "SpaceX is planning to launch $19 billion of chips into space every year | TechCrunch",
+ "h1": "SpaceX IPO closes up 19% and delivers the world’s first trillionaire",
+ "found": [
+  {
+   "phrase": "trillionaire",
+   "sentence": "Debuting at $150 made founder Elon Musk the world's first trillionaire."
+  }
+ ],
+ "file": "tc_trillionaire.png",
+ "size": {
+  "w": 1118,
+  "h": 2632
+ },
+ "headline": {
+  "x": 832.3359375,
+  "y": 180,
+  "w": 873,
+  "h": 193.1484375
+ },
+ "highlights": [
+  {
+   "phrase": "trillionaire",
+   "sentence": "Debuting at $150 made founder Elon Musk the world's first trillionaire.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 1973.1796875,
+     "w": 898.96875,
+     "h": 28.5
+    }
+   ]
+  }
+ ]
+}

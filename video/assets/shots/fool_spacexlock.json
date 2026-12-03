@@ -1,0 +1,45 @@
+{
+ "id": "fool_spacexlock",
+ "url": "https://www.fool.com/investing/2026/07/04/precise-timeline-spacex-insider-dump-shares-retail/",
+ "ok": true,
+ "status": 200,
+ "title": "Here's the Precise Timeline of When SpaceX Insiders Can Dump Their Shares on Retail Investors | The Motley Fool",
+ "h1": "Here's the Precise Timeline of When SpaceX Insiders Can Dump Their Shares on Retail Investors",
+ "found": [
+  {
+   "phrase": "lockup",
+   "sentence": "SpaceX's staggered lockup period is right around the corner."
+  }
+ ],
+ "file": "fool_spacexlock.png",
+ "size": {
+  "w": 1380,
+  "h": 1600
+ },
+ "headline": {
+  "x": 30,
+  "y": 180,
+  "w": 1320,
+  "h": 259.171875
+ },
+ "highlights": [
+  {
+   "phrase": "lockup",
+   "sentence": "SpaceX's staggered lockup period is right around the corner.",
+   "lines": [
+    {
+     "x": 96,
+     "y": 899.671875,
+     "w": 643.78125,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 941.671875,
+     "w": 42.796875,
+     "h": 28.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "tc_cerebras",
+ "url": "https://techcrunch.com/2026/05/14/cerebras-raises-5-5b-kicking-off-2026s-ipo-season-with-a-bang",
+ "ok": true,
+ "status": 200,
+ "title": "Tiger Global in talks to back India’s BharatPe at a steep valuation cut | TechCrunch",
+ "h1": "Cerebras raises $5.5B, then stock pops 108%, in the first huge tech IPO of 2026",
+ "found": [
+  {
+   "phrase": "$185",
+   "sentence": "Cerebras Systems raised $5.5 billion in its IPO on Thursday, pricing shares at $185 Wednesday evening, way higher than its range ($115 to $125, later raised to $150 to $160), even as it increased the size of the offering to 30 million shares."
+  }
+ ],
+ "file": "tc_cerebras.png",
+ "size": {
+  "w": 1118,
+  "h": 1632
+ },
+ "headline": {
+  "x": 832.3359375,
+  "y": 180,
+  "w": 873,
+  "h": 193.1484375
+ },
+ "highlights": [
+  {
+   "phrase": "$185",
+   "sentence": "Cerebras Systems raised $5.5 billion in its IPO on Thursday, pricing shares at $185 Wednesday evening, way higher than its range ($115 to $125, later raised to $150 to $160), even as it increased the size of the offering to 30 million shares.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 853.640625,
+     "w": 973.1015625,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 893.53125,
+     "w": 987.1640625,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 933.421875,
+     "w": 923.671875,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 973.3125,
+     "w": 95.484375,
+     "h": 28.5
+    }
+   ]
+  }
+ ]
+}

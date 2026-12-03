@@ -1,0 +1,57 @@
+{
+ "id": "kucoin_float",
+ "url": "https://www.kucoin.com/news/flash/spacex-ipo-initial-float-rate-hits-4-25-lowest-among-major-us-tech-ipos",
+ "ok": true,
+ "status": 200,
+ "title": "SpaceX IPO initial offering rate reaches 4.25%, the lowest among major U.S. tech IPOs | KuCoin",
+ "h1": "SpaceX IPO initial offering rate reaches 4.25%, the lowest among major U.S. tech IPOs",
+ "found": [
+  {
+   "phrase": "4.25%",
+   "sentence": "BlockBeats report: On June 17, according to BlockBeats statistics, SpaceX's (SPCX) initial public float ratio after its IPO is 4.25%, calculated as the number of shares offered in the IPO divided by the total common shares outstanding post-IPO—the lowest level among large or well-known U.S."
+  }
+ ],
+ "file": "kucoin_float.png",
+ "size": {
+  "w": 1272,
+  "h": 1694
+ },
+ "headline": {
+  "x": 55.5,
+  "y": 150,
+  "w": 1152,
+  "h": 210.5859375
+ },
+ "highlights": [
+  {
+   "phrase": "4.25%",
+   "sentence": "BlockBeats report: On June 17, according to BlockBeats statistics, SpaceX's (SPCX) initial public float ratio after its IPO is 4.25%, calculated as the number of shares offered in the IPO divided by the total common shares outstanding post-IPO—the lowest level among large or well-known U.S.",
+   "lines": [
+    {
+     "x": 55.5,
+     "y": 910.78125,
+     "w": 1148.15625,
+     "h": 31.5
+    },
+    {
+     "x": 55.5,
+     "y": 951.28125,
+     "w": 1119.65625,
+     "h": 31.5
+    },
+    {
+     "x": 55.5,
+     "y": 991.78125,
+     "w": 1072.6875,
+     "h": 31.5
+    },
+    {
+     "x": 55.5,
+     "y": 1032.28125,
+     "w": 137.71875,
+     "h": 31.5
+    }
+   ]
+  }
+ ]
+}

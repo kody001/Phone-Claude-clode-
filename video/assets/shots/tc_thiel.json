@@ -1,0 +1,51 @@
+{
+ "id": "tc_thiel",
+ "url": "https://techcrunch.com/2012/08/20/peter-thiel-sells-majority-of-his-facebook-shares/",
+ "ok": true,
+ "status": 200,
+ "title": "Instagram cracks down on undisclosed realistic AI-generated content | TechCrunch",
+ "h1": "Update: Peter Thiel Sold Majority Of His Facebook Shares On Thursday In Deal Planned Pre-IPO",
+ "found": [
+  {
+   "phrase": "million shares",
+   "sentence": "Thiel has sold 20.6 million Class A shares, leaving him with only 5.6 million shares, all of which are Class A."
+  }
+ ],
+ "file": "tc_thiel.png",
+ "size": {
+  "w": 1118,
+  "h": 1553
+ },
+ "headline": {
+  "x": -64.5,
+  "y": 180,
+  "w": 1131,
+  "h": 193.1484375
+ },
+ "highlights": [
+  {
+   "phrase": "million shares",
+   "sentence": "Thiel has sold 20.6 million Class A shares, leaving him with only 5.6 million shares, all of which are Class A.",
+   "lines": [
+    {
+     "x": 668.25,
+     "y": 815.0390625,
+     "w": 326.4609375,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 854.9296875,
+     "w": 980.0390625,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 894.8203125,
+     "w": 25.96875,
+     "h": 28.5
+    }
+   ]
+  }
+ ]
+}

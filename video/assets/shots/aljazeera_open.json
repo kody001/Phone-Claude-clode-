@@ -1,0 +1,45 @@
+{
+ "id": "aljazeera_open",
+ "url": "https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic starts trading in the US after blockbuster IPO | Financial Markets News | Al Jazeera",
+ "h1": "Anthropic starts trading in the US after blockbuster IPO",
+ "found": [
+  {
+   "phrase": "$111",
+   "sentence": "By the time the stock ultimately went live, at 11:50am in New York (16:50 GMT), it was trading at $111.50 per share, a 34 percent rise."
+  }
+ ],
+ "file": "aljazeera_open.png",
+ "size": {
+  "w": 1275,
+  "h": 3148
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 1155,
+  "h": 156
+ },
+ "highlights": [
+  {
+   "phrase": "$111",
+   "sentence": "By the time the stock ultimately went live, at 11:50am in New York (16:50 GMT), it was trading at $111.50 per share, a 34 percent rise.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 2439.9609375,
+     "w": 1130.4140625,
+     "h": 33
+    },
+    {
+     "x": 60,
+     "y": 2484.9609375,
+     "w": 514.265625,
+     "h": 33
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ritter_fees",
+ "url": "https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf",
+ "ok": true,
+ "file": "ritter_fees.png",
+ "size": {
+  "w": 1700,
+  "h": 705
+ },
+ "headline": null,
+ "title": "Jay R. Ritter, IPO data (University of Florida)",
+ "pdf": true,
+ "highlights": [
+  {
+   "phrase": "Gross Spreads Continue to Remain at 7% on Moderate-Size Deals",
+   "sentence": "Gross Spreads Continue to Remain at 7% on Moderate-Size Deals",
+   "lines": [
+    {
+     "x": 373.49944444444435,
+     "y": 163.2222222222222,
+     "w": 952.8325287777774,
+     "h": 44.44444444444444
+    }
+   ]
+  }
+ ]
+}

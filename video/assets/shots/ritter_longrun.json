@@ -1,0 +1,57 @@
+{
+ "id": "ritter_longrun",
+ "url": "https://site.warrington.ufl.edu/ritter/files/IPOs-long-run-returns-on-IPOs.pdf",
+ "ok": true,
+ "file": "ritter_longrun.png",
+ "size": {
+  "w": 1700,
+  "h": 1056
+ },
+ "headline": null,
+ "title": "Jay R. Ritter, IPO data (University of Florida)",
+ "pdf": true,
+ "highlights": [
+  {
+   "phrase": "The average 3-year buy-",
+   "sentence": "The average 3-year buy-",
+   "lines": [
+    {
+     "x": 1166.7225845555556,
+     "y": 237.667499999999,
+     "w": 339.2678157777768,
+     "h": 44.44444444444444
+    }
+   ]
+  },
+  {
+   "phrase": "Less than $1 billion 8,387 19.9% 17.8% -22.4%",
+   "sentence": "Less than $1 billion 8,387 19.9% 17.8% -22.4%",
+   "lines": [
+    {
+     "x": 259.1775,
+     "y": 540.1766666666667,
+     "w": 253.37728772444441,
+     "h": 41.77777777777767
+    },
+    {
+     "x": 560.25,
+     "y": 545.1766666666666,
+     "w": 609.1286713733334,
+     "h": 41.77777777777767
+    }
+   ]
+  },
+  {
+   "phrase": "1980-2024 9,253 18.9% 19.1% -20.5%",
+   "sentence": "1980-2024 9,253 18.9% 19.1% -20.5%",
+   "lines": [
+    {
+     "x": 315.49972222222226,
+     "y": 655.1766666666665,
+     "w": 853.8789491511112,
+     "h": 41.77777777777799
+    }
+   ]
+  }
+ ]
+}

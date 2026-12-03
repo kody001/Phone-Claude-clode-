@@ -1,0 +1,16 @@
+{
+ "id": "cnn_valinux",
+ "url": "https://money.cnn.com/1999/12/09/technology/linux/",
+ "ok": false,
+ "status": 503,
+ "title": "404 Page Not Found - CNNMoney",
+ "h1": null,
+ "found": [],
+ "file": "cnn_valinux.png",
+ "size": {
+  "w": 1920,
+  "h": 1350
+ },
+ "headline": null,
+ "highlights": []
+}

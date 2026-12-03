@@ -1,0 +1,21 @@
+{
+ "id": "sec_accredited",
+ "url": "https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/accredited-investors",
+ "ok": false,
+ "status": 403,
+ "title": "SEC.gov | Request Rate Threshold Exceeded",
+ "h1": "Automated access to our sites must comply with SEC.gov's Privacy and Security Policy.",
+ "found": [],
+ "file": "sec_accredited.png",
+ "size": {
+  "w": 1920,
+  "h": 1350
+ },
+ "headline": {
+  "x": 472.5,
+  "y": 169.5,
+  "w": 975,
+  "h": 69
+ },
+ "highlights": []
+}

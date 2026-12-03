@@ -1,0 +1,79 @@
+{
+ "id": "yahoo_cerebras",
+ "url": "https://finance.yahoo.com/sectors/technology/articles/cerebras-jumps-69-nasdaq-debut-100100124.html",
+ "ok": true,
+ "status": 200,
+ "title": "Cerebras Jumps 69% in Nasdaq Debut as AI IPO Market Roars Back (CBRS)",
+ "h1": "Cerebras Jumps 69% in Nasdaq Debut as AI IPO Market Roars Back (CBRS)",
+ "found": [
+  {
+   "phrase": "$185",
+   "sentence": "May 14, 2026 marked a major moment for artificial intelligence listings, with Cerebras Systems (NASDAQ:CBRS) surging 68% on its first day of trading on the Nasdaq to close at $311.07, well above its IPO price of $185 per share."
+  },
+  {
+   "phrase": "$311",
+   "sentence": "May 14, 2026 marked a major moment for artificial intelligence listings, with Cerebras Systems (NASDAQ:CBRS) surging 68% on its first day of trading on the Nasdaq to close at $311.07, well above its IPO price of $185 per share."
+  }
+ ],
+ "file": "yahoo_cerebras.png",
+ "size": {
+  "w": 1080,
+  "h": 1834
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 960,
+  "h": 111
+ },
+ "highlights": [
+  {
+   "phrase": "$185",
+   "sentence": "May 14, 2026 marked a major moment for artificial intelligence listings, with Cerebras Systems (NASDAQ:CBRS) surging 68% on its first day of trading on the Nasdaq to close at $311.07, well above its IPO price of $185 per share.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 1085.9765625,
+     "w": 918.703125,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 1127.9765625,
+     "w": 931.921875,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 1169.9765625,
+     "w": 899.8125,
+     "h": 34.5
+    }
+   ]
+  },
+  {
+   "phrase": "$311",
+   "sentence": "May 14, 2026 marked a major moment for artificial intelligence listings, with Cerebras Systems (NASDAQ:CBRS) surging 68% on its first day of trading on the Nasdaq to close at $311.07, well above its IPO price of $185 per share.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 1085.9765625,
+     "w": 918.703125,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 1127.9765625,
+     "w": 931.921875,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 1169.9765625,
+     "w": 899.8125,
+     "h": 34.5
+    }
+   ]
+  }
+ ]
+}

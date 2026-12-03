@@ -1,0 +1,27 @@
+{
+ "id": "ritter_t1_1999",
+ "url": "https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf",
+ "ok": true,
+ "file": "ritter_t1_1999.png",
+ "size": {
+  "w": 1700,
+  "h": 2200
+ },
+ "headline": null,
+ "title": "Jay R. Ritter, IPO data (University of Florida)",
+ "pdf": true,
+ "highlights": [
+  {
+   "phrase": "1999 476 71.2% 57.4% 37.5% $37.11 billion",
+   "sentence": "1999 476 71.2% 57.4% 37.5% $37.11 billion",
+   "lines": [
+    {
+     "x": 169.51055555555556,
+     "y": 1082.8899999999999,
+     "w": 1138.031070071111,
+     "h": 40.44444444444445
+    }
+   ]
+  }
+ ]
+}

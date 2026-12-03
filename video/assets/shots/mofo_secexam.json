@@ -1,0 +1,51 @@
+{
+ "id": "mofo_secexam",
+ "url": "https://www.mofo.com/resources/insights/261001-sec-seeks-comment-new-pathways",
+ "ok": true,
+ "status": 200,
+ "title": "SEC Seeks Comment on New Pathways to Accredited Investor Status | Morrison Foerster",
+ "h1": "SEC Seeks Comment on New Pathways to Accredited Investor Status",
+ "found": [
+  {
+   "phrase": "examination",
+   "sentence": "In a novel pathway, the SEC and FINRA propose to work together to develop a new examination that would allow natural persons to qualify for accredited investor status."
+  }
+ ],
+ "file": "mofo_secexam.png",
+ "size": {
+  "w": 993,
+  "h": 2085
+ },
+ "headline": {
+  "x": 40.875,
+  "y": -4182.0703125,
+  "w": 1650,
+  "h": 126
+ },
+ "highlights": [
+  {
+   "phrase": "examination",
+   "sentence": "In a novel pathway, the SEC and FINRA propose to work together to develop a new examination that would allow natural persons to qualify for accredited investor status.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 1350,
+     "w": 834.7265625,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 1389.5859375,
+     "w": 784.453125,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 1429.171875,
+     "w": 168.0703125,
+     "h": 25.5
+    }
+   ]
+  }
+ ]
+}

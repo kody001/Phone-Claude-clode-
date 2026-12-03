@@ -1,0 +1,85 @@
+{
+ "id": "fool_judgment",
+ "url": "https://www.fool.com/investing/2026/08/06/judgment-day-has-arrived-spacex-99-billion-selling/",
+ "ok": true,
+ "status": 200,
+ "title": "Judgment Day Has Arrived for SpaceX, With Up to $99 Billion in Selling Pressure Waiting in the Wings | The Motley Fool",
+ "h1": "Judgment Day Has Arrived for SpaceX, With Up to $99 Billion in Selling Pressure Waiting in the Wings",
+ "found": [
+  {
+   "phrase": "$99 billion",
+   "sentence": "Based on SpaceX's July ended share price, this represents up to $99 billion in potential selling pressure waiting in the wings."
+  },
+  {
+   "phrase": "billion",
+   "sentence": "Space Exploration Technologies (SpaceX) (SPCX +1.72%) raised more capital than any initial public offering (IPO) before it, $85.7 billion (including the underwriters' overallotment), and quickly galloped to a nearly $3 trillion valuation in its first week as a public company."
+  }
+ ],
+ "file": "fool_judgment.png",
+ "size": {
+  "w": 1080,
+  "h": 4595
+ },
+ "headline": {
+  "x": -60,
+  "y": 180,
+  "w": 1320,
+  "h": 259.171875
+ },
+ "highlights": [
+  {
+   "phrase": "$99 billion",
+   "sentence": "Based on SpaceX's July ended share price, this represents up to $99 billion in potential selling pressure waiting in the wings.",
+   "lines": [
+    {
+     "x": 775.6171875,
+     "y": 3837.9609375,
+     "w": 227.5546875,
+     "h": 31.5
+    },
+    {
+     "x": 60,
+     "y": 3885.9609375,
+     "w": 882.609375,
+     "h": 31.5
+    },
+    {
+     "x": 60,
+     "y": 3933.9609375,
+     "w": 355.640625,
+     "h": 31.5
+    }
+   ]
+  },
+  {
+   "phrase": "billion",
+   "sentence": "Space Exploration Technologies (SpaceX) (SPCX +1.72%) raised more capital than any initial public offering (IPO) before it, $85.7 billion (including the underwriters' overallotment), and quickly galloped to a nearly $3 trillion valuation in its first week as a public company.",
+   "lines": [
+    {
+     "x": 509.0625,
+     "y": 1297.171875,
+     "w": 504.3515625,
+     "h": 31.5
+    },
+    {
+     "x": 60,
+     "y": 1337.671875,
+     "w": 959.3203125,
+     "h": 48
+    },
+    {
+     "x": 60,
+     "y": 1393.171875,
+     "w": 947.0625,
+     "h": 31.5
+    },
+    {
+     "x": 60,
+     "y": 1441.171875,
+     "w": 774.3046875,
+     "h": 31.5
+    }
+   ]
+  }
+ ]
+}

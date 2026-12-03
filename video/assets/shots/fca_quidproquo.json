@@ -1,0 +1,45 @@
+{
+ "id": "fca_quidproquo",
+ "url": "https://www.fca.org.uk/publications/occasional-papers/occasional-paper-no-15-quid-pro-quo-what-factors-influence-ipo/printable/print",
+ "ok": true,
+ "status": 200,
+ "title": "Occasional Paper No. 15: Quid pro quo? What factors influence IPO allocations to investors?",
+ "h1": "Occasional Paper No. 15: Quid pro quo? What factors influence IPO allocations to investors?",
+ "found": [
+  {
+   "phrase": "brokerage commissions",
+   "sentence": "At the same time, book-runners make favourable allocations to investors from whom they generate the greatest revenues elsewhere in their business, notably through brokerage commissions."
+  }
+ ],
+ "file": "fca_quidproquo.png",
+ "size": {
+  "w": 1778,
+  "h": 2022
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 1271.25,
+  "h": 130.5
+ },
+ "highlights": [
+  {
+   "phrase": "brokerage commissions",
+   "sentence": "At the same time, book-runners make favourable allocations to investors from whom they generate the greatest revenues elsewhere in their business, notably through brokerage commissions.",
+   "lines": [
+    {
+     "x": 642.8203125,
+     "y": 1329.8671875,
+     "w": 1019.2734375,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 1366.5,
+     "w": 881.71875,
+     "h": 25.5
+    }
+   ]
+  }
+ ]
+}

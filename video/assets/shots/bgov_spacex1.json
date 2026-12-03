@@ -1,0 +1,45 @@
+{
+ "id": "bgov_spacex1",
+ "url": "https://news.bgov.com/mergers-and-acquisitions/spacex-investors-at-us-retail-brokers-got-at-least-one-ipo-share",
+ "ok": true,
+ "status": 200,
+ "title": "SpaceX Investors at US Brokers Got at Least One IPO Share (1)",
+ "h1": "SpaceX Investors at US Brokers Got at Least One IPO Share (1)",
+ "found": [
+  {
+   "phrase": "eligible",
+   "sentence": "All eligible customers putting in requests for shares with platforms run by Robinhood Markets Inc., Charles Schwab Corp., Fidelity Investments, SoFi Technologies Inc."
+  }
+ ],
+ "file": "bgov_spacex1.png",
+ "size": {
+  "w": 1560,
+  "h": 1277
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 1440,
+  "h": 126
+ },
+ "highlights": [
+  {
+   "phrase": "eligible",
+   "sentence": "All eligible customers putting in requests for shares with platforms run by Robinhood Markets Inc., Charles Schwab Corp., Fidelity Investments, SoFi Technologies Inc.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 577.5,
+     "w": 1437.421875,
+     "h": 33
+    },
+    {
+     "x": 60,
+     "y": 613.5,
+     "w": 398.6015625,
+     "h": 33
+    }
+   ]
+  }
+ ]
+}

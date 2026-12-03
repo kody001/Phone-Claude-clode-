@@ -1,0 +1,74 @@
+{
+ "id": "pbs_settlement",
+ "url": "https://www.pbs.org/wgbh/pages/frontline/shows/wallstreet/fixing/settlement.html",
+ "ok": true,
+ "status": 200,
+ "title": "Fixing The Street - The Global Settlement - An Overview | The Wall Street Fix | FRONTLINE | PBS",
+ "h1": null,
+ "found": [
+  {
+   "phrase": "spinning",
+   "sentence": "The ten firms also voluntarily agreed to ban the practice known as \"spinning\" -- the allocation of hot initial public offering (IPO) stocks to corporate banking clients."
+  },
+  {
+   "phrase": "$1.4 billion",
+   "sentence": "On April 28, 2003, the Securities and Exchange Commission (SEC), the National Association of Securities Dealers (NASD), the New York Stock Exchange (NYSE), New York State Attorney General Eliot Spitzer and other state regulators announced a final $1.4 billion settlement agreement reached with 10 Wall Street firms in their investigation into Wall Street conflicts of interest."
+  }
+ ],
+ "file": "pbs_settlement.png",
+ "size": {
+  "w": 1296,
+  "h": 2412
+ },
+ "headline": null,
+ "highlights": [
+  {
+   "phrase": "spinning",
+   "sentence": "The ten firms also voluntarily agreed to ban the practice known as \"spinning\" -- the allocation of hot initial public offering (IPO) stocks to corporate banking clients.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 1729.5,
+     "w": 1174.828125,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 1756.5,
+     "w": 405.46875,
+     "h": 25.5
+    }
+   ]
+  },
+  {
+   "phrase": "$1.4 billion",
+   "sentence": "On April 28, 2003, the Securities and Exchange Commission (SEC), the National Association of Securities Dealers (NASD), the New York Stock Exchange (NYSE), New York State Attorney General Eliot Spitzer and other state regulators announced a final $1.4 billion settlement agreement reached with 10 Wall Street firms in their investigation into Wall Street conflicts of interest.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 907.5,
+     "w": 925.2421875,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 934.5,
+     "w": 987.140625,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 961.5,
+     "w": 953.015625,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 988.5,
+     "w": 799.1015625,
+     "h": 25.5
+    }
+   ]
+  }
+ ]
+}

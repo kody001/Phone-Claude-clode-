@@ -1,0 +1,45 @@
+{
+ "id": "stockanalysis_open",
+ "url": "https://stockanalysis.com/news/anthropic-opens-34-percent-above-ipo-price/",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic opens at $111.50 in its Nasdaq debut, 34% above its $83 IPO price",
+ "h1": "Anthropic opens at $111.50 in its Nasdaq debut, 34% above its $83 IPO price",
+ "found": [
+  {
+   "phrase": "34%",
+   "sentence": "Anthropic (ANT) opened at $111.50 in its Nasdaq debut on Thursday, 34% above its $83 IPO price."
+  }
+ ],
+ "file": "stockanalysis_open.png",
+ "size": {
+  "w": 1140,
+  "h": 1809
+ },
+ "headline": {
+  "x": 66,
+  "y": 180,
+  "w": 1008,
+  "h": 180
+ },
+ "highlights": [
+  {
+   "phrase": "34%",
+   "sentence": "Anthropic (ANT) opened at $111.50 in its Nasdaq debut on Thursday, 34% above its $83 IPO price.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 1105.546875,
+     "w": 938.3203125,
+     "h": 31.5
+    },
+    {
+     "x": 60,
+     "y": 1147.546875,
+     "w": 305.9296875,
+     "h": 31.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "tnw_google94",
+ "url": "https://thenextweb.com/news/google-94-billion-spacex-shares-ipo-stake",
+ "ok": true,
+ "status": 200,
+ "title": "Google reveals it holds $94.1bn in SpaceX shares after the IPO",
+ "h1": "",
+ "found": [
+  {
+   "phrase": "$94.1",
+   "sentence": "In a quarterly filing, Alphabet said its Google unit holds $94.1bn in SpaceX shares, following the rocket company's record IPO."
+  }
+ ],
+ "file": "tnw_google94.png",
+ "size": {
+  "w": 1134,
+  "h": 2649
+ },
+ "headline": {
+  "x": -240,
+  "y": 66,
+  "w": 117,
+  "h": 72
+ },
+ "highlights": [
+  {
+   "phrase": "$94.1",
+   "sentence": "In a quarterly filing, Alphabet said its Google unit holds $94.1bn in SpaceX shares, following the rocket company's record IPO.",
+   "lines": [
+    {
+     "x": 349.640625,
+     "y": 1938.8203125,
+     "w": 698.859375,
+     "h": 33
+    },
+    {
+     "x": 60,
+     "y": 1986.0703125,
+     "w": 879.9609375,
+     "h": 33
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "id": "ritter_t1",
+ "url": "https://site.warrington.ufl.edu/ritter/files/IPO-Statistics.pdf",
+ "ok": true,
+ "file": "ritter_t1.png",
+ "size": {
+  "w": 1700,
+  "h": 2200
+ },
+ "headline": null,
+ "title": "Jay R. Ritter, IPO data (University of Florida)",
+ "pdf": true,
+ "highlights": [
+  {
+   "phrase": "Table 1: Mean First-day Returns and Money Left on the Table",
+   "sentence": "Table 1: Mean First-day Returns and Money Left on the Table",
+   "lines": [
+    {
+     "x": 206.84472222222223,
+     "y": 77.61000000000011,
+     "w": 903.9040412222223,
+     "h": 44.44444444444444
+    }
+   ]
+  },
+  {
+   "phrase": "1980-2025 9,345 19.0% 20.6% 7.0% $250.1 billion",
+   "sentence": "1980-2025 9,345 19.0% 20.6% 7.0% $250.1 billion",
+   "lines": [
+    {
+     "x": 132.44472222222223,
+     "y": 1988.6383333333333,
+     "w": 1175.3754853377777,
+     "h": 41.77777777777767
+    }
+   ]
+  }
+ ]
+}

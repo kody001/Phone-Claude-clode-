@@ -1,0 +1,63 @@
+{
+ "id": "tc_price83",
+ "url": "https://techcrunch.com/2026/11/18/anthropic-reportedly-prices-ipo-at-83-a-share-above-projected-range/",
+ "ok": true,
+ "status": 200,
+ "title": "AWS is making Anthropic Claude available on-premises for the first time | TechCrunch",
+ "h1": "Anthropic prices IPO at $83 a share, above projected range",
+ "found": [
+  {
+   "phrase": "$83",
+   "sentence": "Anthropic has priced its long-awaited IPO at $83 per share, above its initial range of $70 to $78, signaling strong investor appetite for one of the companies at the center of the AI boom, despite market jitters following the departure of Nvidia CEO Jensen Huang, which shook confidence in the industry."
+  }
+ ],
+ "file": "tc_price83.png",
+ "size": {
+  "w": 1118,
+  "h": 1640
+ },
+ "headline": {
+  "x": 832.3359375,
+  "y": 180,
+  "w": 873,
+  "h": 128.765625
+ },
+ "highlights": [
+  {
+   "phrase": "$83",
+   "sentence": "Anthropic has priced its long-awaited IPO at $83 per share, above its initial range of $70 to $78, signaling strong investor appetite for one of the companies at the center of the AI boom, despite market jitters following the departure of Nvidia CEO Jensen Huang, which shook confidence in the industry.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 821.4375,
+     "w": 949.1015625,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 861.328125,
+     "w": 863.953125,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 901.21875,
+     "w": 960.1171875,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 941.109375,
+     "w": 905.25,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 981,
+     "w": 117.609375,
+     "h": 28.5
+    }
+   ]
+  }
+ ]
+}

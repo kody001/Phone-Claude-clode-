@@ -1,0 +1,67 @@
+{
+ "id": "tnw_ff50b",
+ "url": "https://thenextweb.com/news/founders-fund-spacex-50-billion-windfall",
+ "ok": true,
+ "status": 200,
+ "title": "Founders Fund put $600M into SpaceX. The IPO just turned it into $50bn.",
+ "h1": "",
+ "found": [
+  {
+   "phrase": "$50bn",
+   "sentence": "At the IPO price, that stake is worth more than $50bn."
+  },
+  {
+   "phrase": "$600m",
+   "sentence": "Peter Thiel's firm put around $600m into the rocket company."
+  }
+ ],
+ "file": "tnw_ff50b.png",
+ "size": {
+  "w": 1134,
+  "h": 2599
+ },
+ "headline": {
+  "x": -240,
+  "y": 66,
+  "w": 117,
+  "h": 72
+ },
+ "highlights": [
+  {
+   "phrase": "$50bn",
+   "sentence": "At the IPO price, that stake is worth more than $50bn.",
+   "lines": [
+    {
+     "x": 773.0625,
+     "y": 1889.015625,
+     "w": 264.3515625,
+     "h": 33
+    },
+    {
+     "x": 60,
+     "y": 1936.265625,
+     "w": 409.2421875,
+     "h": 33
+    }
+   ]
+  },
+  {
+   "phrase": "$600m",
+   "sentence": "Peter Thiel's firm put around $600m into the rocket company.",
+   "lines": [
+    {
+     "x": 994.734375,
+     "y": 1841.765625,
+     "w": 65.6953125,
+     "h": 33
+    },
+    {
+     "x": 60,
+     "y": 1889.015625,
+     "w": 713.0859375,
+     "h": 33
+    }
+   ]
+  }
+ ]
+}

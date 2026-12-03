@@ -1,0 +1,39 @@
+{
+ "id": "stockanalysis_flip",
+ "url": "https://stockanalysis.com/news/anthropic-ipo-flipping-rules-brokerages/",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic IPO buyers who sell within 15 to 30 days may be shut out of future IPOs at Fidelity, Robinhood and SoFi",
+ "h1": "Anthropic IPO buyers who sell within 15 to 30 days may be shut out of future IPOs at Fidelity, Robinhood and SoFi",
+ "found": [
+  {
+   "phrase": "30 days",
+   "sentence": "A sale within 30 days"
+  }
+ ],
+ "file": "stockanalysis_flip.png",
+ "size": {
+  "w": 1140,
+  "h": 2828
+ },
+ "headline": {
+  "x": 66,
+  "y": 180,
+  "w": 1008,
+  "h": 240
+ },
+ "highlights": [
+  {
+   "phrase": "30 days",
+   "sentence": "A sale within 30 days",
+   "lines": [
+    {
+     "x": 280.8046875,
+     "y": 2167.734375,
+     "w": 255.9375,
+     "h": 30
+    }
+   ]
+  }
+ ]
+}

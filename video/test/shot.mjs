@@ -1,0 +1,14 @@
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const [,, page_, mode, out, ...extra] = process.argv;
+const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+const p = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+p.on('console', m => console.log('console:', m.text()));
+p.on('pageerror', e => console.log('pageerror:', e.message));
+await p.goto('file://' + process.cwd() + '/' + page_);
+await p.waitForFunction(() => window.ready === true, null, { timeout: 30000 });
+if (mode === 'compare') await p.evaluate(async () => { const { loadImage } = await import('../src/core.js'); await loadImage('orig', '../test/orig_keyed.png'); });
+await p.evaluate((m) => window.draw(m), mode);
+await p.locator('canvas').first().screenshot({ path: out });
+await browser.close();

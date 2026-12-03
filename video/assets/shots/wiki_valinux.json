@@ -1,0 +1,21 @@
+{
+ "id": "wiki_valinux",
+ "url": "https://en.wikipedia.org/wiki/VA_Software",
+ "ok": false,
+ "status": 429,
+ "title": "Wikimedia Error",
+ "h1": "Error",
+ "found": [],
+ "file": "wiki_valinux.png",
+ "size": {
+  "w": 1920,
+  "h": 1088
+ },
+ "headline": {
+  "x": 528,
+  "y": 180,
+  "w": 864,
+  "h": 42
+ },
+ "highlights": []
+}

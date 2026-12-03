@@ -1,0 +1,45 @@
+{
+ "id": "npr_spacex",
+ "url": "https://www.npr.org/2026/06/12/nx-s1-5855004/stock-ai-spacex-ipo-elon-musk",
+ "ok": true,
+ "status": 200,
+ "title": "SpaceX stock gains 19% on first day of trading  : NPR",
+ "h1": "SpaceX IPO makes history as largest ever. Stock gains 19% on first day",
+ "found": [
+  {
+   "phrase": "19%",
+   "sentence": "SpaceX stock, listed on the Nasdaq under the SPCX ticker, rose 19% on its first day of trading to close at $160.95."
+  }
+ ],
+ "file": "npr_spacex.png",
+ "size": {
+  "w": 1140,
+  "h": 2291
+ },
+ "headline": {
+  "x": 82.5,
+  "y": 180,
+  "w": 975,
+  "h": 120
+ },
+ "highlights": [
+  {
+   "phrase": "19%",
+   "sentence": "SpaceX stock, listed on the Nasdaq under the SPCX ticker, rose 19% on its first day of trading to close at $160.95.",
+   "lines": [
+    {
+     "x": 82.5,
+     "y": 1587.703125,
+     "w": 927.609375,
+     "h": 33
+    },
+    {
+     "x": 82.5,
+     "y": 1628.203125,
+     "w": 488.9765625,
+     "h": 33
+    }
+   ]
+  }
+ ]
+}

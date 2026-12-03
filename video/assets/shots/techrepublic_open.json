@@ -1,0 +1,39 @@
+{
+ "id": "techrepublic_open",
+ "url": "https://www.techrepublic.com/article/news-anthropic-ipo-nasdaq-trading-debut/",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic IPO: Claude Maker Opens at $111.50 in Record Nasdaq Debut",
+ "h1": "Anthropic IPO: Claude Maker Opens at $111.50 in Record Nasdaq Debut",
+ "found": [
+  {
+   "phrase": "$111.50",
+   "sentence": "Anthropic opened at $111.50 in its Nasdaq debut after pricing its IPO at $83."
+  }
+ ],
+ "file": "techrepublic_open.png",
+ "size": {
+  "w": 1824,
+  "h": 1001
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 1704,
+  "h": 120
+ },
+ "highlights": [
+  {
+   "phrase": "$111.50",
+   "sentence": "Anthropic opened at $111.50 in its Nasdaq debut after pricing its IPO at $83.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 330,
+     "w": 1041.2578125,
+     "h": 40.5
+    }
+   ]
+  }
+ ]
+}

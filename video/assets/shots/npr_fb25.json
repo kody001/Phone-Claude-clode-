@@ -1,0 +1,51 @@
+{
+ "id": "npr_fb25",
+ "url": "https://www.npr.org/sections/thetwo-way/2012/05/16/152815099/folks-seem-to-like-it-so-facebook-boosts-size-of-stock-offering-by-25-percent",
+ "ok": true,
+ "status": 200,
+ "title": "Folks Seem To Like It, So Facebook Boosts Size Of Stock Offering By 25 Percent : The Two-Way : NPR",
+ "h1": "Folks Seem To Like It, So Facebook Boosts Size Of Stock Offering By 25 Percent",
+ "found": [
+  {
+   "phrase": "25 percent",
+   "sentence": "The hoopla continues over Facebook's initial public offering of stock, with word that the social media giant has increased the size of Friday's IPO by 25 percent."
+  }
+ ],
+ "file": "npr_fb25.png",
+ "size": {
+  "w": 1140,
+  "h": 1170
+ },
+ "headline": {
+  "x": 82.5,
+  "y": 180,
+  "w": 975,
+  "h": 120
+ },
+ "highlights": [
+  {
+   "phrase": "25 percent",
+   "sentence": "The hoopla continues over Facebook's initial public offering of stock, with word that the social media giant has increased the size of Friday's IPO by 25 percent.",
+   "lines": [
+    {
+     "x": 82.5,
+     "y": 426,
+     "w": 918.46875,
+     "h": 33
+    },
+    {
+     "x": 82.5,
+     "y": 466.5,
+     "w": 955.8515625,
+     "h": 33
+    },
+    {
+     "x": 82.5,
+     "y": 507,
+     "w": 100.96875,
+     "h": 33
+    }
+   ]
+  }
+ ]
+}

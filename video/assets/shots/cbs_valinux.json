@@ -1,0 +1,57 @@
+{
+ "id": "cbs_valinux",
+ "url": "https://www.cbsnews.com/news/va-linux-rockets-698",
+ "ok": true,
+ "status": 200,
+ "title": "VA Linux Rockets 698% - CBS News",
+ "h1": "VA Linux Rockets 698%",
+ "found": [
+  {
+   "phrase": "698",
+   "sentence": "VA Linux Systems blasted off with a staggering rise of 698 percent as the technology specialist set a new opening day record for initial public offerings Thursday."
+  }
+ ],
+ "file": "cbs_valinux.png",
+ "size": {
+  "w": 1080,
+  "h": 1253
+ },
+ "headline": {
+  "x": 60,
+  "y": 139.5,
+  "w": 930,
+  "h": 60
+ },
+ "highlights": [
+  {
+   "phrase": "698",
+   "sentence": "VA Linux Systems blasted off with a staggering rise of 698 percent as the technology specialist set a new opening day record for initial public offerings Thursday.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 418.5,
+     "w": 934.0546875,
+     "h": 39
+    },
+    {
+     "x": 60,
+     "y": 463.5,
+     "w": 872.4140625,
+     "h": 39
+    },
+    {
+     "x": 60,
+     "y": 508.5,
+     "w": 351.6328125,
+     "h": 39
+    },
+    {
+     "x": 60,
+     "y": 583.5,
+     "w": 19.7578125,
+     "h": 39
+    }
+   ]
+  }
+ ]
+}

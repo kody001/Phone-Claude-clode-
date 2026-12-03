@@ -1,0 +1,51 @@
+{
+ "id": "linuxtoday_valinux",
+ "url": "https://www.linuxtoday.com/news/infoworld-va-linux-ipo-soars-almost-700-percent",
+ "ok": true,
+ "status": 200,
+ "title": "InfoWorld: VA Linux IPO soars almost 700 percent",
+ "h1": "InfoWorld: VA Linux IPO soars almost 700 percent",
+ "found": [
+  {
+   "phrase": "percent",
+   "sentence": "VA Linux Systems' share value rose nearly 700 percent following\nits initial public offering Thursday, setting a record for a\nfirst-day percentage gain on Wall Street…."
+  }
+ ],
+ "file": "linuxtoday_valinux.png",
+ "size": {
+  "w": 1329,
+  "h": 1124
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 1704,
+  "h": 60
+ },
+ "highlights": [
+  {
+   "phrase": "percent",
+   "sentence": "VA Linux Systems' share value rose nearly 700 percent following\nits initial public offering Thursday, setting a record for a\nfirst-day percentage gain on Wall Street….",
+   "lines": [
+    {
+     "x": 73.359375,
+     "y": 375,
+     "w": 777.5859375,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 417,
+     "w": 663.8203125,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 459,
+     "w": 517.96875,
+     "h": 34.5
+    }
+   ]
+  }
+ ]
+}

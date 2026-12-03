@@ -1,0 +1,45 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { images, loadImage } from '../src/core.js';
+import { loadMascot, drawMascot, blendExpr, ARM } from '../src/mascot.js';
+await loadMascot('../assets/mascot/', loadImage);
+window.ready = true;
+window.draw = (mode) => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,1920,1080);
+  if (mode === 'faces') {
+    const ex = ['neutral','happy','laugh','surprised','awe','confused','skeptical','angry','sad','smug','worried','relief'];
+    ex.forEach((e,i)=>{ const x = 160 + (i%6)*320, y = 880 + Math.floor(i/6)*-0; 
+      ctx.save(); ctx.beginPath(); ctx.rect((i%6)*320, Math.floor(i/6)*540, 320, 540); ctx.clip();
+      drawMascot(ctx, {x: 160+(i%6)*320, y: 1150 + Math.floor(i/6)*540, s: 1.25, t: 1, expr: blendExpr(e,e,1), still: true});
+      ctx.restore();
+      ctx.fillStyle='#c00'; ctx.font='30px sans-serif'; ctx.fillText(e, 20+(i%6)*320, 40+Math.floor(i/6)*540);
+    });
+    return;
+  }
+  if (mode === 'talk') {
+    [0,0.2,0.45,0.7,1].forEach((o,i)=>{ ctx.save(); ctx.beginPath(); ctx.rect(i*384,0,384,1080); ctx.clip();
+      drawMascot(ctx, {x: 192+i*384, y: 1500, s: 2.2, t: 1, expr: 'neutral', talking: true, talk: o, still: true}); ctx.restore(); });
+    return;
+  }
+  if (mode === 'touch') {
+    const ps = [['think r', {r:'think'}, 'skeptical'], ['think l', {l:'think'}, 'confused'], ['facepalm r', {r:'facepalm'}, 'sad'], ['chest l', {l:'chest'}, 'smile'],
+                ['chin r', {r:'chin'}, 'serious'], ['mouth l', {l:'mouth'}, 'surprised'], ['head r', {r:'head'}, 'confused'], ['chest r + point l', {r:'chest', l:'point'}, 'happy']];
+    ps.forEach(([name, arms, ex], i) => { const x = 240 + (i%4)*480, y = 500 + Math.floor(i/4)*540;
+      drawMascot(ctx, {x, y, s: 0.7, t: 1, arms, expr: blendExpr(ex, ex, 1), still: true});
+      ctx.fillStyle='#c00'; ctx.font='26px sans-serif'; ctx.fillText(name, x-120, y+36); });
+    return;
+  }
+  const poses = [
+    ['point', {r:'point'}, 'happy'], ['stick', {l:'stick'}, 'smug', 'l'], ['shrug', {l:'shrug', r:'shrug'}, 'confused'], ['think', {r:'think'}, 'skeptical'],
+    ['raise', {l:'raise', r:'raise'}, 'laugh'], ['hip', {l:'hip', r:'hip'}, 'angry'], ['wave', {r:'wave'}, 'surprised'], ['chest+present', {l:'chest', r:'present'}, 'smile'],
+    ['pointUp', {r:'pointUp'}, 'awe'], ['forward/facepalm', {l:'forward', r:'facepalm'}, 'worried'], ['count/pointDown', {l:'count', r:'pointDown'}, 'serious'], ['walk', {l:'out', r:'out'}, 'neutral'],
+  ];
+  poses.forEach(([name, arms, ex, stick], i) => {
+    const x = 160 + (i%6)*320, y = 470 + Math.floor(i/6)*540;
+    drawMascot(ctx, {x, y, s: 0.6, t: 1, arms, expr: blendExpr(ex, ex, 1), stick, still: true, legs: name==='walk'?{l:'stepA', r:'stepB'}:{}});
+    ctx.fillStyle='#c00'; ctx.font='26px sans-serif'; ctx.fillText(name, x-120, y+40);
+  });
+};
+</script></body></html>

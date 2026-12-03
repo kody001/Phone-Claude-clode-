@@ -1,0 +1,40 @@
+{
+ "id": "robinhood_flip",
+ "url": "https://robinhood.com/us/en/support/articles/ipo-access/",
+ "ok": true,
+ "status": 200,
+ "title": "About IPO Access | Robinhood",
+ "h1": null,
+ "found": [
+  {
+   "phrase": "30 days",
+   "sentence": "Selling within 30 days of the IPO counts as flipping, and may block you from IPO Access for 60 days."
+  }
+ ],
+ "file": "robinhood_flip.png",
+ "size": {
+  "w": 1164,
+  "h": 3671
+ },
+ "headline": null,
+ "highlights": [
+  {
+   "phrase": "30 days",
+   "sentence": "Selling within 30 days of the IPO counts as flipping, and may block you from IPO Access for 60 days.",
+   "lines": [
+    {
+     "x": 936.28125,
+     "y": 2979,
+     "w": 142.9921875,
+     "h": 37.5
+    },
+    {
+     "x": 60,
+     "y": 3003,
+     "w": 909.5390625,
+     "h": 37.5
+    }
+   ]
+  }
+ ]
+}

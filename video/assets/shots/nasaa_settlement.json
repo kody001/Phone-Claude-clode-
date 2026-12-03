@@ -1,0 +1,79 @@
+{
+ "id": "nasaa_settlement",
+ "url": "https://www.nasaa.org/7992/ten-of-nations-top-investment-firms-settle-enforcement-actions-involving-conflicts-of-interest-between-research-and-investment-banking/?qoid=newsroom",
+ "ok": true,
+ "status": 200,
+ "title": "NASAA Ten of Nation`s Top Investment Firms Settle Enforcement Actions Involving Conflicts of Interest Between Research and Investment Banking -",
+ "h1": "Ten of Nation`s Top Investment Firms Settle Enforcement Actions Involving Conflicts of Interest Between Research and Investment Banking",
+ "found": [
+  {
+   "phrase": "spinning",
+   "sentence": "CSFB and SSB engaged in inappropriate spinning of \"hot\" Initial Public Offering (IPO)\nallocations in violation of SRO rules requiring adherence to high business standards and just and equitable principles of trade, and the firms' books and records relating to certain transactions violated the broker-dealer record-keeping provisions of Section 17(a) of the Securities Exchange Act of 1934 and SRO rules (NYSE Rule 440 and NASD Rule 3110)."
+  },
+  {
+   "phrase": "$1.4 billion",
+   "sentence": "The total of all payments is roughly $1.4 billion."
+  }
+ ],
+ "file": "nasaa_settlement.png",
+ "size": {
+  "w": 1079,
+  "h": 4495
+ },
+ "headline": {
+  "x": 36,
+  "y": 180,
+  "w": 1536,
+  "h": 162
+ },
+ "highlights": [
+  {
+   "phrase": "spinning",
+   "sentence": "CSFB and SSB engaged in inappropriate spinning of \"hot\" Initial Public Offering (IPO)\nallocations in violation of SRO rules requiring adherence to high business standards and just and equitable principles of trade, and the firms' books and records relating to certain transactions violated the broker-dealer record-keeping provisions of Section 17(a) of the Securities Exchange Act of 1934 and SRO rules (NYSE Rule 440 and NASD Rule 3110).",
+   "lines": [
+    {
+     "x": 60,
+     "y": 3683.9296875,
+     "w": 906.7265625,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 3722.9296875,
+     "w": 936.5625,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 3761.9296875,
+     "w": 935.6484375,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 3800.9296875,
+     "w": 932.5078125,
+     "h": 25.5
+    },
+    {
+     "x": 60,
+     "y": 3839.9296875,
+     "w": 941.4140625,
+     "h": 25.5
+    }
+   ]
+  },
+  {
+   "phrase": "$1.4 billion",
+   "sentence": "The total of all payments is roughly $1.4 billion.",
+   "lines": [
+    {
+     "x": 338.390625,
+     "y": 2203.3359375,
+     "w": 498.9609375,
+     "h": 25.5
+    }
+   ]
+  }
+ ]
+}

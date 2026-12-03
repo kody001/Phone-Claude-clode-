@@ -1,0 +1,55 @@
+{
+ "id": "vb_bezos",
+ "url": "https://venturebeat.com/business/amazon-is-still-executing-bezoss-1997-plan",
+ "ok": true,
+ "status": 200,
+ "title": "Amazon is still executing Bezos's 1997 plan | VentureBeat",
+ "h1": "Amazon is still executing Bezos's 1997 plan",
+ "found": [
+  {
+   "phrase": "on the phone",
+   "sentence": "Instead of bowing to skeptics, Bezos is said to have spent hours on the phone talking the offering price up to $17 a share."
+  },
+  {
+   "phrase": "phone",
+   "sentence": "Instead of bowing to skeptics, Bezos is said to have spent hours on the phone talking the offering price up to $17 a share."
+  }
+ ],
+ "file": "vb_bezos.png",
+ "size": {
+  "w": 1920,
+  "h": 1288
+ },
+ "headline": {
+  "x": 12,
+  "y": 32.15625,
+  "w": 1896,
+  "h": 55.5
+ },
+ "highlights": [
+  {
+   "phrase": "on the phone",
+   "sentence": "Instead of bowing to skeptics, Bezos is said to have spent hours on the phone talking the offering price up to $17 a share.",
+   "lines": [
+    {
+     "x": 12,
+     "y": 632.8125,
+     "w": 1166.8828125,
+     "h": 25.5
+    }
+   ]
+  },
+  {
+   "phrase": "phone",
+   "sentence": "Instead of bowing to skeptics, Bezos is said to have spent hours on the phone talking the offering price up to $17 a share.",
+   "lines": [
+    {
+     "x": 12,
+     "y": 632.8125,
+     "w": 1166.8828125,
+     "h": 25.5
+    }
+   ]
+  }
+ ]
+}

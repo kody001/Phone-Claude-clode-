@@ -1,0 +1,45 @@
+{
+ "id": "globe_record",
+ "url": "https://www.bostonglobe.com/2026/11/19/business/anthropic-sells-813-billion-worth-shares-worlds-largest-ipo/",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic begins trading in biggest IPO on record",
+ "h1": "Anthropic begins trading in the biggest IPO on record despite the many fears surrounding AI",
+ "found": [
+  {
+   "phrase": "largest",
+   "sentence": "A day earlier, the company priced its IPO at $83 per share, enough to value the entire business at $1.5 trillion, surpassing SpaceX as the largest IPO on record."
+  }
+ ],
+ "file": "globe_record.png",
+ "size": {
+  "w": 1304,
+  "h": 2486
+ },
+ "headline": {
+  "x": 48,
+  "y": 180,
+  "w": 1184.0625,
+  "h": 246
+ },
+ "highlights": [
+  {
+   "phrase": "largest",
+   "sentence": "A day earlier, the company priced its IPO at $83 per share, enough to value the entire business at $1.5 trillion, surpassing SpaceX as the largest IPO on record.",
+   "lines": [
+    {
+     "x": 48,
+     "y": 1777.8046875,
+     "w": 1098.1171875,
+     "h": 30
+    },
+    {
+     "x": 48,
+     "y": 1826.390625,
+     "w": 610.640625,
+     "h": 30
+    }
+   ]
+  }
+ ]
+}

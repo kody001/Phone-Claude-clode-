@@ -1,0 +1,21 @@
+{
+ "id": "newsbytes_float",
+ "url": "https://www.newsbytesapp.com/news/business/spacex-prepares-75b-nasdaq-ipo-at-135-with-4-5-float/tldr",
+ "ok": false,
+ "status": 403,
+ "title": "Access Denied",
+ "h1": "Access Denied",
+ "found": [],
+ "file": "newsbytes_float.png",
+ "size": {
+  "w": 1920,
+  "h": 1350
+ },
+ "headline": {
+  "x": 12,
+  "y": 12,
+  "w": 1896,
+  "h": 55.5
+ },
+ "highlights": []
+}

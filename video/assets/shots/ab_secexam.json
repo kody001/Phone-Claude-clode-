@@ -1,0 +1,45 @@
+{
+ "id": "ab_secexam",
+ "url": "https://www.americanbanker.com/news/sec-rule-would-let-investors-take-exam-to-qualify-as-accredited",
+ "ok": true,
+ "status": 200,
+ "title": "SEC rule would let investors take exam to qualify as accredited | American Banker",
+ "h1": "SEC rule would let investors take exam to qualify as accredited",
+ "found": [
+  {
+   "phrase": "exam",
+   "sentence": "The SEC is pushing for a knowledge-based qualification system using exams and professional credentials to open alternative investments for regular investors."
+  }
+ ],
+ "file": "ab_secexam.png",
+ "size": {
+  "w": 1173,
+  "h": 2061
+ },
+ "headline": {
+  "x": -87,
+  "y": 180,
+  "w": 1133.71875,
+  "h": 173.0859375
+ },
+ "highlights": [
+  {
+   "phrase": "exam",
+   "sentence": "The SEC is pushing for a knowledge-based qualification system using exams and professional credentials to open alternative investments for regular investors.",
+   "lines": [
+    {
+     "x": 179.4375,
+     "y": 1347.375,
+     "w": 929.390625,
+     "h": 33
+    },
+    {
+     "x": 60,
+     "y": 1398.375,
+     "w": 909.65625,
+     "h": 33
+    }
+   ]
+  }
+ ]
+}

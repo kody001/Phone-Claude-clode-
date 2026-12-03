@@ -1,0 +1,21 @@
+{
+ "id": "investor_lockup",
+ "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/lock-agreements",
+ "ok": false,
+ "status": 403,
+ "title": "Access Denied",
+ "h1": "Access Denied",
+ "found": [],
+ "file": "investor_lockup.png",
+ "size": {
+  "w": 1920,
+  "h": 1350
+ },
+ "headline": {
+  "x": 12,
+  "y": 12,
+  "w": 1896,
+  "h": 55.5
+ },
+ "highlights": []
+}

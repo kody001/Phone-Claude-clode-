@@ -1,0 +1,45 @@
+{
+ "id": "anthropic_seriesE",
+ "url": "https://www.anthropic.com/news/anthropic-raises-series-e-at-usd61-5b-post-money-valuation",
+ "ok": true,
+ "status": 200,
+ "title": "Anthropic raises Series E at $61.5B valuation \\ Anthropic",
+ "h1": "Anthropic raises Series E at $61.5B post-money valuation",
+ "found": [
+  {
+   "phrase": "$61.5 billion",
+   "sentence": "Anthropic has raised $3.5 billion at a $61.5 billion post-money valuation."
+  }
+ ],
+ "file": "anthropic_seriesE.png",
+ "size": {
+  "w": 937,
+  "h": 1024
+ },
+ "headline": {
+  "x": -172.8046875,
+  "y": 120,
+  "w": 1282.3125,
+  "h": 107.390625
+ },
+ "highlights": [
+  {
+   "phrase": "$61.5 billion",
+   "sentence": "Anthropic has raised $3.5 billion at a $61.5 billion post-money valuation.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 326.390625,
+     "w": 708.46875,
+     "h": 30
+    },
+    {
+     "x": 60,
+     "y": 364.453125,
+     "w": 120.5859375,
+     "h": 30
+    }
+   ]
+  }
+ ]
+}

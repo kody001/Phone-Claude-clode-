@@ -1,0 +1,63 @@
+{
+ "id": "space_ff2008",
+ "url": "https://www.space.com/5701-paypal-founders-invest-20-million-spacex.html",
+ "ok": true,
+ "status": 200,
+ "title": "PayPal Co-Founders Invest $20 Million in SpaceX | Space",
+ "h1": "PayPal Co-Founders Invest $20 Million in SpaceX",
+ "found": [
+  {
+   "phrase": "$20 million",
+   "sentence": "WASHINGTON— Space Exploration Technologies (SpaceX) Chief Executive Elon Musk recentlyaccepted a $20 million investment from Founders Fund, a $220 million venturecapital firm managed by his fellow PayPal co-founders."
+  }
+ ],
+ "file": "space_ff2008.png",
+ "size": {
+  "w": 1023,
+  "h": 2006
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 903,
+  "h": 102
+ },
+ "highlights": [
+  {
+   "phrase": "$20 million",
+   "sentence": "WASHINGTON— Space Exploration Technologies (SpaceX) Chief Executive Elon Musk recentlyaccepted a $20 million investment from Founders Fund, a $220 million venturecapital firm managed by his fellow PayPal co-founders.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 1152.9375,
+     "w": 819.328125,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 1193.4375,
+     "w": 870.75,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 1233.9375,
+     "w": 826.8515625,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 1274.4375,
+     "w": 341.953125,
+     "h": 34.5
+    },
+    {
+     "x": 60,
+     "y": 1341.9375,
+     "w": 10.6875,
+     "h": 34.5
+    }
+   ]
+  }
+ ]
+}

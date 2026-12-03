@@ -1,0 +1,57 @@
+{
+ "id": "ibt_spacexbelow",
+ "url": "https://www.ibtimes.com/spacex-stock-falls-back-below-ipo-price-319-million-more-shares-hit-market-3806633",
+ "ok": true,
+ "status": 200,
+ "title": "SpaceX Stock Falls Back Below IPO Price As 319 Million More Shares Hit The Market | IBTimes",
+ "h1": "SpaceX Stock Falls Back Below IPO Price As 319 Million More Shares Hit The Market",
+ "found": [
+  {
+   "phrase": "below",
+   "sentence": "SpaceX shares fell below their IPO price on Thursday as roughly 319 million shares held by early investors and employees became eligible for trading, adding another wave of potential selling pressure just over two months after the company's blockbuster market debut."
+  }
+ ],
+ "file": "ibt_spacexbelow.png",
+ "size": {
+  "w": 1212,
+  "h": 2777
+ },
+ "headline": {
+  "x": 60,
+  "y": 180,
+  "w": 1092,
+  "h": 124.171875
+ },
+ "highlights": [
+  {
+   "phrase": "below",
+   "sentence": "SpaceX shares fell below their IPO price on Thursday as roughly 319 million shares held by early investors and employees became eligible for trading, adding another wave of potential selling pressure just over two months after the company's blockbuster market debut.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 1529.015625,
+     "w": 1092,
+     "h": 375
+    },
+    {
+     "x": 60,
+     "y": 1580.015625,
+     "w": 1011.4453125,
+     "h": 30
+    },
+    {
+     "x": 60,
+     "y": 1631.015625,
+     "w": 828.9140625,
+     "h": 30
+    },
+    {
+     "x": 60,
+     "y": 2117.015625,
+     "w": 16.5,
+     "h": 30
+    }
+   ]
+  }
+ ]
+}

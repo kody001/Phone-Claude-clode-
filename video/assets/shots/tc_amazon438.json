@@ -1,0 +1,45 @@
+{
+ "id": "tc_amazon438",
+ "url": "https://techcrunch.com/?p=1509063",
+ "ok": true,
+ "status": 200,
+ "title": "A look back in IPO: Amazon's 1997 move | TechCrunch",
+ "h1": "A look back in IPO: Amazon’s 1997 move",
+ "found": [
+  {
+   "phrase": "$438 million",
+   "sentence": "[…] The IPO raised $54 million for Amazon, giving the company a market value of $438 million."
+  }
+ ],
+ "file": "tc_amazon438.png",
+ "size": {
+  "w": 1118,
+  "h": 2048
+ },
+ "headline": {
+  "x": -64.5,
+  "y": -4121.0859375,
+  "w": 1131,
+  "h": 64.3828125
+ },
+ "highlights": [
+  {
+   "phrase": "$438 million",
+   "sentence": "[…] The IPO raised $54 million for Amazon, giving the company a market value of $438 million.",
+   "lines": [
+    {
+     "x": 60,
+     "y": 1350,
+     "w": 989.3671875,
+     "h": 28.5
+    },
+    {
+     "x": 60,
+     "y": 1389.890625,
+     "w": 195.4453125,
+     "h": 28.5
+    }
+   ]
+  }
+ ]
+}
