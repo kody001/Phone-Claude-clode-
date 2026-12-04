@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><style>
+@font-face{font-family:Montserrat;font-weight:800;src:url(../assets/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Montserrat;font-weight:900;src:url(../assets/montserrat-latin-900-normal.woff2)}
+body{margin:0;background:#cfd6dd}</style></head><body><canvas id=c width=1920 height=1080></canvas>
+<script src="../src/characters.js"></script>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+ctx.fillStyle='#e9e4dc';ctx.fillRect(0,0,1920,1080);
+const P=[
+ ['you',{x:180,y:1040,s:0.95,expr:'smile',armL:'down',armR:'down'}],
+ ['you',{x:470,y:1040,s:0.95,expr:'smirk',face:0.4,armR:'point',fx:['pop']}],
+ ['you',{x:760,y:1040,s:0.95,expr:'surprised',armL:'phone',hold:{l:'phone'},fx:['excl']}],
+ ['ava',{x:1050,y:1040,s:0.95,expr:'happy',armL:'wave',hold:{r:'coffee'},armR:'hold'}],
+ ['ivy',{x:1340,y:1040,s:0.95,expr:'smug',face:-0.4,armL:'cross',armR:'cross'}],
+ ['ethan',{x:1620,y:1040,s:0.95,expr:'neutral',talk:0.6,armR:'phone',hold:{r:'phone'}}],
+ ['you',{x:1820,y:1040,s:0.95,back:true}],
+];
+for(const [id,p] of P) drawCharacter(ctx,id,Object.assign({t:1},p));
+</script></body></html>
