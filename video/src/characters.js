@@ -58,13 +58,9 @@
     ctx.strokeStyle = OUT;
     ctx.stroke();
   }
-  // soft painterly shading: gradient from light top-left to darker bottom-right
-  function grad(ctx, x0, y0, x1, y1, base, l = 0.12, d = -0.14) {
-    const g = ctx.createLinearGradient(x0, y0, x1, y1);
-    g.addColorStop(0, shade(base, l));
-    g.addColorStop(0.55, base);
-    g.addColorStop(1, shade(base, d));
-    return g;
+  // flat fill (the reference style has no gradients or soft shading)
+  function grad(ctx, x0, y0, x1, y1, base) {
+    return base;
   }
   // smooth closed curve through points (Catmull-Rom -> Bezier)
   function smoothPath(ctx, pts, closed = true, tension = 0.5) {
@@ -293,7 +289,7 @@
           const px = hx + side * 18 + swing * 0.4;
           ctx.beginPath();
           rr(ctx, px - 26, -300, 52, 86, 8);
-          ctx.fillStyle = shade(L.color, 0.06);
+          ctx.fillStyle = L.color;
           ctx.fill();
           ctx.strokeStyle = OUT;
           ctx.lineWidth = lw * 0.7;
@@ -368,12 +364,12 @@
     const fx = face * 24;
     for (const side of [1, -1]) {
       const kx = side * 178 + fx, ky = HIP_Y + 46;
-      capsule(ctx, side * 46 + fx, HIP_Y - 6, kx, ky, 50, shade(legC, 0.08), lw);
+      capsule(ctx, side * 46 + fx, HIP_Y - 6, kx, ky, 50, legC, lw);
     }
     for (const side of [1, -1]) {
       const kx = side * 178 + fx, ky = HIP_Y + 46;
       const ex = -side * 64 + fx, ey = HIP_Y + 92;
-      capsule(ctx, kx, ky, ex, ey, 42, shade(legC, side > 0 ? -0.06 : -0.14), lw);
+      capsule(ctx, kx, ky, ex, ey, 42, legC, lw);
       ctx.beginPath();
       ctx.ellipse(ex - side * 30, ey + 6, 40, 26, 0, 0, TAU);
       fillStroke(ctx, shoe.color, lw);
@@ -404,7 +400,7 @@
         const kx = side * 80 + face * 40, ky = HIP_Y + 128;
         ctx.beginPath();
         rr(ctx, kx - 32, ky - 10, 64, floorY - ky - 8, 24);
-        fillStroke(ctx, grad(ctx, kx - 32, ky, kx + 32, floorY, shade(legC, -0.3), 0.0, -0.12), lw);
+        fillStroke(ctx, legC, lw);
         drawShoe(ctx, shoe, kx + side * 6, floorY, side, lw, false);
       }
       return;
@@ -413,14 +409,14 @@
     const reach = 150 + 150 * af;
     for (const far of [true, false]) {
       const o = far ? -d * 26 : d * 4;
-      const sh = far ? -0.18 : 0;
+      const sh = far ? -0.1 : 0;
       const hx = o, hy = HIP_Y - (far ? 4 : 0);
       const kx = d * reach + o, ky = HIP_Y + 26 - (far ? 4 : 0);
       const fx = kx - d * 18;
       // shin
       ctx.beginPath();
       rr(ctx, fx - 34, ky, 68, floorY - ky - 10, 26);
-      fillStroke(ctx, grad(ctx, fx - 34, ky, fx + 34, floorY, shade(legC, sh - 0.08), 0.04, -0.16), lw);
+      fillStroke(ctx, grad(ctx, fx - 34, ky, fx + 34, floorY, shade(legC, sh)), lw);
       drawShoe(ctx, shoe, fx + d * 16, floorY, d, lw, false);
       // thigh (capsule from hip to knee)
       const r = 50;
@@ -455,11 +451,6 @@
     const ky = HIP_Y + 128;
     for (const side of [-1, 1]) {
       const hx = side * 50 + face * 12, kx = side * 80 + face * 40;
-      // shadow cast by the thigh onto the shin below the knee
-      ctx.beginPath();
-      ctx.ellipse(kx, ky + 46, 46, 22, 0, 0, TAU);
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      ctx.fill();
       ctx.beginPath();
       ctx.moveTo(hx - 52, HIP_Y - 26);
       ctx.lineTo(hx + 52, HIP_Y - 26);
@@ -468,11 +459,6 @@
       ctx.quadraticCurveTo(kx - 64, ky + 42, kx - 66, ky - 6);
       ctx.closePath();
       fillStroke(ctx, grad(ctx, 0, HIP_Y - 26, 0, ky + 44, legC, 0.26, -0.06), lw);
-      // knee cap highlight
-      ctx.beginPath();
-      ctx.ellipse(kx, ky + 10, 40, 17, 0, 0, TAU);
-      ctx.fillStyle = shade(legC, 0.24);
-      ctx.fill();
     }
     if (skirt) {
       ctx.beginPath();
@@ -620,13 +606,6 @@
       ctx.strokeStyle = OUT;
       ctx.stroke();
     }
-    // soft side shadow
-    const sg = ctx.createLinearGradient(-w / 2 + fx, 0, w / 2 + fx, 0);
-    sg.addColorStop(0, 'rgba(0,0,0,0)');
-    sg.addColorStop(0.75, 'rgba(0,0,0,0)');
-    sg.addColorStop(1, 'rgba(20,10,30,0.18)');
-    ctx.fillStyle = sg;
-    ctx.fillRect(-w, top - 20, w * 2, bot - top + 60);
     ctx.restore();
 
     if (T.type === 'hoodieOpen' || T.type === 'hoodie') {
@@ -721,13 +700,6 @@
     if (longSleeve) {
       const pts = onlyForearm ? [[j.ex, j.ey], [j.hx, j.hy]] : [[sx, sy], [j.ex, j.ey], [j.hx, j.hy]];
       seg(pts, W, sleeve);
-      // highlight
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0] - side * 8, pts[0][1] - 4);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0] - side * 8, pts[i][1] - 4);
-      ctx.lineWidth = W * 0.32;
-      ctx.strokeStyle = shade(sleeve, 0.16);
-      ctx.stroke();
       // cuff
       const dx = j.hx - j.ex, dy = j.hy - j.ey, L = Math.hypot(dx, dy) || 1;
       const cx = j.hx - (dx / L) * 22, cy = j.hy - (dy / L) * 22;
@@ -945,11 +917,7 @@
     // head circle
     ctx.beginPath();
     ctx.ellipse(cx, 0, HEAD_R, HEAD_R * 0.96, 0, 0, TAU);
-    const hg = ctx.createRadialGradient(cx - 40, -50, 20, cx, 0, HEAD_R * 1.1);
-    hg.addColorStop(0, shade(spec.skin, 0.25));
-    hg.addColorStop(0.7, spec.skin);
-    hg.addColorStop(1, shade(spec.skin, -0.12));
-    fillStroke(ctx, hg, lw);
+    fillStroke(ctx, spec.skin, lw);
     drawFace(ctx, spec, pose, cx, face, lw, t, seed);
     drawHairFront(ctx, spec, cx, face, lw, pose.expr);
     if (spec.glasses) drawGlasses(ctx, cx, face, lw);
@@ -983,7 +951,7 @@
     ctx.lineJoin = 'round';
 
     // cheeks
-    if (spec.cheeks || expr === 'blush' || expr === 'happy' || expr === 'laugh' || expr === 'embarrassed' || expr === 'love') {
+    if (expr === 'blush' || expr === 'embarrassed' || expr === 'love') {
       ctx.fillStyle = expr === 'embarrassed' || expr === 'blush' || expr === 'love' ? 'rgba(240,90,110,0.45)' : 'rgba(240,120,130,0.25)';
       for (const k of [-1, 1]) {
         ctx.beginPath();
@@ -1078,11 +1046,6 @@
         ctx.ellipse(x, y, 9.5 * big, 15 * big * open, 0, 0, TAU);
         ctx.fill();
       }
-      // highlight
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(x + 3, y - 5 * open, 3.4, 0, TAU);
-      ctx.fill();
       ctx.fillStyle = '#16141c';
       if (spec.eye === 'lash') {
         ctx.beginPath();
@@ -1388,10 +1351,7 @@
       ctx.moveTo(pts[0][0], pts[0][1]);
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
       ctx.closePath();
-      const g = ctx.createLinearGradient(cx, -R * 1.4, cx, R * 0.4);
-      g.addColorStop(0, C.light);
-      g.addColorStop(0.45, C.base);
-      g.addColorStop(1, C.dark);
+      const g = C.base;
       fillStroke(ctx, g, lw);
       // strand lines
       ctx.save();
@@ -1405,11 +1365,6 @@
         ctx.quadraticCurveTo(x0 - 6, -R * 0.6, x0 - 2 + (i % 2) * 10, -R * 0.3);
         ctx.stroke();
       }
-      // highlight sheen
-      ctx.fillStyle = 'rgba(255,255,230,0.35)';
-      ctx.beginPath();
-      ctx.ellipse(cx - R * 0.25 + face * 10, -R * 0.92, R * 0.5, R * 0.14, -0.15, 0, TAU);
-      ctx.fill();
       ctx.restore();
       // ahoge (antenna strand)
       ctx.beginPath();
@@ -1436,10 +1391,7 @@
       ctx.lineTo(cx - R * 0.95, R * 1.2);
       ctx.bezierCurveTo(cx - R * 1.0, R * 0.9, cx - R * 1.08, R * 0.6, cx - R * 1.06, R * 0.2);
       ctx.closePath();
-      const g = ctx.createLinearGradient(cx, -R * 1.2, cx, R * 1.2);
-      g.addColorStop(0, C.light);
-      g.addColorStop(0.35, C.base);
-      g.addColorStop(1, C.dark);
+      const g = C.base;
       fillStroke(ctx, g, lw);
       ctx.save();
       ctx.clip();
@@ -1451,10 +1403,6 @@
         ctx.quadraticCurveTo(part - 60 - i * 40, -R * 0.7, cx - R * 0.6 - i * 6, -R * 0.1 + i * 30);
         ctx.stroke();
       }
-      ctx.fillStyle = 'rgba(255,240,220,0.28)';
-      ctx.beginPath();
-      ctx.ellipse(cx - R * 0.3, -R * 0.85, R * 0.45, R * 0.12, -0.3, 0, TAU);
-      ctx.fill();
       ctx.restore();
     } else if (st === 'curly') {
       ctx.beginPath();
@@ -1477,7 +1425,7 @@
       ctx.closePath();
       ctx.fill();
       // texture curls
-      ctx.strokeStyle = C.light;
+      ctx.strokeStyle = shade(C.base, 0.18);
       ctx.lineWidth = 3;
       for (let i = 0; i < 9; i++) {
         ctx.beginPath();
@@ -1504,10 +1452,7 @@
         ctx.lineTo(cx - R * 0.86, bottom);
         ctx.closePath();
       }
-      const g = ctx.createLinearGradient(cx, -R * 1.2, cx, R * 0.5);
-      g.addColorStop(0, C.light);
-      g.addColorStop(0.5, C.base);
-      g.addColorStop(1, C.dark);
+      const g = C.base;
       fillStroke(ctx, g, lw);
       if (st === 'bun') {
         ctx.beginPath();
@@ -1541,9 +1486,7 @@
       ];
       smoothPath(ctx, pts, true, 0.9);
     }
-    const g = ctx.createLinearGradient(0, -R, 0, R * 2.3);
-    g.addColorStop(0, C.base);
-    g.addColorStop(1, C.dark);
+    const g = C.base;
     fillStroke(ctx, g, lw);
     // wave lines
     ctx.save();
@@ -1589,10 +1532,7 @@
     } else {
       ctx.ellipse(cx, -R * 0.02, R * 1.04, R * 1.0, 0, 0, TAU);
     }
-    const g = ctx.createLinearGradient(cx, -R * 1.2, cx, R);
-    g.addColorStop(0, C.light);
-    g.addColorStop(0.5, C.base);
-    g.addColorStop(1, C.dark);
+    const g = C.base;
     fillStroke(ctx, g, lw);
     if (st === 'spiky') {
       ctx.strokeStyle = shade(C.base, -0.28);

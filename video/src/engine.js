@@ -497,7 +497,7 @@
         lctx.fillRect(0, 0, vp.w, vp.h);
         lctx.globalCompositeOperation = 'source-over';
       }
-      if (s.light) drawCharLight(lctx, s.light, tl, vp);
+      // characters stay flat-coloured: no light gradients over them
       ctx.drawImage(layer, 0, 0, vp.w, vp.h, 0, 0, vp.w, vp.h);
     };
     drawSet(chars.filter((x) => !x.ch.front));
