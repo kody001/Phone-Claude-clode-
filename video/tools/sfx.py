@@ -149,6 +149,112 @@ def thump():
     return s + r * 0.6
 
 
+def rustle(dur=0.7):
+    n = int(dur * SR)
+    x = highpass(lowpass(rng.standard_normal(n), 3500), 400)
+    t = np.arange(n) / SR
+    e = np.sin(np.pi * t / dur) ** 2 * (0.7 + 0.3 * np.sin(2 * np.pi * 9 * t))
+    return x * e
+
+
+def latch():
+    out = np.zeros(int(0.5 * SR))
+    for off, g in ((0.0, 1.0), (0.07, 0.6)):
+        n = int(0.03 * SR)
+        c = highpass(rng.standard_normal(n), 1200) * env(n, 0.0004, 0.006) * g
+        t = np.arange(n) / SR
+        c += np.sin(2 * np.pi * 900 * t) * env(n, 0.0005, 0.01) * 0.5 * g
+        o = int(off * SR)
+        out[o : o + n] += c
+    # air of the door swinging
+    n = int(0.4 * SR)
+    t = np.arange(n) / SR
+    air = lowpass(rng.standard_normal(n), 700) * np.sin(np.pi * t / t[-1]) ** 2 * 0.35
+    o = int(0.1 * SR)
+    out[o : o + n] += air
+    return out
+
+
+def bump():
+    n = int(0.3 * SR)
+    t = np.arange(n) / SR
+    f = 80 - 20 * t / t[-1]
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.002, 0.07)
+    s += lowpass(rng.standard_normal(n), 700) * env(n, 0.001, 0.025) * 0.6
+    return s
+
+
+def square(f, dur, d=0.08):
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * k * t) / k for k in (1, 3, 5, 7))
+    e = env(n, 0.002, d)
+    r = int(0.01 * SR)
+    e[-r:] *= np.linspace(1, 0, r)
+    return s * e
+
+
+def game_blips(seq, step=0.11, d=0.07):
+    out = np.zeros(int((len(seq) * step + 0.4) * SR))
+    for i, m in enumerate(seq):
+        if m is None:
+            continue
+        b = square(440 * 2 ** ((m - 69) / 12), step * 1.4, d)
+        o = int(i * step * SR)
+        out[o : o + len(b)] += b
+    return out
+
+
+def pew():
+    n = int(0.16 * SR)
+    t = np.arange(n) / SR
+    f = 1400 * np.exp(-t / 0.05) + 250
+    s = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * env(n, 0.001, 0.05)
+    return lowpass(s, 3000)
+
+
+def sparkle(dur=1.2, k=9):
+    out = np.zeros(int((dur + 0.6) * SR))
+    for i in range(k):
+        f = float(rng.choice([2093, 2349, 2637, 3136, 3520, 4186]))
+        b = tone(f, 0.5, 0.12, (1.0, 0.1))
+        o = int((i / k) * dur * SR + rng.random() * 0.04 * SR)
+        out[o : o + len(b)] += b * (0.6 + 0.4 * rng.random())
+    return out
+
+
+def cup():
+    n = int(0.45 * SR)
+    t = np.arange(n) / SR
+    s = (np.sin(2 * np.pi * 2350 * t) * 0.6 + np.sin(2 * np.pi * 3710 * t) * 0.35 + np.sin(2 * np.pi * 5120 * t) * 0.2) * env(n, 0.0005, 0.06)
+    s += lowpass(rng.standard_normal(n), 1200) * env(n, 0.0005, 0.012) * 0.8
+    return s
+
+
+def taps(dur=1.3):
+    out = np.zeros(int((dur + 0.1) * SR))
+    t = 0.0
+    while t < dur:
+        n = int(0.012 * SR)
+        c = highpass(rng.standard_normal(n), 2000) * env(n, 0.0002, 0.003) * (0.6 + 0.4 * rng.random())
+        o = int(t * SR)
+        out[o : o + n] += c
+        t += 0.09 + rng.random() * 0.08
+    return out
+
+
+def shop_bell():
+    out = np.zeros(int(1.6 * SR))
+    for off, g in ((0.0, 1.0), (0.13, 0.7), (0.24, 0.5), (0.4, 0.3)):
+        n = int(1.1 * SR)
+        t = np.arange(n) / SR
+        b = sum(a * np.sin(2 * np.pi * f * t + rng.random() * 6) for f, a in ((2490, 1.0), (3380, 0.5), (4620, 0.3), (6100, 0.15)))
+        b *= env(n, 0.001, 0.28) * g
+        o = int(off * SR)
+        out[o : o + n] += b
+    return out
+
+
 def norm(x, peak_db):
     return x / (np.max(np.abs(x)) + 1e-9) * (10 ** (peak_db / 20))
 
@@ -172,7 +278,24 @@ EVENTS = [
     (1063.55, norm(buzz(), -30), 0.0),  # phone buzzed
     (1066.24, norm(ding(), -31), 0.2),
     (1076.06, norm(ding(), -32), 0.2),
+    (25.6, norm(rustle(0.8), -38), 0.0),  # wraps his arms around her (the hug)
+    (202.7, norm(latch(), -34), -0.3),  # walking into the apartment
+    (241.75, norm(bump(), -31), 0.0),  # hugging the door frame
+    (297.15, norm(game_blips([72, 76, 79, None, 77, 74, 71, None, 72, 76, 79, 84]), -37), 0.0),  # video game on TV
+    (330.65, norm(game_blips([60, 64, 67, 72, None, 67, 72, 76, 79, 84], 0.12, 0.12), -35), 0.0),  # beat the final boss
+    (535.4, norm(sparkle(), -37), 0.0),  # string lights
+    (738.5, norm(cup(), -33), 0.1),  # puts the coffee down
+    (796.0, norm(latch(), -34), 0.3),  # Ivy's bedroom door opens
+    (881.5, norm(shop_bell(), -36), 0.0),  # restaurant door bell
+    (881.55, norm(latch(), -36), 0.0),
+    (1071.6, norm(taps(1.4), -38), 0.15),  # typing the reply
 ]
+# game sounds while they yell at the TV
+for t0, t1, lvl in ((317.4, 319.6, -40), (321.5, 325.8, -38), (1101.4, 1103.4, -40)):
+    t = t0
+    while t < t1:
+        EVENTS.append((t, norm(pew() if rng.random() < 0.6 else game_blips([int(rng.integers(64, 80)), int(rng.integers(64, 80))], 0.08), lvl - rng.random() * 3), float(rng.uniform(-0.2, 0.2))))
+        t += 0.3 + rng.random() * 0.45
 # crunching while Ethan eats on the call, stops at "The crunching stopped"
 t = 136.0
 while t < 143.1:
