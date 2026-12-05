@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Set renderer</title>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<style>body{margin:0;background:#111}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { SETS } from './sets.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const pmrem = new THREE.PMREMGenerator(renderer);
+const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+let current = null;
+window.build = (name, variant) => {
+  const scene = new THREE.Scene();
+  scene.environment = envTex;
+  const def = SETS[name](scene, variant || '');
+  scene.environmentIntensity = (def.envI ?? 0.6) * 0.7;
+  scene.traverse((o) => { if (o.isHemisphereLight) o.intensity *= 0.6; });
+  current = { name, scene, def };
+  return Object.keys(def.cams);
+};
+
+window.shot = (camName, w, h) => {
+  const { scene, def } = current;
+  const c = def.cams[camName];
+  const cam = new THREE.PerspectiveCamera(c.fov || 45, w / h, 0.05, 400);
+  cam.position.set(...c.pos); cam.lookAt(new THREE.Vector3(...c.look));
+  cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  renderer.setSize(w, h, false);
+  renderer.toneMappingExposure = (c.exposure ?? def.exposure ?? 1.0) * 0.82;
+  renderer.setClearColor(0x000000, 1);
+  const rt = new THREE.WebGLRenderTarget(w, h, { samples: 4, type: THREE.HalfFloatType });
+  const comp = new EffectComposer(renderer, rt);
+  comp.setSize(w, h);
+  comp.addPass(new RenderPass(scene, cam));
+  if (def.ao !== false) {
+    const ao = new GTAOPass(scene, cam, w, h);
+    ao.blendIntensity = def.aoI ?? 0.9;
+    ao.updateGtaoMaterial({ radius: 0.5, distanceExponent: 1.4, thickness: 1.0, scale: 1.0, samples: 12 });
+    comp.addPass(ao);
+  }
+  comp.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), def.bloom ?? 0.22, 0.5, def.bloomT ?? 1.1));
+  comp.addPass(new OutputPass());
+  comp.render();
+  const bg = renderer.domElement.toDataURL('image/png');
+  comp.dispose(); rt.dispose();
+  // foreground layer (objects flagged fg) for occluding characters
+  let fg = null;
+  const fgNames = c.fg;
+  if (fgNames) {
+    const hidden = [];
+    const bgSave = scene.background; scene.background = null;
+    scene.traverse((o) => {
+      if (o.isMesh) {
+        const keep = fgNames === true ? o.userData.fg : (o.userData.fg && (!o.userData.fgTag || fgNames.includes(o.userData.fgTag)));
+        let p = o, anc = false; while (p) { if (p.userData && p.userData.fgGroup && (fgNames === true || fgNames.includes(p.userData.fgGroup))) anc = true; p = p.parent; }
+        if (!(keep || anc) && o.visible) { o.visible = false; hidden.push(o); }
+      }
+    });
+    renderer.setClearColor(0x000000, 0);
+    renderer.render(scene, cam);
+    fg = renderer.domElement.toDataURL('image/png');
+    hidden.forEach((o) => (o.visible = true));
+    scene.background = bgSave;
+  }
+  cam.updateMatrixWorld();
+  const vp = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+  return { bg, fg, vp: vp.elements, fov: c.fov || 45, pos: c.pos, look: c.look };
+};
+window.ready = true;
+</script>
+</body>
+</html>

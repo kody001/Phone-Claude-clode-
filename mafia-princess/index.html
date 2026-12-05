@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What If Your CRUSH Was a MAFIA PRINCESS? (live preview)</title>
+<style>
+  @font-face { font-family: 'Poppins'; src: url(assets/Poppins-ExtraBold.ttf); font-weight: 800; }
+  @font-face { font-family: 'Poppins'; src: url(assets/Poppins-Black.ttf); font-weight: 900; }
+  @font-face { font-family: 'Caveat'; src: url(assets/Caveat-Bold.ttf); font-weight: 700; }
+  html, body { margin: 0; background: #0d0f1a; color: #e8e8f0; font: 14px system-ui, sans-serif; }
+  #wrap { max-width: 1280px; margin: 16px auto; padding: 0 12px; }
+  canvas { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; border-radius: 6px; }
+  #bar { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+  #bar button { background: #e23b3b; color: #fff; border: 0; border-radius: 4px; padding: 8px 16px; font-weight: 700; cursor: pointer; }
+  #seek { flex: 1; }
+  #time { font-variant-numeric: tabular-nums; min-width: 110px; text-align: right; }
+  p { opacity: 0.7; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <div id="bar">
+    <button id="play">Play</button>
+    <input id="seek" type="range" min="0" max="1072" step="0.01" value="0">
+    <span id="time">0:00 / 17:52</span>
+  </div>
+  <p>Live preview of the same scene code that render.js uses for the MP4. Serve this folder over HTTP (for example <code>python3 -m http.server</code>) and open it in a browser.</p>
+</div>
+<audio id="a" src="assets/audio/mix.m4a" preload="auto"></audio>
+<script src="src/core.js"></script>
+<script src="src/chars.js"></script>
+<script src="src/props.js"></script>
+<script src="src/overlays.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/story.js"></script>
+<script>
+(async () => {
+  const MP = window.MP;
+  const get = (u) => fetch(u).then((r) => r.json());
+  const [words, env, meta] = await Promise.all([get('src/words.json'), get('src/env.json'), get('assets/bg/meta.json')]);
+  const DURATION = 1072.25;
+  MP.prepare(MP.STORY, words, env, meta, DURATION);
+  const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+  MP.assets.heroHead = await loadImg('assets/hero_head_gloss.png');
+  await document.fonts.load('900 40px Poppins');
+
+  const cache = new Map();
+  const want = (keys) => {
+    for (const k of keys) {
+      if (cache.has(k)) continue;
+      cache.set(k, null);
+      loadImg('assets/bg/' + k + '.jpg').then((i) => i || loadImg('assets/bg/' + k + '.png')).then((i) => cache.set(k, i));
+    }
+  };
+  const getImg = (k) => cache.get(k) || null;
+  const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+
+  const ctx = document.getElementById('c').getContext('2d');
+  const audio = document.getElementById('a'), seek = document.getElementById('seek'), btn = document.getElementById('play'), time = document.getElementById('time');
+  const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  btn.onclick = () => (audio.paused ? audio.play() : audio.pause());
+  audio.onplay = () => (btn.textContent = 'Pause');
+  audio.onpause = () => (btn.textContent = 'Play');
+  seek.oninput = () => { audio.currentTime = +seek.value; };
+
+  const frame = () => {
+    const t = Math.min(audio.currentTime, DURATION - 0.01);
+    const si = MP.shotAt(t);
+    want(MP.shotImages(MP.SHOTS[si]));
+    if (MP.SHOTS[si + 1]) want(MP.shotImages(MP.SHOTS[si + 1]));
+    MP.renderFrame(ctx, t, getImg, makeCanvas);
+    if (document.activeElement !== seek) seek.value = t;
+    time.textContent = fmt(t) + ' / ' + fmt(DURATION);
+    requestAnimationFrame(frame);
+  };
+  frame();
+})();
+</script>
+</body>
+</html>
