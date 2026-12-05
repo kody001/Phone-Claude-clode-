@@ -28,7 +28,7 @@
   </div>
   <p>Live preview of the same scene code that render.js uses for the MP4. Serve this folder over HTTP (for example <code>python3 -m http.server</code>) and open it in a browser.</p>
 </div>
-<audio id="a" src="assets/audio/mix.m4a" preload="auto"></audio>
+<audio id="a" preload="auto"></audio>
 <script src="src/core.js"></script>
 <script src="src/chars.js"></script>
 <script src="src/props.js"></script>
@@ -58,6 +58,8 @@
   const makeCanvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 
   const ctx = document.getElementById('c').getContext('2d');
+  // load the soundtrack as a blob so seeking works on any static server (even ones without range requests)
+  document.getElementById('a').src = URL.createObjectURL(await fetch('assets/audio/mix.m4a').then((r) => r.blob()));
   const audio = document.getElementById('a'), seek = document.getElementById('seek'), btn = document.getElementById('play'), time = document.getElementById('time');
   const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   btn.onclick = () => (audio.paused ? audio.play() : audio.pause());
