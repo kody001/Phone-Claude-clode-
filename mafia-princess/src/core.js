@@ -26,12 +26,29 @@
 
   // ---- glossy part: fill + light gradient + inner edge shadow + specular + outline
   // path: Path2D. box: [x0,y0,x1,y1] rough bounds for the gradient.
+  // MP.MATTE (default on): the reference look - flat colour, soft shadow toward the lower-right and darker
+  // inner edges, but no white highlight, specular sheen or gloss streaks.
+  MP.MATTE = true;
   MP.part = (ctx, path, color, box, o = {}) => {
     const [x0, y0, x1, y1] = box;
     const w = x1 - x0, h = y1 - y0;
     ctx.fillStyle = color;
     ctx.fill(path);
-    if (!o.flat) {
+    if (!o.flat && MP.MATTE) {
+      ctx.save();
+      ctx.clip(path);
+      const g = ctx.createLinearGradient(x0, y0, x0 + w * 0.75, y1);
+      g.addColorStop(0, 'rgba(12,18,60,0)');
+      g.addColorStop(0.5, 'rgba(12,18,60,0)');
+      g.addColorStop(1, `rgba(12,18,60,${Math.min(0.22, (o.lo ?? 0.3) * 0.75)})`);
+      ctx.fillStyle = g;
+      ctx.fillRect(x0 - 5, y0 - 5, w + 10, h + 10);
+      const e = o.edge ?? Math.max(10, Math.min(w, h) * 0.16);
+      ctx.strokeStyle = `rgba(16,20,70,${o.edgeA ?? 0.12})`;
+      ctx.lineWidth = e * 2; ctx.stroke(path);
+      ctx.lineWidth = e; ctx.stroke(path);
+      ctx.restore();
+    } else if (!o.flat) {
       ctx.save();
       ctx.clip(path);
       // soft light from top-left, shadow bottom-right

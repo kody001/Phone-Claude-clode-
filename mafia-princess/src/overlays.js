@@ -49,22 +49,67 @@
     ctx.restore();
   };
 
-  // ---------------- dust / bokeh ----------------
-  const DUST = [];
-  { const r = MP.rng(4242); for (let i = 0; i < 46; i++) DUST.push({ x: r(), y: r(), z: 0.3 + r() * 1.4, sp: 0.2 + r() * 0.6, ph: r() * 10, big: r() < 0.12 }); }
-  MP.drawDust = (ctx, t, amt = 1, warm = false) => {
+  // ---------------- floating particles ----------------
+  // Like the references: little crisp white motes drifting slowly like snow, plus a few big soft
+  // out-of-focus ones close to the camera. Nearer motes move more with the camera (parallax).
+  const MOTES = [];
+  { const r = MP.rng(4242); for (let i = 0; i < 64; i++) { const big = r() < 0.15; MOTES.push({ x: r(), y: r(), z: r(), big, ph: r() * 6.28, vx: (r() - 0.5) * 0.010, vy: 0.006 + r() * 0.012, sw: 0.006 + r() * 0.014, fr: 0.25 + r() * 0.5 }); } }
+  MP.drawDust = (ctx, t, amt = 1, warm = false, cam = null) => {
+    const n = Math.round(MOTES.length * MP.clamp(amt, 0, 1.5) / 1.5);
+    const col = warm ? '255,241,218' : '255,255,255';
     ctx.save();
-    for (const d of DUST) {
-      const x = ((d.x + t * 0.006 * d.sp + MP.noise1(t * 0.15 + d.ph) * 0.03) % 1 + 1) % 1;
-      const y = ((d.y + t * 0.012 * d.sp * (d.big ? 0.4 : 1)) % 1 + 1) % 1;
-      const r = d.big ? 9 + d.z * 7 : 1.6 + d.z * 2.2;
-      const a = (d.big ? 0.22 : 0.65) * amt * (0.6 + 0.4 * Math.sin(t * 1.3 + d.ph));
-      const g = ctx.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * (d.big ? 1 : 1.8));
-      const col = warm ? '255,236,200' : '255,255,255';
-      g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x * W, y * H, r * (d.big ? 1 : 1.8), 0, 7); ctx.fill();
+    for (let i = 0; i < n; i++) {
+      const d = MOTES[i];
+      let x = d.x + t * d.vx + Math.sin(t * d.fr + d.ph) * d.sw;
+      let y = d.y + t * d.vy * (d.big ? 0.5 : 1) + Math.cos(t * d.fr * 0.8 + d.ph) * d.sw * 0.6;
+      if (cam) { const par = 0.4 + d.z * (d.big ? 1.2 : 0.6); x -= (cam.px / W) * par; y -= (cam.py / H) * par; }
+      x = (((x + 0.05) % 1.1) + 1.1) % 1.1 - 0.05; y = (((y + 0.05) % 1.1) + 1.1) % 1.1 - 0.05;
+      let X = x * W, Y = y * H;
+      if (cam) { X = W / 2 + (X - W / 2) * cam.z; Y = H / 2 + (Y - H / 2) * cam.z; }
+      const tw = 0.78 + 0.22 * Math.sin(t * 1.7 + d.ph * 3);
+      let r, a, g;
+      if (d.big) {
+        r = (13 + d.z * 17) * (cam ? cam.z : 1); a = (0.16 + 0.18 * d.z) * tw;
+        g = ctx.createRadialGradient(X, Y, 0, X, Y, r);
+        g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(0.6, `rgba(${col},${a * 0.7})`); g.addColorStop(1, `rgba(${col},0)`);
+      } else {
+        r = (3.2 + d.z * 4.6) * (cam ? cam.z : 1); a = (0.6 + 0.35 * d.z) * tw;
+        g = ctx.createRadialGradient(X, Y, 0, X, Y, r);
+        g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(0.5, `rgba(${col},${a * 0.85})`); g.addColorStop(1, `rgba(${col},0)`);
+      }
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, r, 0, 7); ctx.fill();
     }
     ctx.restore();
+  };
+
+  // ---------------- light beams / haze ----------------
+  // Soft shafts of light from a window or lamp above the frame (drawn small, blurred, then screened in).
+  const BEAMS = new Map();
+  MP.drawBeams = (ctx, t, b, makeCanvas, w = W, h = H) => {
+    if (!makeCanvas) return;
+    const key = `${b.x}|${b.ang ?? ''}|${b.n ?? 5}`;
+    let cv = BEAMS.get(key);
+    if (!cv) {
+      const tmp = makeCanvas(480, 270), c = tmp.getContext('2d');
+      const sx = b.x * 480, sy = -90, r = MP.rng(Math.round(b.x * 977) + 13);
+      const base = b.ang ?? (b.x < 0.5 ? 0.42 : -0.42);
+      const n = b.n ?? 5;
+      for (let i = 0; i < n; i++) {
+        const a0 = base + (i - (n - 1) / 2) * 0.12 + (r() - 0.5) * 0.05, w = 0.025 + r() * 0.04, len = 520;
+        const g = c.createLinearGradient(sx, sy, sx + Math.sin(a0) * len, sy + Math.cos(a0) * len);
+        const k = 0.45 + r() * 0.55;
+        g.addColorStop(0, `rgba(255,247,228,${k})`); g.addColorStop(0.55, `rgba(255,247,228,${k * 0.35})`); g.addColorStop(1, 'rgba(255,247,228,0)');
+        c.fillStyle = g; c.beginPath(); c.moveTo(sx, sy);
+        c.lineTo(sx + Math.sin(a0 - w) * len, sy + Math.cos(a0 - w) * len); c.lineTo(sx + Math.sin(a0 + w) * len, sy + Math.cos(a0 + w) * len);
+        c.closePath(); c.fill();
+      }
+      cv = makeCanvas(480, 270); const c2 = cv.getContext('2d');
+      c2.filter = 'blur(7px)'; c2.drawImage(tmp, 0, 0); c2.filter = 'none';
+      BEAMS.set(key, cv);
+    }
+    ctx.save(); ctx.globalCompositeOperation = w === W ? 'screen' : 'lighter';
+    ctx.globalAlpha = MP.clamp(b.a * (0.82 + 0.18 * MP.noise1(t * 0.35 + b.x * 10)), 0, 1);
+    ctx.drawImage(cv, 0, 0, w, h); ctx.restore();
   };
 
   // ---------------- rain ----------------

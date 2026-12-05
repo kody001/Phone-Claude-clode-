@@ -43,7 +43,8 @@
   const DURATION = 1072.25;
   MP.prepare(MP.STORY, words, env, meta, DURATION);
   const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-  MP.assets.heroHead = await loadImg('assets/hero_head_gloss.png');
+  MP.assets.heroHead = await loadImg('assets/hero_head_flat.png');
+  MP.assets.heroBack = await loadImg('assets/hero_back.png');
   await document.fonts.load('900 40px Poppins');
 
   const cache = new Map();

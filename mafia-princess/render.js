@@ -36,7 +36,8 @@ const getImg = (k) => cache.get(k) || null;
 const makeCanvas = (w, h) => createCanvas(w, h);
 
 (async () => {
-  MP.assets.heroHead = await loadImage(path.join(ROOT, 'assets/hero_head_gloss.png'));
+  MP.assets.heroHead = await loadImage(path.join(ROOT, 'assets/hero_head_flat.png'));
+  MP.assets.heroBack = await loadImage(path.join(ROOT, 'assets/hero_back.png'));
   const W = MP.W, H = MP.H;
   const canvas = createCanvas(W, H);
   const ctx = canvas.getContext('2d');

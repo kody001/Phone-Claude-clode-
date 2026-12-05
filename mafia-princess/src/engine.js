@@ -40,6 +40,8 @@
       shots.push(s);
     });
     for (let i = 0; i < shots.length; i++) shots[i].t1 = i + 1 < shots.length ? shots[i + 1].t0 : duration;
+    autoCamera(shots);
+    autoOTS(shots);
     MP.SHOTS = shots;
     MP.ENV = env;
     MP.META = meta;
@@ -47,6 +49,67 @@
     MP.DURATION = duration;
     return shots;
   };
+
+  // ---------- reference-style camera ----------
+  // Every shot keeps moving: slow push-ins / pull-outs, drifts and pans, tilts, and in about a third of the
+  // shots a slight Dutch angle that levels out (more often, and stronger, in tense scenes).
+  function autoCamera(shots) {
+    let mood = 'light';
+    shots.forEach((s, i) => {
+      if (s.music) mood = s.music;
+      const h1 = MP.hash(i * 3.17 + 0.5), h2 = MP.hash(i * 5.91 + 1.3), h3 = MP.hash(i * 7.77 + 2.1);
+      const cs = s.chars || [];
+      const close = cs.some((c) => c.at === 'cu' || c.at === 'mcu' || c.at === 'ms');
+      const A = {};
+      if (!s.cam && !s.pan) {
+        const k = Math.floor(h1 * (close ? 5 : 6));
+        if (close) {
+          if (k <= 1) A.cam = [1.02, 1.12];
+          else if (k === 2) A.cam = [1.12, 1.03];
+          else { const sg = k === 3 ? 1 : -1; A.cam = [1.07, 1.1]; A.pan = [-0.014 * sg, 0.004, 0.014 * sg, -0.004]; }
+        } else {
+          if (k <= 1) { const sg = k === 0 ? 1 : -1; A.cam = [1.09, 1.11]; A.pan = [-0.032 * sg, 0, 0.032 * sg, 0]; }
+          else if (k === 2) { A.cam = [1.09, 1.11]; A.pan = [0, -0.028, 0, 0.022]; }
+          else if (k === 3) { A.cam = [1.09, 1.11]; A.pan = [0, 0.024, 0, -0.022]; }
+          else if (k === 4) A.cam = [1.02, 1.13];
+          else A.cam = [1.13, 1.03];
+        }
+      }
+      if (s.roll === undefined && !s.mono) {
+        const tense = mood === 'tense' || mood === 'drive';
+        if (h2 < (tense ? 0.55 : 0.33)) { const mag = (tense ? 1.6 : 0.9) + h3 * (tense ? 1.3 : 1.0); const sg = MP.hash(i * 1.7) < 0.5 ? -1 : 1; A.roll = [sg * mag, sg * mag * 0.3]; }
+      }
+      s.auto = A;
+    });
+  }
+
+  // Over-the-shoulder framing (the references cut dialogue this way): a single speaker in close-up gets the
+  // person they are talking to in the foreground, seen from behind, big and out of focus at the frame edge.
+  const person = (id) => id.split('_')[0];
+  const extra = (id) => /^(guest|kid|thug|guard)/.test(id);
+  function autoOTS(shots) {
+    shots.forEach((s, i) => {
+      if (s.ots === false || s.mono || !s.bg || !s.chars || s.chars.length !== 1) return;
+      const c = s.chars[0];
+      if (!(c.at === 'mcu' || c.at === 'cu') || c.p || c.w || c.move || c.enter || c.front || c.hold || c.from !== undefined || (s.props && s.props.length)) return;
+      const fam = s.bg.split('_')[0];
+      let partner = null;
+      for (const d of [-1, 1, -2, 2, -3, 3]) {
+        const o = shots[i + d];
+        if (!o || !o.bg || o.bg.split('_')[0] !== fam) continue;
+        const pc = (o.chars || []).find((x) => person(x.id) !== person(c.id) && !extra(x.id));
+        if (pc) { partner = pc.id; break; }
+      }
+      if (!partner || (s.ots !== true && MP.hash(i * 9.13 + 4.2) > 0.6)) return;
+      const cx = c.x ?? 0.5, lookX = c.look ? c.look[0] : 0;
+      const side = cx < 0.47 ? 1 : cx > 0.53 ? -1 : lookX > 0.1 ? 1 : lookX < -0.1 ? -1 : MP.hash(i * 2.3) < 0.5 ? 1 : -1;
+      const nc = Object.assign({}, c);
+      if (Math.abs(cx - 0.5) < 0.09) nc.x = 0.5 - side * 0.09;
+      if (!c.look && !c.turn) nc.look = [side * 0.55, 0];
+      s.chars = [nc];
+      s.ots = { id: partner, side, at: c.at };
+    });
+  }
 
   MP.shotAt = (t) => {
     const S = MP.SHOTS; let lo = 0, hi = S.length - 1, r = 0;
@@ -74,14 +137,18 @@
 
   // ---------- set look ----------
   const LOOK = {
-    hall: { tint: 'rgba(255,214,160,0.25)', dust: 1 }, class: { tint: 'rgba(255,214,160,0.25)', dust: 1 }, cafe: { tint: 'rgba(255,214,160,0.25)', dust: 0.8 },
-    lab: { tint: 'rgba(200,230,255,0.2)', dust: 1 }, library: { tint: 'rgba(255,200,140,0.3)', dust: 1.2 }, lot: { tint: 'rgba(255,170,100,0.3)', dust: 0.6 },
-    pizza: { tint: 'rgba(255,190,130,0.28)', dust: 0.9 }, pizza_night: { tint: 'rgba(255,170,110,0.3)', dust: 0.9 },
-    road: { tint: 'rgba(70,100,170,0.35)', rain: 1 }, carint: { tint: 'rgba(70,100,170,0.35)', rain: 0.9 }, gate: { tint: 'rgba(70,100,170,0.35)', rain: 1 },
-    mansion: { tint: 'rgba(70,100,170,0.3)', rain: 1 }, mansion_open: { tint: 'rgba(70,100,170,0.3)', rain: 1 }, mansion_party: { tint: 'rgba(90,110,170,0.3)', dust: 0.4 },
-    foyer: { tint: 'rgba(255,190,120,0.3)', dust: 1 }, dining: { tint: 'rgba(255,170,100,0.32)', dust: 1 }, office: { tint: 'rgba(255,160,90,0.32)', dust: 1.1 },
-    ballroom: { tint: 'rgba(255,200,140,0.28)', dust: 1 }, bedroom: { tint: 'rgba(90,120,200,0.3)', dust: 0.9 }, bedroom_day: { tint: 'rgba(255,214,160,0.25)', dust: 1 },
-    jaden: { tint: 'rgba(200,160,255,0.22)', dust: 0.9 }, porch: { tint: 'rgba(70,100,170,0.35)', dust: 0.4 }, pext: { tint: 'rgba(80,90,170,0.32)', dust: 0.4 },
+    hall: { tint: 'rgba(255,214,160,0.25)', dust: 1.1, beam: { x: 0.1, a: 0.16 } }, class: { tint: 'rgba(255,214,160,0.25)', dust: 1.1, beam: { x: 0.88, a: 0.16 } },
+    cafe: { tint: 'rgba(255,214,160,0.25)', dust: 1, beam: { x: 0.18, a: 0.14 } },
+    lab: { tint: 'rgba(200,230,255,0.2)', dust: 1.1, beam: { x: 0.12, a: 0.13 } }, library: { tint: 'rgba(255,200,140,0.3)', dust: 1.3, beam: { x: 0.82, a: 0.18 } },
+    lot: { tint: 'rgba(255,170,100,0.3)', dust: 0.8, beam: { x: 0.9, a: 0.1, ang: -0.6 } },
+    pizza: { tint: 'rgba(255,190,130,0.28)', dust: 1, beam: { x: 0.85, a: 0.12 } }, pizza_night: { tint: 'rgba(255,170,110,0.3)', dust: 0.9 },
+    road: { tint: 'rgba(70,100,170,0.35)', rain: 1, dust: 0.35 }, carint: { tint: 'rgba(70,100,170,0.35)', rain: 0.9, dust: 0.35 }, gate: { tint: 'rgba(70,100,170,0.35)', rain: 1, dust: 0.35 },
+    mansion: { tint: 'rgba(70,100,170,0.3)', rain: 1, dust: 0.35 }, mansion_open: { tint: 'rgba(70,100,170,0.3)', rain: 1, dust: 0.35 }, mansion_party: { tint: 'rgba(90,110,170,0.3)', dust: 0.8 },
+    foyer: { tint: 'rgba(255,190,120,0.3)', dust: 1.1, beam: { x: 0.5, a: 0.13, ang: 0.15 } }, dining: { tint: 'rgba(255,170,100,0.32)', dust: 1.1, beam: { x: 0.5, a: 0.11, ang: -0.1, n: 4 } },
+    office: { tint: 'rgba(255,160,90,0.32)', dust: 1.2, beam: { x: 0.85, a: 0.15 } },
+    ballroom: { tint: 'rgba(255,200,140,0.28)', dust: 1.2, beam: { x: 0.3, a: 0.14 } }, bedroom: { tint: 'rgba(90,120,200,0.3)', dust: 0.9 },
+    bedroom_day: { tint: 'rgba(255,214,160,0.25)', dust: 1.1, beam: { x: 0.2, a: 0.16 } },
+    jaden: { tint: 'rgba(200,160,255,0.22)', dust: 1, beam: { x: 0.2, a: 0.1 } }, porch: { tint: 'rgba(70,100,170,0.35)', dust: 0.6 }, pext: { tint: 'rgba(80,90,170,0.32)', dust: 0.6 },
   };
   const lookFor = (bg) => { if (!bg) return {}; const parts = bg.split('_'); for (let i = parts.length - 1; i > 0; i--) { const k = parts.slice(0, i).join('_'); if (LOOK[k]) return LOOK[k]; } return LOOK[parts[0]] || {}; };
 
@@ -164,7 +231,7 @@
   }
 
   // ---------- main ----------
-  let bloomA = null, bloomB = null;
+  let bloomA = null, bloomB = null, bloomC = null, otsC = null, otsB = null, fullC = null;
   MP.renderFrame = function (ctx, t, getImg, makeCanvas) {
     const frame = Math.round(t * MP.FPS);
     const si = MP.shotAt(t);
@@ -175,17 +242,24 @@
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
 
     // camera
-    const cam = s.cam || [1.0, 1.06];
-    let z = MP.lerp(cam[0], cam[1], MP.easeInOut(lt / Math.max(dur, 0.01)));
+    const A = s.auto || {};
+    const cam = s.cam || A.cam || [1.0, 1.06];
+    const kk = MP.easeInOut(lt / Math.max(dur, 0.01));
+    let z = MP.lerp(cam[0], cam[1], kk);
     let px = 0, py = 0;
-    if (s.pan) { const k = MP.easeInOut(lt / Math.max(dur, 0.01)); px = MP.lerp(s.pan[0], s.pan[2], k) * W; py = MP.lerp(s.pan[1], s.pan[3], k) * H; }
+    const pan = s.pan || A.pan;
+    if (pan) { px = MP.lerp(pan[0], pan[2], kk) * W; py = MP.lerp(pan[1], pan[3], kk) * H; }
+    const rl = s.roll || A.roll;
+    let roll = (rl ? MP.lerp(rl[0], rl[1], kk) * Math.PI / 180 : 0) + MP.noise1(t * 0.33 + 5) * 0.0022;
+    const cover = 1.015 * (Math.cos(Math.abs(roll)) + (W / H) * Math.sin(Math.abs(roll)));
     for (const ck of s.camKeys || []) { const kt = (ck.t ?? 0) - s.t0; if (lt >= kt) z *= 1 + (ck.z - 1) * MP.easeOut((lt - kt) / (ck.d || 0.18)); }
     let shx = 0, shy = 0;
     const shake = s.shake || 0;
     if (shake) { shx = MP.noise1(t * 9) * shake; shy = MP.noise1(t * 9 + 50) * shake; }
     // subtle handheld drift (reference camera always breathes a little)
-    shx += MP.noise1(t * 0.6 + 11) * 4; shy += MP.noise1(t * 0.5 + 77) * 3;
-    const camT = (k, par = 1) => { ctx.translate(W / 2 + shx * par, H / 2 + shy * par); const zz = 1 + (z - 1) * k; ctx.scale(zz, zz); ctx.translate(-W / 2 - px * par, -H / 2 - py * par); };
+    shx += MP.noise1(t * 0.6 + 11) * 6; shy += MP.noise1(t * 0.5 + 77) * 4;
+    const camTo = (c, k, par = 1) => { c.translate(W / 2 + shx * par, H / 2 + shy * par); if (roll) c.rotate(roll); const zz = (1 + (z - 1) * k) * cover; c.scale(zz, zz); c.translate(-W / 2 - px * par, -H / 2 - py * par); };
+    const camT = (k, par = 1) => camTo(ctx, k, par);
 
     // background
     const blur = s.blur ?? defaultBlur(s);
@@ -227,24 +301,52 @@
     drawPlaced(true);
     for (const p of s.props || []) if (p.layer === 'front') drawShotProp(ctx, p, s, lt, t);
     ctx.restore();
+    // over-the-shoulder foreground person: drawn small (cheap, naturally soft) then blurred up to full size
+    if (s.ots && makeCanvas) {
+      if (!otsC) otsC = makeCanvas(640, 360);
+      const o = otsC.getContext('2d');
+      o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, 640, 360); o.setTransform(1 / 3, 0, 0, 1 / 3, 0, 0);
+      camTo(o, 1.1, 1.3);
+      const d = MP.CAST[s.ots.id] || {}; const tall = (d.tall || 1) * (d.adult ? 1.06 : 1);
+      const sc = 1.85 * H * (s.ots.at === 'cu' ? 1.1 : 1);
+      const ox = (0.5 + s.ots.side * 0.43) * W, oy = 1.98 * H + (tall - 1) * 0.86 * sc;
+      MP.drawChar(o, s.ots.id, { x: ox, y: oy + Math.sin(t * 1.1) * 4, s: sc, back: true, noShadow: true, bust: true, flip: s.ots.side < 0, pose: 'idle' }, t);
+      if (!otsB) otsB = makeCanvas(640, 360);
+      const ob = otsB.getContext('2d'); ob.globalCompositeOperation = 'copy'; ob.filter = 'blur(3px) brightness(0.92)'; ob.drawImage(otsC, 0, 0); ob.filter = 'none';
+      ctx.drawImage(otsB, 0, 0, W, H);
+    }
     if (s.confetti) MP.drawConfetti(ctx, t, s.confetti);
     if (s.drawFront) { ctx.save(); s.drawFront(ctx, t, lt, s); ctx.restore(); }
 
-    // atmosphere
+    // atmosphere: light shafts, rain, floating particles
+    const beam = s.beam === undefined ? look.beam : s.beam;
     const rain = s.rain ?? look.rain ?? 0;
     if (rain) MP.drawRain(ctx, t, rain);
-    const dust = s.dust ?? look.dust ?? 0.6;
-    if (dust) MP.drawDust(ctx, t, dust, !!look.warm);
+    const dust = s.dust ?? look.dust ?? 0.8;
+    if (dust) MP.drawDust(ctx, t, dust, !!look.warm, { px: px + shx, py: py + shy, z: 1 + (z - 1) * 0.5 });
 
-    // glossy bloom
-    if (makeCanvas && s.bloom !== false) {
-      if (!bloomA) { bloomA = makeCanvas(240, 135); bloomB = makeCanvas(480, 270); }
-      const a = bloomA.getContext('2d'), b = bloomB.getContext('2d');
-      b.globalCompositeOperation = 'copy'; b.drawImage(ctx.canvas, 0, 0, 480, 270);
-      b.globalCompositeOperation = 'multiply'; b.drawImage(bloomB, 0, 0);
-      a.globalCompositeOperation = 'copy'; a.drawImage(bloomB, 0, 0, 240, 135);
-      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = s.bloomA ?? 0.28; ctx.drawImage(bloomA, 0, 0, W, H); ctx.restore();
+    // light contrast: soft-light the frame over itself (deeper shadows, brighter highlights)
+    if (makeCanvas && s.contrast !== 0) {
+      if (!fullC) fullC = makeCanvas(W, H);
+      const f = fullC.getContext('2d'); f.globalCompositeOperation = 'copy'; f.drawImage(ctx.canvas, 0, 0);
+      ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = s.contrast ?? 0.4; ctx.drawImage(fullC, 0, 0); ctx.restore();
     }
+    // bloom + wide haze around bright areas (lights, windows, white surfaces)
+    if (makeCanvas && s.bloom !== false) {
+      if (!bloomA) { bloomA = makeCanvas(240, 135); bloomB = makeCanvas(480, 270); bloomC = makeCanvas(96, 54); }
+      const a = bloomA.getContext('2d'), b = bloomB.getContext('2d'), c3 = bloomC.getContext('2d');
+      b.globalCompositeOperation = 'copy'; b.drawImage(ctx.canvas, 0, 0, 480, 270);
+      b.globalCompositeOperation = 'multiply'; b.drawImage(bloomB, 0, 0); b.drawImage(bloomB, 0, 0);
+      a.globalCompositeOperation = 'copy'; a.drawImage(bloomB, 0, 0, 240, 135);
+      c3.globalCompositeOperation = 'copy'; c3.drawImage(bloomA, 0, 0, 96, 54);
+      // tight glow + wide haze + light shafts are combined at low resolution, then screened in once
+      const bA = s.bloomA ?? 0.32;
+      a.globalCompositeOperation = 'copy'; a.globalAlpha = bA; a.drawImage(bloomB, 0, 0, 240, 135);
+      a.globalCompositeOperation = 'lighter'; a.globalAlpha = bA * 0.9; a.drawImage(bloomC, 0, 0, 240, 135);
+      if (beam) MP.drawBeams(a, t, beam, makeCanvas, 240, 135);
+      a.globalAlpha = 1; a.globalCompositeOperation = 'source-over';
+      ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.drawImage(bloomA, 0, 0, W, H); ctx.restore();
+    } else if (beam) MP.drawBeams(ctx, t, beam, makeCanvas);
     MP.grade(ctx, s.tint ?? look.tint, s.vig ?? 0.5);
     if (s.mono) { ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = 'rgba(128,128,128,0.85)'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(255,190,120,0.6)'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 

@@ -1,5 +1,5 @@
 // 2D cut-out characters in the reference style (round heads, thick navy outline,
-// tube arms, boxy clothes) with a glossy shading pass on every part.
+// tube arms, boxy clothes) with soft matte shading on every part.
 // Cody (the hero) uses the user's own head art; everyone else is vector.
 (function () {
   const MP = globalThis.MP;
@@ -65,7 +65,7 @@
 
   // ---------- assets ----------
   MP.assets = MP.assets || {};
-  // hero head art anchors (pixels in hero_head_gloss.png)
+  // hero head art anchors (pixels in hero_head_flat.png)
   const HERO = { pivotX: 555, pivotY: 800, scale: 0.5 };
   const hp = (ax, ay) => [(ax - HERO.pivotX) * HERO.scale, -700 + (ay - HERO.pivotY) * HERO.scale];
   const HEROF = { eyeL: hp(537, 603), eyeR: hp(699, 609), mouth: hp(565, 714), eyeRx: 15 * HERO.scale, eyeRy: 42 * HERO.scale, faceC: hp(580, 600) };
@@ -231,6 +231,7 @@
       part(ctx, hood, shade(o.main, -0.25), [-112 * bw, top - 36, 112 * bw, top + 44], { spec: false });
     }
     part(ctx, tp, o.main, box, { streak: true, sr: 0.42 });
+    if (st.back) return; // seen from behind: plain back of the top
     ctx.save();
     ctx.clip(tp);
     ctx.lineJoin = 'round';
@@ -388,9 +389,9 @@
       p.arc(0, -R * 0.1, R * 1.05, 0, Math.PI, true);
       p.closePath();
       part(ctx, p, c, [-R * 1.45, -R * 1.2, R * 1.45, R * 2.5], { hi: 0.18, lo: 0.25, specA: 0.25 });
-      // glossy wave strands
+      // wave strands
       ctx.save(); ctx.clip(p);
-      ctx.strokeStyle = 'rgba(255,240,240,0.28)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.strokeStyle = MP.MATTE ? 'rgba(10,8,20,0.22)' : 'rgba(255,240,240,0.28)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
       for (const s of [-1, 1]) for (let k = 0; k < 2; k++) {
         ctx.beginPath(); const x0 = s * R * (1.0 + k * 0.18);
         ctx.moveTo(x0, R * 0.3); ctx.bezierCurveTo(x0 + s * 20, R * 0.9, x0 - s * 24, R * 1.4, x0 + s * 12, R * 2.1); ctx.stroke();
@@ -409,6 +410,7 @@
   }
 
   function glossArc(ctx, clip, R, cy, a = 0.42) {
+    if (MP.MATTE) return;
     ctx.save(); ctx.clip(clip);
     ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineCap = 'round';
     ctx.lineWidth = R * 0.09;
@@ -445,7 +447,7 @@
       p.lineTo(-R * 0.98, R * 0.1);
       p.closePath();
       part(ctx, p, c, [-R * 1.05, -R * 1.05, R * 1.05, R * 0.1], { hi: 0.3, specA: 0.45 });
-      ctx.save(); ctx.clip(p); ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 4;
+      ctx.save(); ctx.clip(p); ctx.strokeStyle = MP.MATTE ? 'rgba(10,8,20,0.25)' : 'rgba(255,255,255,0.45)'; ctx.lineWidth = 4;
       for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-R * 0.7 + k * R * 0.35, -R * 0.7); ctx.quadraticCurveTo(-R * 0.5 + k * R * 0.35, -R * 0.95, -R * 0.1 + k * R * 0.35, -R * 0.98); ctx.stroke(); }
       ctx.restore();
     } else if (s === 'buzz' || s === 'short') {
@@ -473,7 +475,7 @@
       p.quadraticCurveTo(-R * 0.5, -R * 0.55, -R * 1.0, R * 0.0);
       p.closePath();
       part(ctx, p, c, [-R * 1.4, -R * 1.5, R * 1.4, R * 0.1], { hi: 0.2, specA: 0.3 });
-      ctx.save(); ctx.clip(p); ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 4;
+      ctx.save(); ctx.clip(p); ctx.strokeStyle = MP.MATTE ? 'rgba(10,8,20,0.2)' : 'rgba(255,255,255,0.22)'; ctx.lineWidth = 4;
       for (let i = 0; i < 14; i++) { const a = Math.PI * (1.05 + i * 0.065); ctx.beginPath(); ctx.arc(Math.cos(a) * R * 0.95, Math.sin(a) * R * 0.95 - 10, 12, 0, Math.PI * 1.3); ctx.stroke(); }
       ctx.restore();
     } else if (s === 'quiff') {
@@ -842,7 +844,7 @@
       const face = ellipse(0, 0, R * 1.0, R * 0.98);
       if (d.earrings && !back) { ctx.fillStyle = d.earrings; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * R * 0.98, R * 0.35, 9, 0, 7); ctx.fill(); ctx.strokeStyle = MP.INK; ctx.lineWidth = 3; ctx.stroke(); } }
       part(ctx, face, d.skin, [-R, -R, R, R], { hi: 0.35, lo: 0.26, sx: 0.32, sy: 0.28, sr: 0.5, specA: 0.5, edge: R * 0.2, edgeA: 0.1 });
-      if (d.hair && d.hair.style === 'bald') {
+      if (d.hair && d.hair.style === 'bald' && !MP.MATTE) {
         ctx.save(); ctx.clip(face); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 9; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.arc(0, 0, R * 0.78, Math.PI * 1.2, Math.PI * 1.45); ctx.stroke(); ctx.restore();
       }
