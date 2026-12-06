@@ -336,7 +336,9 @@
       const [s0, s1, amp] = sh.shake;
       if (lt >= s0 && lt <= s1) { const k = 1 - (lt - s0) / (s1 - s0); shx = (hash(Math.floor(t * 60)) - 0.5) * amp * k; shy = (hash(Math.floor(t * 60) + 7) - 0.5) * amp * k; }
     }
-    const tx = W / 2 - cam.cx * W * z + shx, ty = H / 2 - cam.cy * H * z + shy;
+    // the background must always fill the frame: never zoom out past 1, keep room for shake, clamp the pan
+    z = Math.max(z, sh.shake ? 1 + sh.shake[2] * 1.2 / H : 1);
+    const tx = clamp(W / 2 - cam.cx * W * z + shx, W - W * z, 0), ty = clamp(H / 2 - cam.cy * H * z + shy, H - H * z, 0);
     const camData = G.CAMS && G.CAMS[sh.bg];
 
     ctx.save();
