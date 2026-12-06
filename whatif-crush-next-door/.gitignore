@@ -1,0 +1,6 @@
+# rendered videos and large intermediates (not committed)
+output/
+*.mp4
+*.wav
+tools/node_modules
+__pycache__/

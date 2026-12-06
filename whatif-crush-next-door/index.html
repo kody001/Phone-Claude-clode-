@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What If Your Crush Moved In Next Door and Her Window Faced Yours?</title>
+<style>
+@font-face{font-family:Poppins;font-weight:600;src:url(assets/fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(assets/fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:Poppins;font-weight:800;src:url(assets/fonts/poppins-latin-800-normal.woff2)}
+html,body{margin:0;background:#0d0d12;color:#eee;font-family:Poppins,sans-serif;overflow:hidden}
+canvas{display:block;margin:0 auto;width:min(100vw,177.78vh);height:min(56.25vw,100vh)}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+#ui input{flex:1}
+body.render #ui{display:none}
+</style></head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ui"><button id="play">▶ Play</button><input id="seek" type="range" min="0" max="1080" step="0.01" value="0"><span id="time">0:00</span></div>
+<audio id="au" src="assets/audio/mix.m4a" preload="auto"></audio>
+<script src="js/characters.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/props.js"></script>
+<script src="js/data/words.js"></script>
+<script src="js/data/env.js"></script>
+<script src="js/data/cams.js"></script>
+<script src="js/shots.js"></script>
+<script>
+(async () => {
+  const ctx = document.getElementById('c').getContext('2d');
+  const params = new URLSearchParams(location.search);
+  if (params.has('render')) document.body.classList.add('render');
+  await Promise.all(['600', '700', '800'].map(w => document.fonts.load(w + ' 40px Poppins')));
+  E.initWords(WORDS);
+  E.setEnv(ENV);
+  const { shots, sfx, duration } = buildShots();
+  E.setShots(shots);
+  window.SFX = sfx; window.DURATION = duration;
+  await E.load([...new Set(shots.flatMap(s => s.split ? s.split.map(q => q.bg) : [s.bg]))]);
+  window.renderFrame = i => E.draw(ctx, i / E.FPS);
+  window.renderAt = t => E.draw(ctx, t);
+  window.ready = true;
+  if (params.has('render')) return;
+  // simple preview player synced to the audio track
+  const au = document.getElementById('au'), seek = document.getElementById('seek'), tm = document.getElementById('time'), btn = document.getElementById('play');
+  seek.max = duration;
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  btn.onclick = () => { if (au.paused) { au.play(); btn.textContent = '❚❚ Pause'; } else { au.pause(); btn.textContent = '▶ Play'; } };
+  seek.oninput = () => { au.currentTime = +seek.value; E.draw(ctx, +seek.value); };
+  const t0 = +(params.get('t') || 0); au.currentTime = t0;
+  (function loop() { const t = au.currentTime; E.draw(ctx, t); if (!au.paused) seek.value = t; tm.textContent = fmt(t) + ' / ' + fmt(duration); requestAnimationFrame(loop); })();
+})();
+</script>
+</body></html>
