@@ -394,7 +394,7 @@ function buildShots() {
   shot('Lily is standing on', { bg: 'porch_night', cam: 'pushIn', ...N, actors: [A('lily', { w: [8.6, -1.4, 0.45], expr: 'smile' }), A('jake', { w: [7.7, -1.9, 0.45], expr: 'smile', yaw: 0.3 })] });
   shot('Jake hands her a', { bg: 'porch_night', cam: 'still', ...N, actors: [A('lily', { w: [8.6, -1.4, 0.45], expr: 'surprised' }), A('jake', { w: [7.8, -1.9, 0.45], expr: 'grin', armR: 'reach', propR: 'flower' })] });
   shot('She laughs at something', { bg: 'porch_night', cam: 'pushIn', ...N, actors: [A('lily', { w: [8.6, -1.4, 0.45], expr: 'laugh', propL: 'flower', armL: 'front' }), A('jake', { w: [7.85, -1.9, 0.45], expr: 'happy', armR: 'headBack' })], sfx: [['laugh_girl', 0.2, 0.3]] });
-  shot('Then he hugs her', { bg: 'porch_night', cam: 'zoom', ...N, actors: [A('lily', { w: [8.45, -1.5, 0.45], expr: 'closed', propL: 'flower', armL: 'front', armR: 'reach', flip: -1 }), A('jake', { w: [8.1, -1.7, 0.45], expr: 'closed', armR: 'reach', armL: 'reach' })] });
+  shot('Then he hugs her', { glitch: false, bg: 'porch_night', cam: 'zoom', ...N, actors: [A('lily', { w: [8.45, -1.5, 0.45], expr: 'closed', propL: 'flower', armL: 'front', armR: 'reach', flip: -1 }), A('jake', { w: [8.1, -1.7, 0.45], expr: 'closed', armR: 'reach', armL: 'reach' })] });
   shot('You don\'t see what', { bg: 'cb_window_closed', cam: 'pushIn', ...N, actors: [A('cody', { w: [-3.0, 4.9, 3.0], back: true, armL: 'reach' })], sfx: [['swish', 0.3, 0.7]] });
   shot('because you close your', { bg: 'cb_window_closed', blur: BLUR, cam: 'still', ...N, dim: 0.25, actors: [CU('cody', 960, { expr: 'sad', marks: ['gloom'] }, 2.4)] });
 
@@ -456,12 +456,12 @@ function buildShots() {
 
   // ================= Loading... =================
   shot('You stand there in', { bg: 'cb_wide_closed', cam: 'slow', ...N, actors: [A('cody', { w: [-3.5, 4.6, 3.0], expr: 'blank' })], sfx: [['crickets', 0.2, 0.5]] });
-  shot('Then, slowly, very slowly', { bg: 'cb_wide_closed', blur: BLUR, cam: 'pushIn', ...N, actors: [CU('cody', 960, { expr: 'blank' }, 2.4)], ui: [{ type: 'loading', text: 'BRAIN LOADING...', p0: 0, p1: 1 }] });
+  shot('Then, slowly, very slowly', { glitch: [0.6, 0.5], bg: 'cb_wide_closed', blur: BLUR, cam: 'pushIn', ...N, actors: [CU('cody', 960, { expr: 'blank' }, 2.4)], ui: [{ type: 'loading', text: 'BRAIN LOADING...', p0: 0, p1: 1 }] });
   shot('"Oh.', { bg: 'cb_wide_closed', blur: BLUR, cam: 'zoom', ...N, speaker: 'cody', shake: [0.5, 1.4, 16], actors: [ECU('cody', 960, { expr: 'surprised', k: [['OH', { expr: 'shocked', marks: ['excl', 'shock'] }]] })], sfx: [['ding', 0.1, 0.6]] });
   shot('You call Marcus immediately', { bg: 'cb_wide_closed', blur: BLUR, cam: 'still', ...N, speaker: 'cody', actors: [MCU('cody', 960, { expr: 'panic', armL: 'ear', propL: 'phone' })], ui: [{ type: 'call', name: 'Marcus', color: '#1f9e8f', sub: 'connected' }] });
   shot('A long silence', { bg: 'mr_main', blur: 4, cam: 'still', actors: [MCU('marcus', 960, { expr: 'blank', armL: 'ear', propL: 'phone' })], sfx: [['crickets', 0, 0.4]] });
   shot('"Bro. What?', { bg: 'mr_main', blur: 4, cam: 'pushIn', speaker: 'marcus', actors: [MCU('marcus', 960, { expr: 'surprised', armL: 'ear', propL: 'phone', k: [['It\'s you', { expr: 'angry', armR: 'pointFwd' }], ['How are you', { expr: 'cry', armR: 'face' }]] })] });
-  shot('You\'re a loading screen', { bg: 'mr_main', blur: 4, cam: 'zoom', speaker: 'marcus', actors: [CU('marcus', 960, { expr: 'glare', armL: 'ear', propL: 'phone' }, 2.4)], ui: [{ type: 'loading', text: 'CODY.EXE', p0: 0.1, p1: 0.14 }] });
+  shot('You\'re a loading screen', { glitch: [0.5, 0.35], bg: 'mr_main', blur: 4, cam: 'zoom', speaker: 'marcus', actors: [CU('marcus', 960, { expr: 'glare', armL: 'ear', propL: 'phone' }, 2.4)], ui: [{ type: 'loading', text: 'CODY.EXE', p0: 0.1, p1: 0.14 }] });
 
   // ================= Pizza boxes =================
   shot('You look at the', { bg: 'cb_floor_night', blur: 5, cam: 'pushIn', ...N, actors: [], props: [{ type: 'signFloor', x: 960, y: 560, s: 2.2, text: 'WILL YOU GO TO\nTHE FORMAL\nWITH ME?', crush: true }] });
@@ -485,8 +485,8 @@ function buildShots() {
   shot('She\'s smiling now', { bg: 'lw_close_night', cam: 'pushIn', ...N, actors: [LW({ outfit: null, expr: 'pout', face: { mouth: 'smile' }, blush: 0.5, armL: 'cross', armR: 'cross' })] });
   shot('Sixth box', { bg: 'cw_close_night', cam: 'pushIn', ...N, actors: [CW({ expr: 'grin', ...SIGN("ALSO I DON'T HATE\nPINEAPPLE PIZZA.\nI LOVE IT.\nSORRY I LIED.", 'pizza', 210, 140) })], sfx: [['pop', 0.1, 0.4]] });
   shot('She laughs so hard', { bg: 'lw_close_night', cam: 'still', ...N, shake: [0, 2.0, 4], actors: [LW({ outfit: null, expr: 'laugh', armL: 'reach', armR: 'front', lean: -0.12, shiver: 1 })], sfx: [['laugh_girl', 0.1, 0.45]] });
-  shot('Seventh box', { bg: 'cw_close_night', cam: [[1.0, .5, .5], [1.18, .5, .45]], ...N, actors: [CW({ expr: 'softSmile', blush: 0.8, ...SIGN("I'VE LIKED YOU\nSINCE THE\nEIGHTH GRADE", 'pizza', 200, 124) })], sfx: [['heartbeat', 0.2, 0.5]] });
-  shot('She stops laughing', { bg: 'lw_close_night', cam: 'zoom', ...N, actors: [LW({ outfit: null, expr: 'surprised', face: { mouth: 'small' }, blush: 0.9, armL: 'front', armR: 'front' })] });
+  shot('Seventh box', { glitch: false, bg: 'cw_close_night', cam: [[1.0, .5, .5], [1.18, .5, .45]], ...N, actors: [CW({ expr: 'softSmile', blush: 0.8, ...SIGN("I'VE LIKED YOU\nSINCE THE\nEIGHTH GRADE", 'pizza', 200, 124) })], sfx: [['heartbeat', 0.2, 0.5]] });
+  shot('She stops laughing', { glitch: false, bg: 'lw_close_night', cam: 'zoom', ...N, actors: [LW({ outfit: null, expr: 'surprised', face: { mouth: 'small' }, blush: 0.9, armL: 'front', armR: 'front' })] });
   shot('Eighth box', { bg: 'cw_close_night', cam: [[1.05, .5, .48], [1.3, .5, .44]], ...N, actors: [CW({ expr: 'nervous', blush: 0.7, ...SIGN('WILL YOU GO\nTO THE FORMAL\nWITH ME?', 'pizza', 200, 124) })], sfx: [['heartbeat', 0, 0.6]] });
 
   // ================= The dance =================
@@ -523,7 +523,7 @@ function buildShots() {
   shot('You even comb your', { bg: 'cb_wide_night', blur: BLUR, cam: 'pushIn', ...N, actors: [MCU('cody', 960, { outfit: 'suit', expr: 'smile', armR: 'hip', marks: ['sparkle'] })], ui: [{ type: 'label', text: 'LAST TIME: PICTURE DAY', at: 'picture day', y: 140 }] });
   shot('And you wear a', { bg: 'cb_wide_night', blur: BLUR, cam: [[1.0, .5, .5], [1.15, .5, .62]], ...N, actors: [MCU('cody', 960, { outfit: 'suit', expr: 'grin', armR: 'chin' })] });
   shot('When she opens her', { bg: 'porch_night', cam: 'pushIn', ...N, actors: [A('lily', { w: [8.5, -0.5, 0.45], outfit: 'dress', expr: 'smile', marks: ['sparkle'] }), A('cody', { w: [7.9, -1.9, 0.45], outfit: 'suit', back: true })], sfx: [['door', 0, 0.4], ['sparkle', 0.5, 0.6]] });
-  shot('your brain completely shuts', { bg: 'porch_night', blur: BLUR, cam: 'zoom', ...N, actors: [CU('cody', 960, { outfit: 'suit', expr: 'blank', blush: 1 }, 2.4)], ui: [{ type: 'loading', text: 'BRAIN.EXE STOPPED', p0: 0.0, p1: 0.0 }] });
+  shot('your brain completely shuts', { glitch: [0.2, 0.4], bg: 'porch_night', blur: BLUR, cam: 'zoom', ...N, actors: [CU('cody', 960, { outfit: 'suit', expr: 'blank', blush: 1 }, 2.4)], ui: [{ type: 'loading', text: 'BRAIN.EXE STOPPED', p0: 0.0, p1: 0.0 }] });
   shot('Dark green dress', { bg: 'porch_night', blur: BLUR, cam: [[1.0, .5, .62], [1.1, .5, .5]], ...N, tint: 'rgba(255,220,180,0.25)', actors: [MCU('lily', 960, { outfit: 'dress', expr: 'softSmile', marks: ['sparkle'] })] });
   shot('A tiny silver necklace', { bg: 'porch_night', blur: BLUR, cam: 'zoom', ...N, actors: [CU('lily', 960, { outfit: 'dress', expr: 'softSmile', blush: 0.5, marks: ['sparkle'] }, 2.6)], sfx: [['ding', 0.2, 0.5]] });
   shot('"Wow."', { bg: 'porch_night', blur: BLUR, cam: 'still', ...N, speaker: 'cody', actors: [CU('cody', 960, { outfit: 'suit', expr: 'love', blush: 1 }, 2.4)] });
@@ -564,17 +564,17 @@ function buildShots() {
   shot('It\'s way too big', { bg: 'lot_night', blur: BLUR, cam: 'still', ...N, actors: [MCU('lily', 960, { outfit: 'redHoodieDress', expr: 'giggle', armL: 'cheek', armR: 'cheek' })] });
   shot('The sleeves swallow her', { bg: 'lot_night', blur: BLUR, cam: [[1.0, .5, .5], [1.12, .5, .6]], ...N, actors: [MCU('lily', 960, { outfit: 'redHoodieDress', expr: 'happy', armL: 'waveSmall', armR: 'wave' })] });
   shot('She looks ridiculous', { bg: 'lot_night', blur: BLUR, cam: 'still', ...N, actors: [MCU('lily', 960, { outfit: 'redHoodieDress', expr: 'pout', armL: 'cross', armR: 'cross' })] });
-  shot('She looks perfect', { bg: 'lot_night', blur: BLUR, cam: 'zoom', ...N, tint: 'rgba(255,200,220,0.3)', actors: [CU('lily', 960, { outfit: 'redHoodieDress', expr: 'softSmile', blush: 0.8, marks: ['sparkle'] }, 2.5)], sfx: [['sparkle', 0, 0.5]] });
+  shot('She looks perfect', { glitch: false, bg: 'lot_night', blur: BLUR, cam: 'zoom', ...N, tint: 'rgba(255,200,220,0.3)', actors: [CU('lily', 960, { outfit: 'redHoodieDress', expr: 'softSmile', blush: 0.8, marks: ['sparkle'] }, 2.5)], sfx: [['sparkle', 0, 0.5]] });
 
   // ================= Porch at 10:58 =================
   shot('At 10:58, you\'re', { bg: 'porch_night', cam: 'pushIn', ...N, ui: [{ type: 'clock', text: '10:58 PM' }], actors: [A('lily', { w: [8.75, -1.3, 0.45], outfit: 'redHoodieDress', expr: 'smile', yaw: -0.3 }), A('cody', { w: [8.1, -1.5, 0.45], outfit: 'suit', expr: 'nervous', yaw: 0.3 })] });
   shot('Two minutes until curfew', { bg: 'porch_night', blur: BLUR, cam: 'still', ...N, actors: [MCU('cody', 960, { outfit: 'suit', expr: 'nervous', sweat: 1 })], ui: [{ type: 'label', text: '⏰ 2:00', y: 140, color: '#ff8a8a' }] });
   shot('She looks up at', { bg: 'porch_night', blur: BLUR, cam: 'pushIn', ...N, speaker: 'lily', actors: [CU('lily', 960, { outfit: 'redHoodieDress', expr: 'tease', look: [0, -0.6], tilt: 0.06 }, 2.4)] });
-  shot('"I\'m buffering."', { bg: 'porch_night', blur: BLUR, cam: 'still', ...N, speaker: 'cody', actors: [CU('cody', 960, { outfit: 'suit', expr: 'blank', blush: 0.8 }, 2.4)], ui: [{ type: 'loading', text: 'BUFFERING...', p0: 0.3, p1: 0.35 }] });
+  shot('"I\'m buffering."', { glitch: [0.3, 0.45], bg: 'porch_night', blur: BLUR, cam: 'still', ...N, speaker: 'cody', actors: [CU('cody', 960, { outfit: 'suit', expr: 'blank', blush: 0.8 }, 2.4)], ui: [{ type: 'loading', text: 'BUFFERING...', p0: 0.3, p1: 0.35 }] });
   shot('She laughs', { bg: 'porch_night', blur: BLUR, cam: 'pushIn', ...N, actors: [MCU('cody', 1220, { outfit: 'suit', expr: 'surprised', yaw: -0.4, blush: 0.6 }), MCU('lily', 700, { outfit: 'redHoodieDress', expr: 'giggle', yaw: 0.4, k: [['steps closer', { scr: [880, 450 + 398 * 2.1, 2.1], expr: 'closed', dur: 0.6 }]] })] });
-  shot('Quick', { bg: 'porch_night', blur: 10, cam: [[1.0, .5, .5], [1.08, .5, .5]], ...N, tint: 'rgba(255,170,200,0.4)', actors: [CU('cody', 1060, { outfit: 'suit', expr: 'closed', blush: 1, yaw: -0.5 }, 2.6), CU('lily', 860, { outfit: 'redHoodieDress', expr: 'closed', blush: 1, yaw: 0.5, tilt: 0.12 }, 2.5)],
+  shot('Quick', { glitch: false, bg: 'porch_night', blur: 10, cam: [[1.0, .5, .5], [1.08, .5, .5]], ...N, tint: 'rgba(255,170,200,0.4)', actors: [CU('cody', 1060, { outfit: 'suit', expr: 'closed', blush: 1, yaw: -0.5 }, 2.6), CU('lily', 860, { outfit: 'redHoodieDress', expr: 'closed', blush: 1, yaw: 0.5, tilt: 0.12 }, 2.5)],
     props: [{ type: 'heartburst', x: 960, y: 420, s: 1 }], sfx: [['kiss', 0, 0.5], ['sparkle', 0.3, 0.5]] });
-  shot('And for one second', { bg: 'porch_night', blur: 14, cam: [[1.08, .5, .5], [1.18, .5, .5]], ...N, particles: { color: '255,230,240', alpha: 1, n: 60, bokeh: '255,180,220' }, tint: 'rgba(255,190,220,0.5)',
+  shot('And for one second', { glitch: false, bg: 'porch_night', blur: 14, cam: [[1.08, .5, .5], [1.18, .5, .5]], ...N, particles: { color: '255,230,240', alpha: 1, n: 60, bokeh: '255,180,220' }, tint: 'rgba(255,190,220,0.5)',
     actors: [CU('cody', 1060, { outfit: 'suit', expr: 'closed', blush: 1, yaw: -0.5 }, 2.6), CU('lily', 860, { outfit: 'redHoodieDress', expr: 'closed', blush: 1, yaw: 0.5, tilt: 0.12 }, 2.5)] });
   shot('Then the porch light', { bg: 'porch_night', cam: 'still', ...N, actors: [A('lily', { w: [8.75, -1.3, 0.45], outfit: 'redHoodieDress', expr: 'surprised', blush: 0.8 }), A('cody', { w: [8.1, -1.5, 0.45], outfit: 'suit', expr: 'shocked', sweat: 1 })],
     props: [{ type: 'dark', x: 0, y: 0, a: 0.7, at: 'Off', until: 'On.' }], sfx: [['click', 'flickers', 0.5], ['click', 'Off', 0.6], ['click', 'On', 0.6]] });
@@ -608,5 +608,17 @@ function buildShots() {
       { bg: 'lw_close_night', cam: 'push', actors: [LW({ outfit: 'redHoodie', expr: 'happy', armL: 'wave' })] }] });
 
   for (let i = 0; i < shots.length; i++) shots[i].t1 = i + 1 < shots.length ? shots[i + 1].t0 : DURATION;
+  // characters glitch once in a while (about every 8-10 s), plus on the "brain loading" moments
+  for (let i = 0; i < shots.length; i++) {
+    const s = shots[i], dur = s.t1 - s.t0;
+    const hasActors = (s.actors && s.actors.length) || s.split;
+    if (s.glitch === false || !hasActors) { delete s.glitch; continue; }
+    if (!s.glitch) {
+      if (E.hash(i * 7.13 + 0.5) > 0.32 || dur < 1.3) continue;
+      s.glitch = [0.35 + E.hash(i * 3.7 + 1.1) * (dur - 0.9), 0.14 + E.hash(i * 5.9 + 2.3) * 0.12];
+    }
+    sfx.push(['glitch', s.t0 + s.glitch[0], 0.3]);
+  }
+  sfx.sort((p, q) => p[1] - q[1]);
   return { shots, sfx, duration: DURATION };
 }

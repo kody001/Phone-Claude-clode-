@@ -420,6 +420,14 @@ def sfx_bank():
     B['wind'] = bp(noise(3.0), 200, 1200) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.4 * t)) * np.minimum(1, np.minimum(t, 3 - t) / 0.8)
     t = tt(0.3)
     B['kiss'] = np.sin(2 * np.pi * np.cumsum(500 + 1400 * t) / SR) * np.exp(-((t - 0.08) ** 2) / 0.002) + bp(noise(0.3), 1500, 5000) * np.exp(-((t - 0.1) ** 2) / 0.0004) * 0.6
+    # digital glitch: a quick stutter of tiny square-wave / crushed-noise blips
+    gl = np.zeros(int(0.24 * SR))
+    for j, (f, d) in enumerate(((1900, 0.03), (620, 0.025), (2600, 0.02), (1200, 0.035), (400, 0.03))):
+        i = int(j * 0.045 * SR)
+        tj = tt(d)
+        blip = signal.square(2 * np.pi * f * tj) * 0.5 + np.round(noise(d) * 2) / 4
+        gl[i:i + len(blip)] += blip * np.minimum(1, np.minimum(tj, d - tj) / 0.003)
+    B['glitch'] = lp(gl, 6000)
     for k in B:
         x = np.asarray(B[k], float)
         x = fade_tail(x, 0.02)

@@ -102,25 +102,17 @@
 
   // ---------- particles (floating dust motes like the reference) ----------
   function drawParticles(ctx, t, opt) {
-    const n = opt.n || 34, col = opt.color || '255,255,255';
+    // tiny white dots drifting down slowly, like light snow
+    const n = Math.min(opt.n || 46, 60), base = opt.alpha == null ? 0.7 : opt.alpha;
+    ctx.fillStyle = '#ffffff';
     for (let i = 0; i < n; i++) {
-      const sp = 0.012 + hash(i * 3.1) * 0.025;
-      const x0 = hash(i * 7.7), y0 = hash(i * 1.3);
-      let x = (x0 + t * sp * (hash(i * 9.1) - 0.5) * 0.6 + Math.sin(t * 0.4 + i) * 0.01) % 1; if (x < 0) x += 1;
-      let y = (y0 - t * sp * 0.6) % 1; if (y < 0) y += 1;
-      const r = 1.6 + hash(i * 5.3) * 3.2;
-      const tw = 0.45 + 0.55 * Math.abs(Math.sin(t * (0.6 + hash(i) * 1.4) + i));
-      ctx.globalAlpha = (opt.alpha || 0.85) * tw;
-      ctx.fillStyle = `rgb(${col})`;
+      const sp = 0.012 + hash(i * 3.1) * 0.02;          // fall speed (frame heights per second)
+      let y = (hash(i * 1.3) + t * sp) % 1;
+      let x = (hash(i * 7.7) + Math.sin(t * (0.35 + hash(i * 9.1) * 0.4) + i * 1.7) * 0.008 + t * 0.002) % 1; if (x < 0) x += 1;
+      const r = 1.1 + hash(i * 5.3) * 1.4;
+      const tw = 0.55 + 0.45 * Math.abs(Math.sin(t * (0.5 + hash(i) * 1.2) + i));
+      ctx.globalAlpha = Math.min(1, base * 0.95 * tw);
       ctx.beginPath(); ctx.arc(x * W, y * H, r, 0, 6.283); ctx.fill();
-    }
-    // soft bokeh
-    for (let i = 0; i < 7; i++) {
-      const x = ((hash(i * 17.3) + t * 0.004 * (i % 2 ? 1 : -1)) % 1 + 1) % 1, y = ((hash(i * 2.9) - t * 0.006) % 1 + 1) % 1;
-      const r = 18 + hash(i * 4.4) * 40;
-      const g = ctx.createRadialGradient(x * W, y * H, 0, x * W, y * H, r);
-      g.addColorStop(0, `rgba(${opt.bokeh || '255,240,210'},0.16)`); g.addColorStop(1, `rgba(${opt.bokeh || '255,240,210'},0)`);
-      ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x * W, y * H, r, 0, 6.283); ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
@@ -324,6 +316,43 @@
     return { z: lerp(c0[0], c1[0], e), cx: lerp(c0[1], c1[1], e), cy: lerp(c0[2], c1[2], e) };
   }
 
+  // ---------- character glitch (RGB split + sliced bodies + jitter) ----------
+  let layer = null, tintR = null, tintC = null;
+  function mkCanvas() { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }
+  function layerCtx() {
+    if (!layer) { layer = mkCanvas(); tintR = mkCanvas(); tintC = mkCanvas(); }
+    const c = layer.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+    return c;
+  }
+  function tinted(dst, col) {
+    const c = dst.getContext('2d'); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
+    c.drawImage(layer, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = col; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'source-over';
+    return dst;
+  }
+  function drawGlitch(ctx, t, k) {
+    const gf = Math.floor(t * 30);                        // the glitch pattern changes every 2 frames
+    const amp = Math.sin(Math.PI * Math.min(1, Math.max(0, k))) * 0.6 + 0.4;
+    const jx = (hash(gf * 3.3) - 0.5) * 18 * amp, jy = (hash(gf * 5.1) - 0.5) * 6 * amp;
+    const sp = (6 + hash(gf * 2.7) * 10) * amp;           // RGB split distance
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = 0.85; ctx.drawImage(tinted(tintR, '#ff2a55'), jx - sp, jy);
+    ctx.drawImage(tinted(tintC, '#22e6ff'), jx + sp, jy);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = hash(gf * 11.7) < 0.18 ? 0.55 : 1;   // the odd flicker frame
+    // body cut into horizontal bands that slide sideways
+    let y = 0, b = 0;
+    while (y < H) {
+      const h = 18 + Math.floor(hash(gf * 7.1 + b * 1.37) * 90);
+      const big = hash(gf * 1.9 + b * 3.1) > 0.62;
+      const dx = (hash(gf * 4.3 + b * 2.3) - 0.5) * (big ? 90 : 10) * amp;
+      ctx.drawImage(layer, 0, y, W, h, dx + jx, y + jy, W, h);
+      y += h; b++;
+    }
+    ctx.restore();
+  }
+
   // one 3D-background scene with its actors, occluders and props (also used for each half of a split screen)
   function drawScene(ctx, sh, t) {
     const lt = t - sh.t0, dur = sh.t1 - sh.t0, u = clamp(lt / dur, 0, 1);
@@ -379,12 +408,16 @@
       return P;
     });
     acts.sort((a, b) => (b.depth || 0) - (a.depth || 0) || (a.zi || 0) - (b.zi || 0));
+    // characters glitch once in a while (sh.glitch = [start, length] in shot seconds)
+    const gl = sh.glitch && acts.length && lt >= sh.glitch[0] && lt < sh.glitch[0] + sh.glitch[1];
+    const actx = gl ? layerCtx() : ctx;
     for (const P of acts) {
       if (P.hidden) continue;
-      if (P.clip) { ctx.save(); ctx.beginPath(); ctx.rect(tx + P.clip[0] * z, ty + P.clip[1] * z, P.clip[2] * z, P.clip[3] * z); ctx.clip(); }
-      CH.draw(ctx, P.who || P.id, P, t);
-      if (P.clip) ctx.restore();
+      if (P.clip) { actx.save(); actx.beginPath(); actx.rect(tx + P.clip[0] * z, ty + P.clip[1] * z, P.clip[2] * z, P.clip[3] * z); actx.clip(); }
+      CH.draw(actx, P.who || P.id, P, t);
+      if (P.clip) actx.restore();
     }
+    if (gl) drawGlitch(ctx, t, (lt - sh.glitch[0]) / sh.glitch[1]);
     // foreground occluders (window frames, walls, tables) from the 3D render
     const fgImg = E.img[sh.bg + '_fg'];
     if (fgImg && (sh.blur ? sh.fg === true : sh.fg !== false)) {   // close-ups (blurred bg) are overlays: no occluders
