@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="data/lines.js"></script><script src="data/amp.js"></script><script src="data/chars.js"></script><script src="data/skin.js"></script>
+<script src="core.js"></script><script src="bg.js"></script><script src="props.js"></script><script src="puppet.js"></script>
+<script src="main.js"></script><script src="shots.js"></script>
+<script>
+(async()=>{
+  await loadAssets(); makePatterns(); prepare();
+  window.SFX_CUES = SFX; window.NFRAMES = NF; window.ready = true;
+})().catch(e=>{ window.err = e.message + '\n' + e.stack; window.ready = true; });
+</script></body></html>

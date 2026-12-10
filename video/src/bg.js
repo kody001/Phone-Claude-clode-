@@ -115,7 +115,6 @@ const BG = {
     windowBox(c, 760, 150, 420, 300, night ? 'night' : v === 'morning' ? 'day' : 'day', { curtain: '#E57373', house: true });
     cabinets(c, 60, 80, 560, 200, '#7FB6A8', 3); cabinets(c, 1320, 80, 520, 200, '#7FB6A8', 3);
     counter(c, 40, 540, 620, '#7FB6A8'); stove(c, 1290, 520, 230); counter(c, 1540, 540, 330, '#7FB6A8');
-    fridge(c, -60, 260, 0.01, 0.01);
     fillRR(c, 120, 470, 60, 60, 8, '#FFCC80'); fillRR(c, 220, 480, 90, 50, 8, '#E0E0E0');
     c.fillStyle = '#5D4037'; frame(c, 1580, 300, 120, 150, '#8D6E63', '#FFF8E1'); fillEll(c, 1640, 375, 34, 34, '#FFB74D');
     if (night) { grade(c, '#1A1640', 0.38); lampLight(c, 960, 60, 700, 'rgba(255,214,150,0.35)'); }
@@ -175,7 +174,24 @@ const BG = {
   store(c) { wallFloor(c, { wall: '#EAF2E3', floor: '#D7DCD2', tiles: true, fy: 700 }); fillRR(c, X0, 40, XW, 70, 0, '#2F8F55'); text(c, 'FRESH WAY', 960, 76, { size: 50, color: '#fff', font: 'Nunito', weight: 900 }); for (let i = 0; i < 4; i++) { const x = 60 + i * 480; fillRR(c, x, 200, 380, 480, 8, '#C9D3C0'); for (let s = 0; s < 4; s++) { fillRR(c, x + 10, 240 + s * 110, 360, 14, 4, '#9FAE94'); for (let k = 0; k < 8; k++) fillRR(c, x + 20 + k * 44, 190 + s * 110, 34, 50, 6, ['#EF5350', '#FFCA28', '#42A5F5', '#66BB6A', '#AB47BC'][(k + s + i) % 5]); } } for (let i = 0; i < 6; i++) fillRR(c, 140 + i * 320, 100, 220, 24, 6, '#FFFFFF'); },
   register(c) { wallFloor(c, { wall: '#EAF2E3', floor: '#D7DCD2', tiles: true, fy: 700 }); fillRR(c, X0, 40, XW, 70, 0, '#2F8F55'); text(c, 'FRESH WAY', 960, 76, { size: 50, color: '#fff', font: 'Nunito', weight: 900 }); fillRR(c, 300, 560, 1400, 200, 10, '#3E4A55'); fillRR(c, 280, 540, 1440, 34, 8, '#2F8F55'); fillRR(c, 1260, 420, 180, 130, 10, '#2B2F36'); fillRR(c, 1280, 436, 140, 80, 6, '#6CB4E4'); fillRR(c, 900, 150, 200, 260, 8, '#FFFFFF'); },
   garage(c) { wallFloor(c, { wall: '#B8BEC6', floor: '#7B8088', tiles: false }); fillRR(c, 1260, 120, 560, 640, 8, '#8D959E'); for (let y = 140; y < 760; y += 50) line(c, 1270, y, 1810, y, 'rgba(0,0,0,0.15)', 4); fillRR(c, 80, 180, 700, 300, 8, '#5D6D7E'); const r = rng(4); for (let i = 0; i < 14; i++) fillRR(c, 110 + (i % 7) * 95, 210 + Math.floor(i / 7) * 130, 18 + r() * 20, 90, 6, ['#E53935', '#FDD835', '#1E88E5', '#9E9E9E'][i % 4]); fillRR(c, 80, 500, 520, 260, 8, '#C62828'); for (let k = 0; k < 4; k++) fillRR(c, 100, 520 + k * 60, 480, 44, 6, '#E53935'); fillRR(c, 560, 60, 600, 60, 10, '#263238'); text(c, "RON'S AUTO", 860, 92, { size: 42, color: '#FFC107', font: 'Nunito', weight: 900 }); c.fillStyle = 'rgba(0,0,0,0.12)'; ell(c, 900, 900, 500, 60); c.fill(); },
-  carInside(c, v) { const night = v === 'night' || v === 'snow'; c.fillStyle = night ? '#141A2E' : '#8FB9D6'; c.fillRect(X0, Y0, XW, YH); if (!night) { cloud(c, 400, 260, 90, 'rgba(255,255,255,0.8)'); } else { const r = rng(2); for (let i = 0; i < 30; i++) fillEll(c, X0 + r() * XW, Y0 + r() * 600, 3, 3, 'rgba(255,230,160,0.6)'); } fillRR(c, X0, 560, XW, 600, 0, night ? '#20232C' : '#4A4F5A'); fillRR(c, X0, Y0, XW, 120, 0, night ? '#1A1D25' : '#3A3F49'); fillRR(c, 1260, 260, 60, 520, 20, night ? '#252A35' : '#555C68'); fillRR(c, X0, 820, XW, 400, 0, night ? '#2B2F3A' : '#5C6370'); },
+  carInside(c, v) { BG.cab(c, (v || 'day') + ',#B9A58A,#8C7B66'); },
+  cab(c, v) {
+    // inside a car / truck cab, seen from the front: rear window behind the seats
+    const [mode, seat, wall] = (v || 'night,#3A3F4A,#262A33').split(',');
+    const night = mode !== 'day';
+    c.fillStyle = wall; c.fillRect(X0, Y0, XW, YH);
+    c.save(); rr(c, 380, 120, 1160, 360, 60); c.clip();
+    c.fillStyle = lg(c, 0, 120, 0, 480, night ? [[0, '#0C1228'], [1, '#2A3558']] : [[0, '#8EC5EA'], [1, '#DDF0FA']]); c.fillRect(380, 120, 1160, 360);
+    if (night) { const r = rng(4); for (let i = 0; i < 18; i++) fillEll(c, 400 + r() * 1120, 360 + r() * 80, 4, 4, `rgba(255,${200 + r() * 40},140,${0.4 + r() * 0.4})`); fillRR(c, 380, 420, 1160, 60, 0, '#1A2032'); }
+    else { cloud(c, 700, 220, 60, 'rgba(255,255,255,0.9)'); fillRR(c, 380, 400, 1160, 80, 0, '#7DB37A'); for (let i = 0; i < 6; i++) fillEll(c, 420 + i * 220, 400, 90, 60, '#69A266'); }
+    if (mode === 'snow') { const r = rng(8); for (let i = 0; i < 70; i++) fillEll(c, 390 + r() * 1140, 130 + r() * 340, 3, 3, 'rgba(255,255,255,0.85)'); }
+    c.restore();
+    c.strokeStyle = shade(wall, -0.3); c.lineWidth = 22; rr(c, 380, 120, 1160, 360, 60); c.stroke();
+    fillRR(c, X0, 520, XW, 700, 0, shade(wall, 0.06));
+    // seat backs + headrests
+    for (const x of [560, 1360]) { fillRR(c, x - 260, 420, 520, 760, 90, seat); c.fillStyle = lg(c, x - 260, 0, x + 260, 0, [[0, 'rgba(255,255,255,0.12)'], [1, 'rgba(0,0,0,0.2)']]); rr(c, x - 260, 420, 520, 760, 90); c.fill(); fillRR(c, x - 120, 300, 240, 150, 50, shade(seat, -0.08)); }
+    fillRR(c, 900, 640, 120, 500, 20, shade(seat, -0.25));
+  },
   tvStudio(c, v) {
     const cols = { news: ['#173B6C', '#2E6BB4'], morning: ['#F7B267', '#F4845F'], late: ['#1B1340', '#4B2C83'], la: ['#0F7173', '#F0C808'], thanks: ['#5A2A27', '#E07A5F'] }[v] || ['#173B6C', '#2E6BB4'];
     c.fillStyle = lg(c, 0, Y0, 0, 800, [[0, cols[0]], [1, cols[1]]]); c.fillRect(X0, Y0, XW, 820 - Y0);
@@ -208,11 +224,11 @@ const BG = {
   backstage(c) { wallFloor(c, { wall: '#3B3F4A', floor: '#2A2D34', fy: 780 }); fillRR(c, 1260, 200, 300, 580, 8, '#5A606C'); fillRR(c, 1290, 230, 240, 520, 6, '#6E7582'); fillRR(c, 1340, 160, 140, 40, 6, '#2ECC71'); text(c, 'EXIT', 1410, 181, { size: 30, color: '#fff', font: 'Nunito', weight: 900 }); for (let i = 0; i < 5; i++) fillRR(c, X0, 300 + i * 40, 900, 8, 4, '#2A2D34'); },
   loadingDock(c, v) { sky(c, 'snow', 620); fillRR(c, 150, 160, 1620, 470, 0, '#5F6672'); for (const x of [300, 1000]) { fillRR(c, x, 260, 560, 370, 6, '#4A505B'); for (let y = 280; y < 630; y += 40) line(c, x + 10, y, x + 550, y, 'rgba(0,0,0,0.18)', 4); } fillEll(c, 960, 210, 40, 20, '#FFE7A0'); lampLight(c, 960, 230, 700, 'rgba(255,220,150,0.35)'); ground(c, 760, '#CFD8E6', '#AEB9CB'); fillRR(c, X0, 730, XW, 40, 0, '#9AA6B8'); fillRR(c, X0, 740, XW, 12, 0, '#E8EEF6'); },
   studioLot(c) { sky(c, 'night', 600); fillRR(c, 100, 200, 1720, 400, 0, '#3A3F52'); fillRR(c, 700, 140, 520, 90, 10, '#1F2433'); text(c, 'STUDIO B', 960, 186, { size: 54, color: '#F5D76E', font: 'Nunito', weight: 900 }); for (let i = 0; i < 8; i++) fillRR(c, 160 + i * 210, 300, 140, 90, 4, 'rgba(255,220,150,0.5)'); ground(c, 600, '#3D434D', '#262A31'); for (let i = 0; i < 8; i++) line(c, 100 + i * 250, 650, 40 + i * 300, YH, 'rgba(255,255,255,0.4)', 6); for (const x of [300, 1650]) { fillRR(c, x, 380, 16, 300, 4, '#555'); lampLight(c, x + 8, 380, 300, 'rgba(255,230,170,0.35)'); fillEll(c, x + 8, 376, 30, 12, '#FFE9A8'); } },
-  truckCab(c, v) { const snow = v === 'snow', night = v !== 'day'; c.fillStyle = night ? lg(c, 0, 0, 0, 600, [[0, '#0D1226'], [1, '#2B3557']]) : '#9CC3DE'; c.fillRect(X0, Y0, XW, YH); const r = rng(6); for (let i = 0; i < 26; i++) fillEll(c, 100 + r() * 1700, 260 + r() * 160, 3, 3, 'rgba(255,220,150,0.7)'); fillRR(c, X0, 470, XW, 700, 0, night ? '#1D2029' : '#4A4F5A'); fillRR(c, X0, Y0, XW, 140, 0, night ? '#14161D' : '#3A3F49'); fillRR(c, X0, 380, XW, 120, 30, night ? '#262A35' : '#565D69'); if (snow) { for (let i = 0; i < 60; i++) fillEll(c, 100 + r() * 1700, 160 + r() * 220, 3, 3, 'rgba(255,255,255,0.8)'); } },
+  truckCab(c, v) { BG.cab(c, (v || 'night') + ',#3A3F4A,#262A33'); },
   office(c) { wallFloor(c, { wall: '#D9DEE8', floor: '#6D7380', fy: 780 }); windowBox(c, 1200, 140, 560, 380, 'day', { trees: false }); fillRR(c, 1220, 380, 520, 140, 0, '#7E8CA8'); for (let i = 0; i < 6; i++) fillRR(c, 1230 + i * 86, 300 - i % 3 * 40, 70, 220, 0, '#93A3C2'); fillRR(c, 200, 600, 900, 40, 8, '#5D4037'); },
-  party(c) { BG.kitchen(c, ''); const cols = ['#EF5350', '#42A5F5', '#FFCA28', '#66BB6A', '#AB47BC']; for (let i = 0; i < 16; i++) { const x = 60 + i * 120, y = 40 + Math.sin(i) * 20; fillPoly(c, [x, y, x + 60, y, x + 30, y + 60], cols[i % 5]); } line(c, 40, 40, 1900, 40, '#555', 3); text(c, 'HAPPY BIRTHDAY CODY', 960, 120, { size: 64, color: '#E91E63', font: 'Nunito', weight: 900, stroke: '#fff', sw: 10 }); },
+  party(c) { BG.kitchen(c, ''); const cols = ['#EF5350', '#42A5F5', '#FFCA28', '#66BB6A', '#AB47BC']; for (let i = 0; i < 16; i++) { const x = 60 + i * 120, y = 40 + Math.sin(i) * 20; fillPoly(c, [x, y, x + 60, y, x + 30, y + 60], cols[i % 5]); } line(c, 40, 40, 1900, 40, '#555', 3); text(c, 'HAPPY BIRTHDAY CODY', 960, 205, { size: 64, color: '#E91E63', font: 'Nunito', weight: 900, stroke: '#fff', sw: 10 }); },
   black(c) { c.fillStyle = '#05050A'; c.fillRect(X0, Y0, XW, YH); },
   title(c, v) { c.fillStyle = lg(c, 0, 0, W, H, v === 'warm' ? [[0, '#3B1E54'], [1, '#D46A6A']] : [[0, '#141B3A'], [1, '#4C3A8A']]); c.fillRect(X0, Y0, XW, YH); const r = rng(14); for (let i = 0; i < 40; i++) fillEll(c, X0 + r() * XW, Y0 + r() * YH, 2 + r() * 3, 2 + r() * 3, 'rgba(255,255,255,0.3)'); },
   internet(c) { c.fillStyle = lg(c, 0, 0, W, H, [[0, '#0F1C3F'], [1, '#1E3A6E']]); c.fillRect(X0, Y0, XW, YH); const r = rng(21); for (let i = 0; i < 26; i++) fillRR(c, X0 + r() * XW, Y0 + r() * YH, 120 + r() * 200, 60 + r() * 80, 14, `rgba(255,255,255,${0.04 + r() * 0.06})`); },
 };
-BG.kitchen.toString();
+

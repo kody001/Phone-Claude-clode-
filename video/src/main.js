@@ -12,6 +12,27 @@ function S(at, bg, cam, A, o = {}) { SHOTS.push(Object.assign({ at, bg, cam, A: 
 const a = (w, x, y, s, o = {}) => Object.assign({ w, x, y, s }, o);
 const p = (name, x, y, s = 1, o = {}) => Object.assign({ p: name, x, y, s }, o);
 
+// reusable sets: same staging, different cameras (keeps continuity across cuts)
+function SET(bg, A, O = []) { return { bg, A, O }; }
+function SS(at, st, cam, over = {}, o = {}) {
+  const A = st.A.map((x, i) => Object.assign({}, x, over[i] || {}));
+  if (over.add) A.push(...over.add);
+  S(at, o.bg || st.bg, cam, A, Object.assign({}, o, { O: st.O.concat(o.O || []) }));
+}
+function headC(ac) {
+  const def = CH[ac.w], m = CHARMETA[def.head], B = BODY[def.body];
+  const pn = typeof ac.p === 'string' ? ac.p : Array.isArray(ac.p) ? ac.p[0][1] : 'stand';
+  const P = poseParams(pn); const sit = P.sit || 0, crouch = P.crouch || 0;
+  const hs = m.scale * B.head * (ac.hs || 1);
+  const legs = B.th * lerp(1, 0.32, sit) * lerp(1, 0.55, crouch) + B.sh * lerp(1, 0.75, crouch) + B.foot;
+  const neckY = legs + B.torso + B.neck * (def.head === 'girl' ? 0.3 : 1);
+  return [ac.x, ac.y - ac.s * (neckY + (m.neck[1] - m.head.y) * hs * 0.5)];
+}
+const cu = (ac, z = 2.4, dx = 0) => { const [x, y] = headC(ac); return [x + dx, y + 0.1 * H / z, z]; };
+const ms = (ac, z = 1.6, dx = 0) => { const [x, y] = headC(ac); return [x + dx, y + 0.3 * H / z, z]; };
+const two = (a1, a2, z = 1.4) => { const [x1, y1] = headC(a1), [x2, y2] = headC(a2); return [(x1 + x2) / 2, (y1 + y2) / 2 + 0.25 * H / z, z]; };
+const held = (h, who = 'baby', s = 0.4, o = {}) => a(who, h.x + (h.f ? -1 : 1) * 12 * h.s / 0.62, h.y - h.s * 255, s, Object.assign({ p: 'baby', z: (h.z || 0) + 0.5, noShadow: 1 }, o));
+
 // absolute time of a key: number = seconds after shot start; 'L12' line start; 'L12.3' word 3 of line 12; 'E12' line end
 function absT(k, t0) {
   if (typeof k === 'number') return t0 + k;
@@ -34,7 +55,7 @@ const HELD = {
   phone: { upright: 1, dy: 46 }, sign: { upright: 1, dy: 60, s: 1.1 }, clipboard: { upright: 1, dy: 50 }, planner: { upright: 1, dy: 50 }, mug: { upright: 1, dy: 40 },
   cocoa: { upright: 1, dy: 40 }, balloon: { upright: 1, dy: 30 }, bottle: { upright: 1, dy: 40 }, paper: { upright: 1, dy: 50 }, contract: { upright: 1, dy: 50 },
   book: { upright: 1, dy: 60 }, gluestick: { upright: 1, dy: 30 }, lottery: { upright: 1, dy: 30 }, flashlight: { dy: 40 }, spoon: { dy: 30 }, fork: { dy: 30 },
-  pencil: { upright: 1, dy: 30 }, cane: { upright: 1, dy: 20 }, gymbag: { upright: 1, dy: 10 }, daisies: { upright: 1, dy: 60 }, fridgeLetter: { upright: 1, dy: 50 },
+  pencil: { upright: 1, dy: 30 }, pen: { dy: 30 }, testPaper: { upright: 1, dy: 50 }, box: { upright: 1, dy: 60, s: 0.8 }, cane: { upright: 1, dy: 20 }, gymbag: { upright: 1, dy: 10 }, daisies: { upright: 1, dy: 60 }, fridgeLetter: { upright: 1, dy: 50 },
 };
 function heldSpec(h) { if (!h) return null; if (typeof h === 'string') h = { p: h }; return Object.assign({}, HELD[h.p] || {}, h); }
 
@@ -80,7 +101,8 @@ function buildText() {
       const segs = []; let cur = [];
       ws.forEach(w => { if (w.q) cur.push(w); else if (cur.length) { segs.push(cur); cur = []; } }); if (cur.length) segs.push(cur);
       const txt = segs.map(sg => sg.map(w => w.w.replace(/"/g, '')).join(' ').replace(/,$/, '.')).join(' ');
-      BUBS.push({ line: L.i, t0: quoteWords[0].s - 0.05, t1: Math.max(L.e + 0.5, quoteWords[quoteWords.length - 1].e + 0.9), txt, spk, words: quoteWords, shout: /[A-Z]{3,}/.test(txt.replace(/^I /, '')) || /!$/.test(txt) });
+      const spA = spk.j >= 0 ? SHOTS[spk.shot].A[spk.j] : null;
+      BUBS.push({ think: !!(spA && spA.think), line: L.i, t0: quoteWords[0].s - 0.05, t1: Math.max(L.e + 0.5, quoteWords[quoteWords.length - 1].e + 0.9), txt, spk, words: quoteWords, shout: /[A-Z]{3,}/.test(txt.replace(/^I /, '')) || /!$/.test(txt) });
     }
     void sh;
     const cw = spk ? ws.filter(w => !w.q) : ws;
@@ -130,6 +152,7 @@ function evalActor(ac, s, t, f) {
   const tt = t;
   let P = trackAt(ac.Pk, tt, ac.pd || 0.3, blendPose, poseC, backE);
   P = Object.assign({}, P, { aL: P.aL.slice(), aR: P.aR.slice(), lL: P.lL.slice(), lR: P.lR.slice() });
+  if (ac.osc) for (const [k, i, amp, fr, ph] of ac.osc) { const v = Math.sin(t * fr + (ph || 0)) * amp; if (i === null) P[k] = (P[k] || 0) + v; else P[k][i] += v; }
   let Ex = Object.assign({}, trackAt(ac.Ek, tt, 0.2, blendExpr, exprC));
   const seed = ac.seedN;
   const talking = ac.talk && (ac.talk === true || (Array.isArray(ac.talk) ? ac.talk.some(i => t >= LS(i) - 0.05 && t <= LE(i) + 0.1) : (t >= LS(ac.talk) - 0.05 && t <= LE(ac.talk) + 0.1)));
@@ -169,7 +192,7 @@ function evalActor(ac, s, t, f) {
   // hop/bounce helper (e.g. bounced on knee, excited)
   if (ac.bounce) bob += -Math.abs(Math.sin(t * (ac.bounceRate || 9))) * ac.bounce;
   let alpha = 1; if (ac.fade) { alpha = clamp((t - absT(ac.fade[0], s.t0)) / ac.fade[1], 0, 1); if (ac.fade[1] < 0) alpha = 1 - clamp((t - absT(ac.fade[0], s.t0)) / -ac.fade[1], 0, 1); }
-  let rot = ac.rot || 0; if (ac.rotK) rot = trackAt(keys(ac.rotK, s.t0, 0), t, 0.4, (p0, p1, u) => lerp(p0, p1, u), v => v);
+  let rot = (ac.rot || 0) + (ac.rock ? Math.sin(t * ac.rock[1]) * ac.rock[0] : 0); if (ac.rotK) rot = trackAt(keys(ac.rotK, s.t0, 0), t, 0.4, (p0, p1, u) => lerp(p0, p1, u), v => v);
   if (ac.shiver) { x += Math.sin(t * 40) * ac.shiver; }
   return { who: ac.w, x, y, s: ac.s, flip: ac.f, P, E: Ex, look, bob, lean: idleLean + (ac.lean || 0), headTilt, alpha: alpha * (ac.alpha ?? 1), holdL: ac.hl, holdR: ac.hr, earsRed: ac.earsRed, tie: ac.tie, acc: ac.acc, rot, sweatBig: ac.sweatBig, armsBehind: ac.behind, noShadow: ac.noShadow, headScale: ac.hs, headY: ac.headY, headX: ac.headX, seed, legs: ac.legs, flash: ac.flash, glow: ac.glow };
 }
@@ -211,7 +234,7 @@ function drawObj(c, o, s, t) {
   if (o.from !== undefined && t < absT(o.from, s.t0)) return;
   if (o.until !== undefined && t > absT(o.until, s.t0)) return;
   if (al <= 0) return;
-  c.save(); c.globalAlpha *= al; c.translate(x, y); if (o.rot) c.rotate(o.rot); if (o.wob) c.rotate(Math.sin(t * 2.2) * o.wob); c.scale(o.f ? -o.s : o.s, o.s);
+  o._T = t; c.save(); c.globalAlpha *= al; c.translate(x, y); if (o.rot) c.rotate(o.rot); if (o.wob) c.rotate(Math.sin(t * 2.2) * o.wob); c.scale(o.f ? -o.s : o.s, o.s);
   if (o.shadow) groundShadow(c, 0, 0, o.shadow, 0.22);
   (PROP[o.p] || (() => { }))(c, t - s.t0, o);
   c.restore();
@@ -255,7 +278,10 @@ function drawBubble(c, b, t, ax, ay, side) {
   c.translate(tailX, tailY); c.scale(sc, sc); c.translate(-tailX, -tailY);
   c.shadowColor = 'rgba(20,10,40,0.25)'; c.shadowBlur = 18; c.shadowOffsetY = 8;
   c.fillStyle = '#FFFFFF'; c.strokeStyle = '#2A2140'; c.lineWidth = 5;
-  if (b.shout) {
+  if (b.think) {
+    rr(c, bx, by, bw, bh, bh / 2); c.fill(); c.shadowColor = 'transparent'; c.stroke();
+    for (let i = 0; i < 3; i++) { const r = 16 - i * 4, px = lerp(tailX, ax, (i + 1) / 4), py = lerp(tailY, ay, (i + 1) / 4) + 10; c.beginPath(); c.arc(px, py, r, 0, TAU); c.fillStyle = '#fff'; c.fill(); c.stroke(); }
+  } else if (b.shout) {
     c.beginPath(); const cx = bx + bw / 2, cy = by + bh / 2, n = 22;
     for (let i = 0; i <= n * 2; i++) { const an = i / (n * 2) * TAU, r = i % 2 ? 1 : 1.13; c.lineTo(cx + Math.cos(an) * (bw / 2 + 10) * r, cy + Math.sin(an) * (bh / 2 + 8) * r); }
     c.closePath(); c.fill(); c.shadowColor = 'transparent'; c.stroke();
@@ -263,9 +289,11 @@ function drawBubble(c, b, t, ax, ay, side) {
     rr(c, bx, by, bw, bh, 34); c.fill(); c.shadowColor = 'transparent'; c.stroke();
   }
   // tail
+  if (!b.think) {
   c.beginPath(); c.moveTo(tailX - 22, tailY - 4); c.lineTo(ax + side * 6, Math.min(ay - 8, tailY + 54)); c.lineTo(tailX + 14, tailY - 4); c.closePath(); c.fillStyle = '#fff'; c.fill();
   c.beginPath(); c.moveTo(tailX - 22, tailY); c.lineTo(ax + side * 6, Math.min(ay - 8, tailY + 54)); c.lineTo(tailX + 14, tailY); c.stroke();
   c.fillStyle = '#fff'; c.fillRect(tailX - 19, tailY - 8, 31, 8);
+  }
   // text (words light up as they're spoken)
   c.textAlign = 'left'; c.textBaseline = 'middle';
   let wi = 0;
@@ -322,7 +350,7 @@ function phoneFrame(c, x, y, w, h) { c.save(); c.shadowColor = 'rgba(0,0,0,0.35)
 const CARD = {
   big(c, d, t) { const sc = popIn(t, d.ta) * outFade(t, d.tb); if (sc <= 0) return; c.save(); c.translate(d.x || W / 2, d.y || 420); c.scale(sc, sc); c.rotate(d.rot || 0); bigText(c, d.t, 0, 0, d.size || 150, d.col || '#FFE14F'); if (d.s) bigText(c, d.s, 0, (d.size || 150) * 0.72, (d.size || 150) * 0.38, '#FFFFFF'); c.restore(); },
   stamp(c, d, t) { const age = t - d.ta; if (age < 0) return; const sc = age < 0.18 ? lerp(2.2, 1, E.in(age / 0.18)) : 1; const al = outFade(t, d.tb); c.save(); c.globalAlpha = al * (age < 0.18 ? age / 0.18 : 1); c.translate(d.x || W / 2, d.y || 420); c.rotate(d.rot ?? -0.18); c.scale(sc, sc); c.font = `900 ${d.size || 150}px Nunito`; const w = c.measureText(d.t).width; c.strokeStyle = d.col || '#E53935'; c.lineWidth = 14; rr(c, -w / 2 - 40, -(d.size || 150) * 0.66, w + 80, (d.size || 150) * 1.32, 20); c.stroke(); text(c, d.t, 0, 6, { size: d.size || 150, color: d.col || '#E53935', font: 'Nunito', weight: 900 }); c.restore(); },
-  label(c, d, t, ctx2) { const A = ctx2.heads[d.a]; if (!A) return; const sc = popIn(t, d.ta) * outFade(t, d.tb); if (sc <= 0) return; const [hx, hy] = A; const side = d.side || (hx < W / 2 ? 1 : -1); const x = clamp(hx + side * 260, 260, W - 260), y = clamp(hy - 40 + (d.dy || 0), 120, H - 220); c.save(); c.translate(x, y); c.scale(sc, sc); c.font = '900 52px Nunito'; const w = Math.max(c.measureText(d.t).width, d.s ? c.measureText(d.s).width * 0.6 : 0) + 60; c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 16; c.shadowOffsetY = 8; fillRR(c, -w / 2, -42, w, d.s ? 128 : 84, 18, d.col || '#FFE14F'); c.shadowColor = 'transparent'; text(c, d.t, 0, 0, { size: 52, color: '#1D1238', font: 'Nunito', weight: 900 }); if (d.s) text(c, d.s, 0, 56, { size: 34, color: '#1D1238', font: 'Fredoka', weight: 600 }); c.restore(); },
+  label(c, d, t, ctx2) { const A = ctx2.heads[d.a]; if (!A) return; const sc = popIn(t, d.ta) * outFade(t, d.tb); if (sc <= 0) return; const [hx, hy] = A; const side = d.side || (hx < W / 2 ? 1 : -1); const x = clamp(hx + side * 260, 260, W - 260), y = clamp(hy - 40 + (d.dy || 0), 120, H - 220); c.save(); c.translate(x, y); c.scale(sc, sc); c.scale(1.35, 1.35); c.font = '900 52px Nunito'; const w = Math.max(c.measureText(d.t).width, d.s ? c.measureText(d.s).width * 0.66 : 0) + 60; c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 16; c.shadowOffsetY = 8; fillRR(c, -w / 2, -42, w, d.s ? 128 : 84, 18, d.col || '#FFE14F'); c.shadowColor = 'transparent'; text(c, d.t, 0, 0, { size: 52, color: '#1D1238', font: 'Nunito', weight: 900 }); if (d.s) text(c, d.s, 0, 56, { size: 34, color: '#1D1238', font: 'Fredoka', weight: 600 }); c.restore(); },
   list(c, d, t) { const sc = popIn(t, d.ta) * outFade(t, d.tb); if (sc <= 0) return; c.save(); c.translate(d.x || 1380, d.y || 200); c.scale(sc, sc); const n = d.items.length; c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 20; fillRR(c, -330, -40, 660, n * 96 + 60, 26, 'rgba(255,255,255,0.96)'); c.shadowColor = 'transparent'; d.items.forEach((it, i) => { const ti = absT(it[2] ?? 0, d.ta); const u = popIn(t, ti, 0.2); if (u <= 0) return; c.save(); c.translate(0, 30 + i * 96); c.scale(u, u); text(c, it[0], -300, 0, { size: 42, color: '#333', font: 'Fredoka', weight: 600, align: 'left' }); text(c, it[1], 300, 0, { size: 52, color: '#2E7D32', font: 'Nunito', weight: 900, align: 'right' }); c.restore(); }); c.restore(); },
   compare(c, d, t) { const sc = popIn(t, d.ta) * outFade(t, d.tb); if (sc <= 0) return; c.save(); c.translate(W / 2, d.y || 330); c.scale(sc, sc); for (const [k, side] of [[d.l, -1], [d.r, 1]]) { const u = side < 0 ? 1 : popIn(t, d.ta + (d.delay ?? 0.8), 0.25); if (u <= 0) continue; c.save(); c.translate(side * 340, 0); c.scale(u, u); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 20; fillRR(c, -270, -150, 540, 300, 30, side < 0 ? '#FFE14F' : '#7FD1FF'); c.shadowColor = 'transparent'; text(c, k[0], 0, -80, { size: 46, color: '#1D1238', font: 'Fredoka', weight: 700 }); text(c, k[1], 0, 30, { size: 110, color: '#1D1238', font: 'Nunito', weight: 900 }); if (k[2]) text(c, k[2], 0, 110, { size: 34, color: '#1D1238', font: 'Fredoka', weight: 600 }); c.restore(); } if (d.vs !== false) bigText(c, 'VS', 0, 0, 80, '#FFFFFF'); c.restore(); },
   count(c, d, t) { const u = clamp((t - d.ta) / (d.dur || 1.2), 0, 1); const sc = popIn(t, d.ta) * outFade(t, d.tb); if (sc <= 0) return; const v = Math.round(lerp(d.from || 0, d.to, E.out(u))); const s = (d.pre || '') + v.toLocaleString('en-US') + (d.post || ''); c.save(); c.translate(d.x || W / 2, d.y || 400); c.scale(sc, sc); bigText(c, s, 0, 0, d.size || 150, d.col || '#FFE14F'); if (d.s) bigText(c, d.s, 0, (d.size || 150) * 0.75, (d.size || 150) * 0.36, '#FFFFFF'); c.restore(); },
@@ -371,6 +399,7 @@ const CARD = {
   ruler(c, d, t) { const sc = popIn(t, d.ta) * outFade(t, d.tb); if (sc <= 0) return; c.save(); c.translate(d.x || W / 2, d.y || 250); c.scale(sc, sc); fillRR(c, -420, -50, 840, 100, 10, '#FFD54F'); for (let i = 0; i <= 24; i++) line(c, -400 + i * 33.3, -50, -400 + i * 33.3, -50 + (i % 2 ? 22 : 40), '#5D4037', 4); text(c, d.t || '8–12 INCHES', 0, 22, { size: 42, color: '#5D4037', font: 'Nunito', weight: 900 }); c.restore(); },
   checklist(c, d, t) { const sc = popIn(t, d.ta) * outFade(t, d.tb); if (sc <= 0) return; c.save(); c.translate(d.x || 1420, d.y || 300); c.scale(sc, sc); c.shadowColor = 'rgba(0,0,0,0.3)'; c.shadowBlur = 20; fillRR(c, -300, -80, 600, d.items.length * 100 + 100, 24, '#FFFFFF'); c.shadowColor = 'transparent'; if (d.title) text(c, d.title, 0, -30, { size: 42, color: '#1D1238', font: 'Nunito', weight: 900 }); d.items.forEach((it, i) => { const ti = absT(it[1] ?? 0, d.ta); const done = t >= ti; const yy = 50 + i * 100; fillRR(c, -260, yy - 30, 60, 60, 12, done ? '#43A047' : '#E0E0E0'); if (done) { c.strokeStyle = '#fff'; c.lineWidth = 10; c.beginPath(); c.moveTo(-248, yy); c.lineTo(-234, yy + 16); c.lineTo(-210, yy - 16); c.stroke(); } text(c, it[0], -170, yy, { size: 44, color: '#1D1238', font: 'Fredoka', weight: 600, align: 'left' }); if (it[2] && done) { c.save(); line(c, -180, yy, -180 + c.measureText(it[0]).width + 200, yy, '#E53935', 6); c.restore(); } }); c.restore(); },
 };
+CARD.crosshair = (c, d, t) => { const sc = popIn(t, d.ta) * outFade(t, d.tb); if (sc <= 0) return; c.save(); c.translate(d.x || W / 2, d.y || 540); c.scale(sc, sc); c.rotate((1 - sc) * 1.2); c.strokeStyle = '#FF3B30'; c.lineWidth = 10; c.beginPath(); c.arc(0, 0, 130, 0, TAU); c.stroke(); c.beginPath(); c.arc(0, 0, 60, 0, TAU); c.stroke(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) line(c, dx * 90, dy * 90, dx * 190, dy * 190, '#FF3B30', 10); c.restore(); };
 const ICON = {
   hydrant(c) { c.translate(0, 150); PROP.hydrant(c, 0, {}); },
   blower(c) { fillRR(c, -120, -60, 200, 120, 40, '#FF7043'); fillRR(c, 60, -30, 120, 60, 20, '#455A64'); for (let i = 0; i < 4; i++) fillEll(c, 200 + i * 30, -40 + i * 26, 14, 8, 'rgba(160,200,255,0.8)'); },
@@ -411,6 +440,7 @@ function renderFrame(f) {
     const ac = it.ac;
     if (ac.from !== undefined && t < absT(ac.from, s.t0)) continue;
     if (ac.until !== undefined && t > absT(ac.until, s.t0)) continue;
+    if (ac.hide) continue;
     const A = evalActor(ac, s, t, f);
     drawActor(c, A, t);
     const hg = headGeom(ac, A); const [sx, sy] = toScreen(cm, hg.x, hg.top); const [, my] = toScreen(cm, hg.x, hg.mid);
@@ -425,6 +455,8 @@ function renderFrame(f) {
   if (fx.includes('snowLight')) snow(c, t, 70, 0.8);
   if (fx.includes('confetti')) confetti(c, t, s.t0);
   if (fx.includes('dust')) dust(c, t);
+  if (s.notes !== undefined && heads[s.notes]) { const [hx, hy] = heads[s.notes]; for (let i = 0; i < 4; i++) { const u = ((t * 0.35 + i / 4) % 1); const nx = hx + 90 + Math.sin(u * 6 + i) * 40 + i * 20, ny = hy + 40 - u * 260; c.save(); c.globalAlpha = Math.sin(u * Math.PI); text(c, i % 2 ? '\u266A' : '\u266B', nx, ny, { size: 64, color: '#FFFFFF', stroke: '#5B3FA0', sw: 8, font: 'sans-serif' }); c.restore(); } }
+  if (fx.includes('pov')) { c.fillStyle = rg(c, W / 2, H / 2, 220, 900, [[0, 'rgba(255,255,255,0)'], [0.55, 'rgba(255,255,255,0.55)'], [1, 'rgba(255,255,255,0.95)']]); c.fillRect(0, 0, W, H); }
   if (fx.includes('night')) { c.save(); c.globalCompositeOperation = 'multiply'; c.fillStyle = '#B4B8E6'; c.fillRect(0, 0, W, H); c.restore(); }
   if (fx.includes('warm')) { c.save(); c.globalCompositeOperation = 'soft-light'; c.fillStyle = 'rgba(255,170,90,0.35)'; c.fillRect(0, 0, W, H); c.restore(); }
   if (fx.includes('flashback')) {
