@@ -42,7 +42,7 @@ async function loadAssets() {
   const jobs = [];
   for (const k of ['cody', 'long', 'girl']) {
     const m = CHARMETA[k];
-    const parts = ['head', 'hairmask', 'eyeL', 'eyeR', 'lipU', 'lipL', 'hand'];
+    const parts = ['head', 'hairmask', 'eyeL', 'eyeR', 'lipU', 'lipL', 'hand', 'handfit'];
     if (m.brow) parts.push('brow'); else parts.push('browL', 'browR');
     if (m.clip) parts.push('clip');
     for (const p of parts) jobs.push(loadImg(k + '.' + p, `../assets/chars/${k}/${p}.png`));

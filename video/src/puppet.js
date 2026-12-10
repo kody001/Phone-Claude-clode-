@@ -58,7 +58,7 @@ const CH = {
   tylerJacket: { head: 'long', body: 'adult', top: { t: 'jacket', c: '#6B5B3E', inner: '#C9423A' }, legs: { t: 'jeans', c: '#3E5E91' }, shoes: { t: 'boot', c: '#4A3426' } },
   tylerTeen: { head: 'long', body: 'teen', top: { t: 'letterman', c: '#7A1E2A', sleeve: '#EDE6D6' }, legs: { t: 'jeans', c: '#3E5E91' }, shoes: { t: 'sneaker', c: '#2B2B33', sole: '#EEE' } },
   walt: { head: 'cody', body: 'adult', hair: '#D9D9DE', acc: ['mustacheWhite', 'glasses'], top: { t: 'cardigan', c: '#8A6A4A', inner: '#B9C7D8' }, legs: { t: 'pants', c: '#B7A68A' }, shoes: { t: 'loafer', c: '#4A3426' }, prop: 'cane', stoop: 6 },
-  kyle: { head: 'cody', body: 'adult', hair: '#E8C66A', neckW: 190, top: { t: 'jersey', c: '#2E7D4F', num: '44' }, legs: { t: 'jeans', c: '#34507A' }, shoes: { t: 'sneaker', c: '#FFFFFF', sole: '#2E7D4F' } },
+  kyle: { head: 'cody', body: 'adult', hair: '#E8C66A', neckW: 124, top: { t: 'jersey', c: '#2E7D4F', num: '44' }, legs: { t: 'jeans', c: '#34507A' }, shoes: { t: 'sneaker', c: '#FFFFFF', sole: '#2E7D4F' } },
   dale: { head: 'long', body: 'adult', acc: ['pushBroom'], top: { t: 'polo', c: '#2F8F55', tag: 'DALE' }, legs: { t: 'pants', c: '#C8B48A' }, shoes: { t: 'loafer', c: '#3A2A20' } },
   ron: { head: 'cody', body: 'adult', hair: '#B5652F', acc: ['cap:#D0342C'], top: { t: 'coverall', c: '#4F6C8C', tag: 'RON' }, legs: { t: 'pants', c: '#4F6C8C' }, shoes: { t: 'boot', c: '#3A2A20' } },
   rick: { head: 'long', body: 'adult', hair: '#3B2A22', acc: ['stubble'], top: { t: 'flannel', c: '#A23A32' }, legs: { t: 'jeans', c: '#34507A' }, shoes: { t: 'boot', c: '#4A3426' } },
@@ -182,21 +182,24 @@ function limb(c, x0, y0, x1, y1, w0, w1, fill, opt = {}) {
   c.restore();
 }
 
-function handSkin(type) { const s = CHARMETA[type].skin.arm; return rgbStr(s); }
+function handSkin(type) { return rgbStr(SKIN[type].face); }
+function neckSkin(type) { return rgbStr(SKIN[type].neck); }
 
 // draws the hand sprite at the wrist, oriented along `ang` (radians, direction of forearm)
 function drawHand(c, type, wx, wy, ang, side, kind, scale) {
+  // skin-matched hand for this face; the girl borrows the long-face hand shape
+  const img = IMG[type + '.handfit'], skinT = type;
   if (type === 'girl') { type = 'long'; scale *= 1.0; }
-  const m = CHARMETA[type], hm = m.hand, img = IMG[type + '.hand'];
+  const m = CHARMETA[type], hm = m.hand;
   const up = !!hm.up;
   c.save(); c.translate(wx, wy); c.rotate(ang - Math.PI / 2 + (up ? Math.PI : 0));
   const mir = (side < 0) !== up ? -1 : 1; // thumb towards the body
   c.scale(mir * scale, scale);
   const ox = hm.wrist[0] - hm.x, oy = hm.wrist[1] - hm.y;
   c.drawImage(img, -ox, -oy + (up ? 6 : -6));
-  if (kind === 'point' || kind === 'open') {
+  if (kind === 'point') {
     // index finger (skin capsule) sticking out of the fist
-    const sk = CHARMETA[type].skin.mid || CHARMETA[type].skin.arm;
+    const sk = SKIN[skinT].face;
     const dir = up ? -1 : 1;
     const fx = (up ? 0 : -6), fy = dir * (hm.h * 0.62 - 6);
     const L = hm.h * 0.42, wdt = hm.w * 0.17;
@@ -204,7 +207,7 @@ function drawHand(c, type, wx, wy, ang, side, kind, scale) {
     c.beginPath(); c.moveTo(-wdt / 2, 0); c.lineTo(-wdt / 2, dir * L); c.arc(0, dir * L, wdt / 2, Math.PI, 0, dir < 0); c.lineTo(wdt / 2, 0); c.closePath();
     c.fillStyle = rgbStr(sk); c.fill();
     c.fillStyle = lg(c, -wdt / 2, 0, wdt / 2, 0, [[0, 'rgba(255,255,255,0.25)'], [0.6, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.25)']]); c.fill();
-    if (m.style === '2d') { c.strokeStyle = '#3a1a10'; c.lineWidth = 3.5; c.stroke(); }
+    if (CHARMETA[skinT].style === '2d') { c.strokeStyle = '#3a1a10'; c.lineWidth = 5; c.stroke(); }
     c.restore();
   }
   c.restore();
@@ -408,7 +411,13 @@ function drawActor(c, a, t) {
   drawTorso(c, def, B, t, a);
   // neck
   const nw = (def.neckW || m.neckW) * hs;
-  limb(c, headX, -T + 10, headX, headY - 10, nw, nw * 0.95, handSkin(type));
+  { // neck: same light-to-shade tones as the bottom of this face, soft shadow under the chin
+    const y0 = headY - 10, y1 = -T + 14, sk = SKIN[type];
+    c.save(); rr(c, headX - nw / 2, y0, nw, y1 - y0 + nw * 0.3, nw * 0.3);
+    c.fillStyle = lg(c, headX - nw / 2, 0, headX + nw / 2, 0, [[0, rgbStr(sk.neckL)], [1, rgbStr(sk.neckR)]]); c.fill();
+    c.clip(); c.fillStyle = lg(c, 0, y0, 0, y0 + Math.max(36, (y1 - y0) * 0.7), [[0, 'rgba(70,25,10,0.30)'], [1, 'rgba(70,25,10,0)']]); c.fillRect(headX - nw, y0, nw * 2, y1 - y0 + nw);
+    c.restore(); }
+  if (m.style === '2d') { c.save(); c.strokeStyle = '#3a1a10'; c.lineWidth = 4; for (const s_ of [-1, 1]) line(c, headX + s_ * nw / 2, headY - 10, headX + s_ * nw * 0.48, -T + 14, '#3a1a10', 4); c.restore(); }
   // head
   c.save(); c.translate(headX, headY); c.rotate(tilt); c.scale(hs, hs);
   const hm = m.head;
@@ -571,8 +580,10 @@ function drawArms(c, def, B, P, t, a, behind) {
 }
 
 function drawHeld(c, h, x, y, ang, t) {
-  c.save(); c.translate(x, y); c.rotate(ang - Math.PI / 2);
-  c.translate(h.dx || 0, (h.dy ?? 46)); c.rotate(h.rot || 0); c.scale(h.s || 1, h.s || 1);
+  c.save(); c.translate(x, y);
+  if (h.upright) { const d = h.dy ?? 44; c.translate(Math.cos(ang) * d + (h.dx || 0), Math.sin(ang) * d); c.rotate(h.rot || 0); }
+  else { c.rotate(ang - Math.PI / 2); c.translate(h.dx || 0, (h.dy ?? 46)); c.rotate(h.rot || 0); }
+  c.scale(h.s || 1, h.s || 1);
   PROP[h.p] && PROP[h.p](c, t, h);
   c.restore();
 }
