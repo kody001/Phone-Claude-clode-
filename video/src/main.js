@@ -31,7 +31,7 @@ function headC(ac) {
 const cu = (ac, z = 2.4, dx = 0) => { const [x, y] = headC(ac); return [x + dx, y + 0.1 * H / z, z]; };
 const ms = (ac, z = 1.6, dx = 0) => { const [x, y] = headC(ac); return [x + dx, y + 0.3 * H / z, z]; };
 const two = (a1, a2, z = 1.4) => { const [x1, y1] = headC(a1), [x2, y2] = headC(a2); return [(x1 + x2) / 2, (y1 + y2) / 2 + 0.25 * H / z, z]; };
-const held = (h, who = 'baby', s = 0.4, o = {}) => a(who, h.x + (h.f ? -1 : 1) * 12 * h.s / 0.62, h.y - h.s * 255, s, Object.assign({ p: 'baby', z: (h.z || 0) + 0.5, noShadow: 1 }, o));
+const held = (h, who = 'baby', s = 0.4, o = {}) => a(who, h.x + (h.f ? -1 : 1) * 12 * h.s / 0.62, h.y - h.s * 255 + 75 * h.s / 0.62, s, Object.assign({ p: 'baby', z: (h.z || 0) + 0.5, noShadow: 1 }, o));
 
 // absolute time of a key: number = seconds after shot start; 'L12' line start; 'L12.3' word 3 of line 12; 'E12' line end
 function absT(k, t0) {
