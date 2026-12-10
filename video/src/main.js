@@ -482,8 +482,8 @@ function renderFrame(f) {
   for (const cd of (s.C || [])) { if (t < cd.ta || t > cd.tb) continue; (CARD[cd.k] || (() => { }))(c, cd, t, { heads }); }
   // global look: vignette + grain
   c.globalAlpha = fx.includes('flashback') ? 0.6 : 0.85; c.drawImage(VIG, 0, 0); c.globalAlpha = 1;
-  const g = PAT.screenGrain, gx = -Math.floor(hash(f) * 256), gy = -Math.floor(hash(f + 7) * 256);
-  for (let y = gy; y < H; y += 256) for (let x = gx; x < W; x += 256) c.drawImage(g, x, y);
+  const g = PAT.screenGrain, gx = -Math.floor(hash(s.idx * 13 + 1) * 256), gy = -Math.floor(hash(s.idx * 13 + 7) * 256);
+  if (window.GRAIN) for (let y = gy; y < H; y += 256) for (let x = gx; x < W; x += 256) c.drawImage(g, x, y);
   // shot transition flashes
   const dt = t - s.t0;
   if (s.flash && dt < 0.35) { c.fillStyle = `rgba(255,255,255,${1 - dt / 0.35})`; c.fillRect(0, 0, W, H); }
