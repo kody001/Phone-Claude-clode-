@@ -378,7 +378,7 @@ S(276, 'arena', [960, 560, 1.05], [], { C: [{ k: 'count', from: 0, to: 14212, du
 SS(277, ARENA, [960, 520, 1.6], {}, { C: [{ k: 'big', t: 'AGE 3', at: 0.1, x: 1450, y: 300, size: 120 }] });
 SS(278, ARENA, [960, 470, 1.7, 960, 820, 1.4], {}, { still: 1, camEase: E.io });
 SS(279, ARENA, [960, 470, 3.0], { 0: { e: 'deadpan' } }, { C: [{ k: 'icon', i: 'gum', at: 'L279.5', x: 1480, y: 420 }] });
-SS(280, ARENA, [960, 440, 3.0], { 0: { e: 'wince', sweatBig: 1 } }, { O: [p('lightPost', 960, 440, 1, { z: 5, on: 1, alpha: 0 })], fx: ['warm'] });
+SS(280, ARENA, [960, 440, 3.0], { 0: { e: 'wince', sweatBig: 1 } }, { fx: ['warm'] });
 S(281, 'arena', [960, 560, 1.05], [], { C: [{ k: 'count', from: 50, to: 2, dur: 2.5, at: 'L281.4', y: 640, size: 150, s: 'kids left' }], sfx: [['crowd', 0, 0.4]] });
 S(282, 'arena', [960, 540, 1.0], [], { C: [{ k: 'checklist', title: 'ROUNDS', at: 0.05, x: 960, y: 420, items: [['1 · Spelling', 'L282.3'], ['2 · Math', 'L282.7'], ['3 · State capitals', 'L282.12']] }], sfx: [['ding', 'L282.3', 0.5], ['ding', 'L282.7', 0.5], ['ding', 'L282.12', 0.5]] });
 SS(283, ARENA, [960, 520, 1.6], { 0: { e: 'smug' } }, { C: [{ k: 'stamp', t: 'PERFECT', at: 0.3, x: 1450, y: 300, size: 110, col: '#2E7D32' }], sfx: [['stamp', 0.3, 0.7]] });
@@ -419,7 +419,7 @@ SS(312, STAGE2, [760, 760, 1.6], { 1: { p: 'stand', e: 'determined', mv: [[0, 70
 SS(313, STAGE2, [800, 820, 1.5], { 1: { p: 'stand', e: 'determined', mv: [[0, 790, 700], [0.9, 860, 1060]], z: 1.5, s: TD } }, { sfx: [['step', 0.6, 0.5]] });
 SS(314, STAGE2, [960, 620, 1.05], { 1: { p: 'stand', e: 'determined', s: TD, mv: [[0, 860, 1060], [1.4, 360, 1060]], walk: 1, f: 1, z: 1.5 }, 0: { e: 'shocked', p: 'handsUp' } }, { sfx: [['gasp', 0.4, 0.5]] });
 S(315, 'arena|quiet', [960, 560, 1.05], [a('toddler', 600, 1060, TD, { f: 1, e: 'determined', mv: [[0, 600, 1060], [5.5, 100, 1060]], walk: 1 })], { C: [{ k: 'icon', i: 'fridge', at: 'L315.8', x: 1450, y: 300 }], sfx: [['hush', 0, 0.8]] });
-S(316, 'backstage', [800, 960, 2.4], [a('toddler', 1100, 1060, TD, { f: 1, e: 'determined', mv: [[0, 1300, 1060], [3.0, 500, 1060]], walk: 1, glow: true })], { fx: ['night'], sfx: [['steps', 0.1, 0.5]] });
+S(316, 'backstage', [800, 960, 2.4], [a('toddler', 1100, 1060, TD, { f: 1, e: 'determined', mv: [[0, 1120, 1060], [3.0, 480, 1060]], walk: 1, glow: true })], { fx: ['night'], sfx: [['steps', 0.1, 0.5]] });
 const DOCK2 = SET('loadingDock', [a('tylerJacket', 1080, 918, 0.6, { p: 'sitHands', e: 'sad', look: [0, 0.6], earsRed: 1 }), a('toddler', 780, 1050, TD, { e: 'soft', tie: '#D32F2F', look: [1, 0] })], [p('curb', 960, 1000, 1, { z: -0.5, w: 2200 }), p('sign', 1330, 990, 0.7, { z: 1, facedown: 1 }), p('trayCups', 1420, 935, 0.9, { z: 1 }), p('snowPile', 400, 1060, 1, { w: 260 })]);
 SS(317, DOCK2, [960, 600, 1.05], { 1: { mv: [[0, 300, 1050], [2.6, 780, 1050]], walk: 1 } }, { fx: ['snow'], sfx: [['door', 0, 0.6], ['wind', 0.3, 0.5]] });
 SS(318, DOCK2, [960, 540, 1.0], {}, { fx: ['snow'], C: [{ k: 'icon', i: 'flour', at: 'L318.5', x: 1500, y: 300 }] });
