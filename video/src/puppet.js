@@ -331,7 +331,7 @@ function drawFace(c, type, ex, t, seed, look) {
   if (ex.blush > 0.05) { c.save(); c.globalAlpha = 0.35 * ex.blush; for (const s of [-1, 1]) { fillEll(c, m.mouth[0] + ox + s * (m.faceR - m.faceL) * 0.33, m.eyes[1] + oy + 90, 48, 26, '#FF5A7A'); } c.restore(); }
   if (ex.sweat > 0.05) { const sx = m.faceR + ox - 30, sy = m.skullTop + oy + 60 + ((t * 30) % 40); c.save(); c.globalAlpha = ex.sweat; c.fillStyle = '#7EC8FF'; c.beginPath(); c.moveTo(sx, sy - 26); c.quadraticCurveTo(sx + 18, sy + 2, sx, sy + 10); c.quadraticCurveTo(sx - 18, sy + 2, sx, sy - 26); c.fill(); c.strokeStyle = '#2E6E9E'; c.lineWidth = 3; c.stroke(); c.restore(); }
   if (ex.tears > 0.05) { c.save(); c.globalAlpha = 0.85 * ex.tears; for (const k of ['eyeL', 'eyeR']) { const e = m[k]; const x = e.x + e.w / 2 + ox, y = e.y + e.h + oy; const g = lg(c, 0, y, 0, y + 160, [[0, 'rgba(120,200,255,0.9)'], [1, 'rgba(120,200,255,0)']]); c.fillStyle = g; rr(c, x - 7, y, 14, 150 + Math.sin(t * 6) * 10, 7); c.fill(); } c.restore(); }
-  if (ex.zzz > 0.05) { for (let i = 0; i < 3; i++) { const p = ((t * 0.45 + i / 3) % 1); text(c, 'z', m.faceR + ox + 40 + p * 90, m.skullTop + oy - p * 160, { size: 46 + i * 10, color: `rgba(255,255,255,${(1 - p) * ex.zzz})`, stroke: `rgba(40,30,80,${(1 - p) * ex.zzz})`, sw: 8 }); } }
+  if (ex.zzz > 0.05) { for (let i = 0; i < 3; i++) { const p = ((t * 0.45 + i / 3) % 1); textU(c, 'z', m.faceR + ox + 40 + p * 90, m.skullTop + oy - p * 160, { size: 46 + i * 10, color: `rgba(255,255,255,${(1 - p) * ex.zzz})`, stroke: `rgba(40,30,80,${(1 - p) * ex.zzz})`, sw: 8 }); } }
   if (ex.hearts > 0.05) { for (let i = 0; i < 3; i++) { const p = ((t * 0.4 + i / 3) % 1); heart(c, m.faceL + ox + (i - 1) * 140 + 200, m.skullTop + oy - 30 - p * 170, 26 + i * 4, `rgba(255,80,130,${(1 - p) * ex.hearts})`); } }
 }
 
@@ -376,6 +376,12 @@ function drawMouth(c, type, ox, oy, ex) {
 }
 
 // ---- full character ----
+// text drawn on a character: never mirrored when the character faces left
+function textU(c, str, x, y, o) {
+  const m = c.getTransform();
+  if (m.a * m.d - m.b * m.c < 0) { c.save(); c.translate(x, y); c.scale(-1, 1); text(c, str, 0, 0, o); c.restore(); if (!/^[AHIMOTUVWXY80 ]*$/.test(String(str)) || String(str) !== [...String(str)].reverse().join('')) window.__mirText = (window.__mirText || 0) + 1; }
+  else text(c, str, x, y, o);
+}
 // a: {who, x, y, s, flip, pose, ex, look, talk, rot, alpha, ...}  (x,y = point between the feet)
 function drawActor(c, a, t) {
   const def = CH[a.who]; if (!def) return;
@@ -521,7 +527,7 @@ function drawTorso(c, def, B, t, a) {
     c.strokeStyle = shade(col, -0.3); c.lineWidth = 4; line(c, -nw / 2 + 2, -T, -28, hem, shade(col, -0.3), 4); line(c, nw / 2 - 2, -T, 28, hem, shade(col, -0.3), 4);
     if (S.t === 'suit' || S.t === 'labcoat') { c.fillStyle = S.tie || '#3949AB'; poly(c, [-9, -T + 4, 9, -T + 4, 12, -T + 90, 0, -T + 110, -12, -T + 90]); c.fill(); }
     if (S.t === 'cardigan') for (let i = 0; i < 4; i++) fillEll(c, -32 + 8, -T + 50 + i * 42, 5, 5, shade(col, -0.35));
-    if (S.t === 'letterman') { c.fillStyle = '#EDE6D6'; text(c, 'H', -sw * 0.5, -T * 0.55, { size: 52, color: '#EDE6D6', font: 'Nunito', weight: 900 }); }
+    if (S.t === 'letterman') { c.fillStyle = '#EDE6D6'; textU(c, 'H', -sw * 0.5, -T * 0.55, { size: 52, color: '#EDE6D6', font: 'Nunito', weight: 900 }); }
   }
   if (S.t === 'overalls') { c.fillStyle = S.inner; c.fillRect(-300, -T - 50, 600, T * 0.45 + 50); fillRR(c, -hw + 10, -T * 0.62, hw * 2 - 20, T * 0.7, 10, col); line(c, -hw + 18, -T * 0.6, -nw / 2 - 6, -T, col, 14); line(c, hw - 18, -T * 0.6, nw / 2 + 6, -T, col, 14); }
   if (S.t === 'apron') { fillRR(c, -hw + 6, -T * 0.72, hw * 2 - 12, T * 0.9, 12, col); line(c, -hw + 14, -T * 0.7, -nw / 2 - 4, -T, col, 10); line(c, hw - 14, -T * 0.7, nw / 2 + 4, -T, col, 10); }
@@ -540,11 +546,11 @@ function drawTorso(c, def, B, t, a) {
     else { c.beginPath(); c.ellipse(0, -T + 2, nw / 2 + 4, 12, 0, 0, Math.PI); c.stroke(); }
     c.restore();
     if (S.t === 'polo') { fillPoly(c, [-nw / 2 - 6, -T, -4, -T + 30, -nw / 2 - 30, -T + 26], shade(col, 0.15)); fillPoly(c, [nw / 2 + 6, -T, 4, -T + 30, nw / 2 + 30, -T + 26], shade(col, 0.15)); for (let i = 0; i < 2; i++) fillEll(c, 0, -T + 40 + i * 20, 4, 4, '#fff'); }
-    if (S.print) text(c, S.print, 0, -T * 0.55, { size: S.print.length > 6 ? 22 : 30, color: '#FFFFFF', font: 'Nunito', weight: 900 });
-    if (S.num) text(c, S.num, 0, -T * 0.5, { size: 70, color: '#FFFFFF', font: 'Nunito', weight: 900, stroke: shade(col, -0.35), sw: 6 });
+    if (S.print) textU(c, S.print, 0, -T * 0.55, { size: S.print.length > 6 ? 22 : 30, color: '#FFFFFF', font: 'Nunito', weight: 900 });
+    if (S.num) textU(c, S.num, 0, -T * 0.5, { size: 70, color: '#FFFFFF', font: 'Nunito', weight: 900, stroke: shade(col, -0.35), sw: 6 });
   }
   if (S.t === 'coverall') { fillRR(c, sw * 0.12, -T * 0.78, 40, 34, 6, shade(col, -0.15)); line(c, 0, -T + 10, 0, hem, shade(col, -0.25), 4); }
-  if (S.tag) { fillRR(c, -sw * 0.75, -T * 0.72, S.tag.length > 4 ? 84 : 62, 26, 6, '#FFFFFF'); text(c, S.tag, -sw * 0.75 + (S.tag.length > 4 ? 42 : 31), -T * 0.72 + 14, { size: S.tag.length > 4 ? 14 : 18, color: '#222', font: 'Nunito', weight: 900 }); }
+  if (S.tag) { fillRR(c, -sw * 0.75, -T * 0.72, S.tag.length > 4 ? 84 : 62, 26, 6, '#FFFFFF'); textU(c, S.tag, -sw * 0.75 + (S.tag.length > 4 ? 42 : 31), -T * 0.72 + 14, { size: S.tag.length > 4 ? 14 : 18, color: '#222', font: 'Nunito', weight: 900 }); }
   if (S.t === 'labcoat') { fillRR(c, sw * 0.2, -T * 0.6, 34, 40, 4, '#E3E7EE'); line(c, sw * 0.3, -T * 0.6, sw * 0.3, -T * 0.6 + 26, '#3949AB', 4); }
   if (a.tie) { const tc = a.tie; fillPoly(c, [-7, -T + 8, 7, -T + 8, 9, -T + 52, 0, -T + 62, -9, -T + 52], tc); fillRR(c, -11, -T + 2, 22, 12, 4, shade(tc, -0.2)); }
 }
