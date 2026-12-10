@@ -1,0 +1,1 @@
+const PROP = window.PROP || {};

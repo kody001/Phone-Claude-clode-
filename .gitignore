@@ -1,0 +1,5 @@
+video/build/
+video/node_modules/
+video/output/
+*.mp4
+*.wav

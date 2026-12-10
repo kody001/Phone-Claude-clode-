@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="data/chars.js"></script><script src="core.js"></script><script src="props_stub.js"></script><script src="puppet.js"></script>
+<script>
+(async()=>{
+ await loadAssets(); makePatterns();
+ ctx.fillStyle = lg(ctx,0,0,0,1080,[[0,'#cfe3f2'],[1,'#f4efe6']]); ctx.fillRect(0,0,1920,1080);
+ ctx.fillStyle='#d8cbb5'; ctx.fillRect(0,760,1920,320);
+ const q = new URLSearchParams(location.search);
+ const list = (q.get('who')||'cody,baby,tyler,walt,kyle,dale,linda,brianna,maddie,priya,gail,dot').split(',');
+ const poses = (q.get('pose')||'stand').split(',');
+ const exprs = (q.get('expr')||'neutral').split(',');
+ const sc = parseFloat(q.get('s')||'0.34');
+ list.forEach((w,i)=>{
+   const P = poseParams(poses[i%poses.length]); const E_ = exprParams(exprs[i%exprs.length]);
+   E_.open = parseFloat(q.get('open')||E_.open);
+   drawActor(ctx,{who:w,x:110+i*(1700/Math.max(1,list.length-1)),y:960,s:sc,P,E:E_},1.0);
+   text(ctx,w,110+i*(1700/Math.max(1,list.length-1)),1030,{size:26,color:'#333'});
+ });
+ window.done=true;
+})().catch(e=>{document.title='ERR '+e.message; window.err=e.message; window.done=true;});
+</script></body></html>
