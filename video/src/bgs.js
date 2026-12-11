@@ -679,7 +679,15 @@ export const BG = {
     for (let i = 0; i < 9; i++) { const a = Math.PI + (i / 8) * Math.PI; F(x, () => { x.beginPath(); x.arc(960, 560, 380, a - 0.08, a + 0.08); x.arc(960, 560, 340, a + 0.08, a - 0.08, true); x.closePath(); }, '#8a8296', { lw: 2 }); }
     text(x, 'SERVICE TUNNEL', 960, 230, { size: 40, color: '#f4e04a', stroke: 6 });
     F(x, () => poly(x, [[460, 820], [600, 760], [620, 790], [480, 850]]), '#e8c04a', { lw: 3 }); F(x, () => poly(x, [[1340, 780], [1480, 840], [1460, 870], [1320, 810]]), '#e8c04a', { lw: 3 });
-  }, anim: (x, t, o, lt) => waterLevel(x, t, (o.water ?? 0.25) + (o.rise ?? 0) * lt, 0, W), tone: { sh: '#2a1a5a', sa: 0.2, la: 0.08 } },
+  }, anim: (x, t, o, lt) => {
+    waterLevel(x, t, (o.water ?? 0.25) + (o.rise ?? 0) * lt, 0, W);
+    if (o.collapse !== undefined && lt > o.collapse) { // the arch caves in: blocks rain down and pile up, then dust rolls out
+      const u = lt - o.collapse;
+      for (let i = 0; i < 60; i++) { const d0 = i * 0.018, v = u - d0; if (v <= 0) continue; const k = i / 60, tx = 640 + hash(i + 3) * 640, ty = 1090 - k * 560 - hash(i + 7) * 40, y0 = 240 + hash(i) * 120, f = Math.min(1, v / 0.32), y = y0 + (ty - y0) * f * f, r = 34 + hash(i + 11) * 38, a = hash(i + 5) * 6 + (1 - f) * v * 9;
+        x.save(); x.translate(tx, y); x.rotate(a); F(x, () => poly(x, [[-r, -r * 0.6], [r * 0.7, -r * 0.8], [r, r * 0.5], [-r * 0.6, r * 0.7]]), ['#8a8292', '#7a7282', '#9a92a2', '#6a6274'][i % 4], { lw: 3 }); x.restore(); }
+      const dA = clamp((u - 0.4) / 0.6) * clamp((3.2 - u) / 1.6); if (dA > 0) { x.save(); for (let i = 0; i < 16; i++) { const rr2 = 120 + (u - 0.4) * 160 + hash(i) * 80; ell(x, 960 + (hash(i + 2) - 0.5) * 1100 * Math.min(1, u * 0.6 + 0.3), 820 + (hash(i + 4) - 0.5) * 300, rr2, rr2 * 0.6); x.fillStyle = rgba('#b8acc0', 0.28 * dA); x.fill(); } x.restore(); }
+    }
+  }, tone: { sh: '#2a1a5a', sa: 0.2, la: 0.08 } },
   tunnel: { paint: (x, o) => {
     vp(960, 520);
     vgrad(x, 0, 0, W, H, ['#1a1622', '#2a2434', '#14101a']);
@@ -693,6 +701,26 @@ export const BG = {
     if (o.hatch) { box(x, 520, 790, 740, 910, 0.04, '#58606a', { lw: 5 }); F(x, () => rr(x, 600, 820, 60, 16, 6), '#c8b04a', { lw: 2 }); }
     puddles(x, 900, 5, 6, '#6a8ab8');
   }, anim: (x, t, o, lt) => waterLevel(x, t, (o.water ?? 0.2) + (o.rise ?? 0) * lt, 0, W), tone: { sh: '#1a2a5a', sa: 0.22, lc: '#ffe8a0', la: 0.1, lx: 0.5, ly: 0.12 }, vig: 0.7, bloom: 0.7 },
+  chamber: { paint: (x, o) => { // small maintenance room behind the hatch
+    vp(960, 560);
+    vgrad(x, 0, 0, W, H, ['#2a2434', '#3a3244', '#1a1622']);
+    const bw = [[360, 210], [1560, 210], [1560, 820], [360, 820]];
+    F(x, () => poly(x, [[0, 0], [W, 0], bw[1], bw[0]]), '#3a3446', { lw: 4 }); x.save(); x.strokeStyle = rgba('#120e18', 0.5); x.lineWidth = 3; for (let i = 1; i < 6; i++) { const u = i / 6; x.beginPath(); x.moveTo(u * W, 0); x.lineTo(360 + u * 1200, 210); x.stroke(); } x.restore();
+    F(x, () => poly(x, [[0, 0], bw[0], bw[3], [0, H]]), '#4a4258', { lw: 4 }); F(x, () => poly(x, [[W, 0], bw[1], bw[2], [W, H]]), '#4a4258', { lw: 4 });
+    lit(x, () => poly(x, bw), '#625a70', 210, 820, { lw: 4 }); strokes(x, 360, 210, 1200, 610, '#3a3248', 160, 40, 0.18, 21);
+    x.save(); x.strokeStyle = rgba('#2a2436', 0.5); x.lineWidth = 2; for (let py = 260; py < 820; py += 90) { x.beginPath(); x.moveTo(360, py); x.lineTo(1560, py); x.stroke(); } x.restore();
+    F(x, () => poly(x, [bw[3], bw[2], [W, H], [0, H]]), '#4a4252', { lw: 4 }); strokes(x, 0, 820, W, 260, '#2a2232', 120, 60, 0.2, 23);
+    tube(x, 360, 300, 1560, 352, '#7a6a58'); tube(x, 360, 380, 1560, 412, '#5a6a72'); for (const bx of [520, 960, 1400]) F(x, () => rr(x, bx - 10, 290, 20, 130, 4), '#4a3a2a', { lw: 2 });
+    tube(x, 1440, 420, 1484, 820, '#6a5a4a'); F(x, () => ell(x, 1462, 600, 34, 22), '#8a2a2a', { lw: 3 }); F(x, () => rr(x, 1440, 590, 44, 20, 6), '#c8b04a', { lw: 2 });
+    box(x, 560, 520, 760, 700, 0.03, '#58606a', { lw: 4 }); F(x, () => rr(x, 600, 560, 120, 24, 6), '#e8c04a', { lw: 2 }); text(x, 'VALVES', 660, 580, { size: 18, color: '#3a2a1a' });
+    F(x, () => ell(x, 150, 600, 120, 170), '#120e16', { lw: 6 }); x.save(); ell(x, 150, 600, 116, 166); x.clip(); glow(x, 170, 600, 220, '#ffe0a0', 0.35); x.restore(); F(x, () => ell(x, 150, 600, 140, 190), 'rgba(0,0,0,0)', { lw: 8, ink: '#58606a' });
+    x.save(); x.strokeStyle = '#120e18'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.moveTo(820, 0); x.lineTo(860, 60); x.lineTo(840, 110); x.lineTo(900, 170); x.moveTo(860, 60); x.lineTo(930, 70); x.moveTo(1240, 40); x.lineTo(1200, 120); x.lineTo(1250, 190); x.stroke(); x.restore();
+    x.save(); x.strokeStyle = '#2a2430'; x.lineWidth = 4; x.beginPath(); x.moveTo(960, 0); x.lineTo(960, 170); x.stroke(); x.restore(); F(x, () => ell(x, 960, 196, 26, 30), '#fff2c0', { lw: 3 }); x.save(); x.strokeStyle = '#2a2430'; x.lineWidth = 3; for (const dx of [-22, 0, 22]) { x.beginPath(); x.moveTo(960 + dx * 0.6, 168); x.quadraticCurveTo(960 + dx * 1.5, 196, 960 + dx * 0.6, 226); x.stroke(); } x.restore();
+    glow(x, 960, 200, 520, '#ffe0a0', 0.42); lightShaft(x, [[930, 220], [990, 220], [1360, 1080], [560, 1080]], '#ffe8b0', 0.1);
+    F(x, () => poly(x, [[1200, 900], [1500, 880], [1540, 960], [1230, 985]]), '#3a3a44', { lw: 3 }); x.save(); x.strokeStyle = '#1a1a22'; x.lineWidth = 3; for (let k = 1; k < 6; k++) { x.beginPath(); x.moveTo(1200 + k * 52, 898 - k * 3); x.lineTo(1230 + k * 52, 983 - k * 3); x.stroke(); } x.restore();
+    for (const [cx, cy, r] of [[420, 960, 40], [470, 990, 26], [1700, 1000, 50], [1640, 1030, 30]]) F(x, () => poly(x, [[cx - r, cy + r * 0.4], [cx - r * 0.6, cy - r * 0.6], [cx + r * 0.3, cy - r * 0.8], [cx + r, cy + r * 0.3]]), '#6a6270', { lw: 3 });
+    puddles(x, 880, 6, 31, '#6a8ab8');
+  }, anim: (x, t, o, lt) => waterLevel(x, t, (o.water ?? 0.06) + (o.rise ?? 0) * lt, 0, W), tone: { sh: '#1a2a5a', sa: 0.2, lc: '#ffe0a0', la: 0.16, lx: 0.5, ly: 0.18 }, vig: 0.7, bloom: 0.7 },
   aftermath: { paint: (x) => {
     vp(960, 600);
     sky(x, 'night', 600, { seed: 41, cloudKind: 'dusk', cloudA: 0.5 });

@@ -7,8 +7,10 @@ import s4 from './shots/s4.js';
 import s5 from './shots/s5.js';
 import s6 from './shots/s6.js';
 import s7 from './shots/s7.js';
+import s8 from './shots/s8.js';
+import s9 from './shots/s9.js';
 
-const SCENES = [s1, s2, s3, s4, s5, s6, s7];
+const SCENES = [s1, s2, s3, s4, s5, s6, s7, s8, s9];
 export function buildShots(LINES, WORDS, DUR) {
   const LS = []; let prev = 0; for (const l of LINES) { prev = Math.max(l.s, prev); LS.push(prev); }
   const norm = (w) => w.toLowerCase().replace(/[^a-z0-9$]/g, '');

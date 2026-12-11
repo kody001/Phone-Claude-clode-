@@ -274,6 +274,15 @@ function kneesUp(ctx, R, mode, side, bottom, shoe) {
   legSegs(ctx, R, mode, side, hx, hy, kx, ky, ax, ay, bottom, shoe);
   kneeShine(ctx, kx, ky, R, bottom);
 }
+// kneeling, seen from the front: the thighs reach the ground and the shins go back out of sight
+function kneelLeg(ctx, R, mode, side, bottom) {
+  const B = bottom || { t: 'jeans', c: '#1f2c57' }, [r0, r1] = R.legR, hx = side * R.hipW * 0.55, hy = R.hipY - 10, kx = hx + side * 8, ky = hy + R.thigh * 0.98;
+  const bare = B.t === 'shorts' || B.t === 'skirt' || B.t === 'none', c = bare ? R.skin[1] : B.c;
+  const cap = (x0, y0, x1, y1, a, b, cc) => (mode === 'clay' ? clayCap(ctx, x0, y0, x1, y1, a, b, cc) : inkCap(ctx, x0, y0, x1, y1, a, b, cc));
+  cap(hx, hy, kx, ky, r0 * (bare ? 0.82 : 1), r1 * (bare ? 0.82 : 1), c);
+  if (B.t === 'shorts') cap(hx, hy - 4, lerp(hx, kx, 0.55), lerp(hy, ky, 0.55), r0 * 1.08, r0 * 1.02, B.c);
+  kneeShine(ctx, kx, ky, R, bottom);
+}
 // seated on a chair, bed or bench: the thighs point at the camera, so the knees read as round caps over the lap
 function kneeCap(ctx, R, side, L, bottom) {
   const hx = side * R.hipW * 0.55, hy = R.hipY - 10, kx = hx + Math.sin(L[0]) * side * R.thigh * (L[2] ?? 1), ky = hy + Math.cos(L[0]) * R.thigh * (L[2] ?? 1);
@@ -410,7 +419,8 @@ export function drawChar(ctx, ch, st) {
   const gsit = (st.sit ?? 0) > 1.5; // sitting on the ground, knees up
   const sitDrop = gsit ? -R.hipY * 0.94 : (st.sit ?? 0) * R.thigh * 0.85;
   const kneel = st.kneel ?? 0;
-  ctx.translate(WP ? WP.sway : 0, (st.bob ?? 0) * (WP ? 1 - WP.w : 1) + sitDrop + kneel * R.shin * 0.8);
+  const knl = kneel > 0.5 && !WP && !gsit; // kneeling, front view: knees on the ground, shins hidden behind
+  ctx.translate(WP ? WP.sway : 0, (st.bob ?? 0) * (WP ? 1 - WP.w : 1) + sitDrop + (knl ? kneel * (-(R.hipY - 10) - R.thigh * 0.98) : kneel * R.shin * 0.8));
   // legs (sitting: thighs foreshortened toward camera)
   const legs = st.legs || [[0, 0], [0, 0]];
   const sit = gsit ? 0 : st.sit ?? 0;
@@ -420,7 +430,8 @@ export function drawChar(ctx, ch, st) {
   if (WP) { // far leg first, then the near one
     for (const l of [...WP.legs].sort((p, q) => p.near - q.near)) legSegs(ctx, R, mode, l.side, l.hx, l.hy, l.kx, l.ky, l.ax, l.ay, outfit.bottom, outfit.shoes, l.foot);
     ctx.translate(0, WP.drop);
-  } else if (!gsit) for (const i of [0, 1]) { ctx.save(); const lift = st.lift ? st.lift[i] : 0; ctx.translate(0, -lift); drawLeg(ctx, R, mode, i ? 1 : -1, Lpose(i), outfit.bottom, outfit.shoes); ctx.restore(); }
+  } else if (knl) for (const i of [0, 1]) kneelLeg(ctx, R, mode, i ? 1 : -1, outfit.bottom);
+  else if (!gsit) for (const i of [0, 1]) { ctx.save(); const lift = st.lift ? st.lift[i] : 0; ctx.translate(0, -lift); drawLeg(ctx, R, mode, i ? 1 : -1, Lpose(i), outfit.bottom, outfit.shoes); ctx.restore(); }
   // lean pivots around hips
   const lean = (st.lean ?? 0) + (WP ? WP.lean : 0);
   ctx.save(); ctx.translate(0, R.hipY); ctx.rotate(lean); ctx.translate(0, -R.hipY);
