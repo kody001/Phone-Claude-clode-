@@ -194,7 +194,9 @@ function glowActor(a, S) {
   CTX.save(); CTX.setTransform(1, 0, 0, 1, 0, 0);
   if (o.c) { CTX.shadowColor = o.c; CTX.shadowBlur = o.blur ?? 34; for (let i = 0; i < (o.n ?? 2); i++) CTX.drawImage(src, 0, 0); CTX.shadowBlur = 0; CTX.shadowColor = 'transparent'; }
   const tint = (col) => { SIL = layer(SIL); const x = SIL.getContext('2d'); x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, W, H); return SIL; };
-  if (o.line) { const s2 = tint(o.line), lw = o.lw ?? 5; for (let k = 0; k < 16; k++) { const an = (k / 16) * Math.PI * 2; CTX.drawImage(s2, Math.cos(an) * lw, Math.sin(an) * lw); } }
+  const ring = (col, lw) => { const s2 = tint(col); for (let k = 0; k < 20; k++) { const an = (k / 20) * Math.PI * 2; CTX.drawImage(s2, Math.cos(an) * lw, Math.sin(an) * lw); } };
+  if (o.neon) { CTX.shadowColor = o.neon; CTX.shadowBlur = 14; ring(o.neon, (o.lw ?? 5) + (o.nw ?? 5)); CTX.shadowBlur = 0; CTX.shadowColor = 'transparent'; } // neon outline outside the ink line
+  if (o.line) ring(o.line, o.lw ?? 5);
   CTX.drawImage(src, 0, 0);
   if (o.rim) { // light catching the edges: the silhouette minus itself shifted away from the light
     const r = tint(o.rim), x = r.getContext('2d'); const [dx, dy] = o.rimD ?? [10, 6]; x.globalCompositeOperation = 'destination-out'; x.drawImage(src, dx, dy); x.globalCompositeOperation = 'source-over';
