@@ -4,7 +4,7 @@ import { loadAssets } from './assets.js';
 import { drawChar, POSE, FACE, blendFace, RIG } from './chars.js';
 import { CAST } from './cast.js';
 import { drawAnimal } from './animals.js';
-import { drawProp } from './props.js';
+import { drawProp, HOLD } from './props.js';
 import { bgCanvas, BG } from './bgs.js';
 import { drawFx } from './fx.js';
 import { drawOverlay } from './overlays.js';
@@ -45,7 +45,7 @@ function prepActor(a, shot) {
   a.seed = a.seed ?? hash((a.id || K).length * 13.1 + (a.x || 0) * 0.01) * 10;
   const segs = {}; const cur = {
     x: a.x ?? 960, y: a.y ?? 980, s: a.s ?? 0.6, rot: a.rot ?? 0, alpha: a.alpha ?? 1, tilt: a.tilt ?? 0, lean: a.lean ?? 0, sit: a.sit ?? 0, kneel: a.kneel ?? 0,
-    arms: (POSE[a.pose || 'stand'] || POSE.stand).arms, face: typeof a.face === 'object' ? a.face : FACE[a.face || 'neutral'] || {}, flip: a.flip ? 1 : 0,
+    arms: a.arms || (POSE[a.pose || 'stand'] || POSE.stand).arms, face: typeof a.face === 'object' ? a.face : FACE[a.face || 'neutral'] || {}, flip: a.flip ? 1 : 0,
   };
   a.base = { ...cur };
   const add = (p, t, d, to, e, blend) => { (segs[p] = segs[p] || []).push({ t, d, from: cur[p], to, e, blend }); cur[p] = to; };
@@ -57,7 +57,7 @@ function prepActor(a, shot) {
     if (ch.pose) add('arms', t, ch.pd ?? 0.22, (POSE[ch.pose] || POSE.stand).arms, 'io', arr2);
     if (ch.arms) add('arms', t, ch.pd ?? 0.22, ch.arms, 'io', arr2);
     if (ch.face) add('face', t, ch.fd ?? 0.16, typeof ch.face === 'object' ? ch.face : FACE[ch.face] || {}, 'io', blendFace);
-    if (ch.walk) { const [tx, ty] = ch.walk, dd = ch.d ?? 1.2; a.walks.push([t, t + dd, ch.run ? 1 : 0]); add('x', t, dd, tx, 'lin', num); if (ty !== undefined) add('y', t, dd, ty, 'lin', num); }
+    if (ch.walk) { const [tx, ty] = ch.walk, dd = ch.d ?? 1.2; a.walks.push([t, t + dd, ch.run ? 1 : 0, cur.x, tx, cur.y, ty ?? cur.y]); add('x', t, dd, tx, 'lin', num); if (ty !== undefined) add('y', t, dd, ty, 'lin', num); }
     if (ch.anim !== undefined) (a.anims = a.anims || []).push([t, ch.anim]);
     if (ch.say !== undefined) (a.says = a.says || []).push([t, ch.say]);
     if (ch.set) (a.sets = a.sets || []).push([t, ch.set]);
@@ -65,7 +65,7 @@ function prepActor(a, shot) {
   a.segs = segs;
 }
 function stateOf(a, lt, t, shot) {
-  const S = {};
+  const S = {}, K = a.k;
   for (const p of ['x', 'y', 's', 'rot', 'alpha', 'tilt', 'lean', 'sit', 'kneel', 'flip']) S[p] = segVal(a.segs[p] || [], lt, a.base[p]);
   S.arms = segVal(a.segs.arms || [], lt, a.base.arms); S.face = { ...segVal(a.segs.face || [], lt, a.base.face) };
   let anim = a.anim; if (a.anims) for (const [tt, v] of a.anims) if (lt >= tt) anim = v;
@@ -76,14 +76,16 @@ function stateOf(a, lt, t, shot) {
   // idle life
   S.bob = Math.sin(t * 2.3 + sd) * 3; S.tilt += wob(t, 0.35, sd) * 0.035;
   S.arms = S.arms.map((A, i) => [A[0] + Math.sin(t * 1.7 + sd + i) * 0.025, A[1] + Math.sin(t * 1.9 + sd + i * 2) * 0.03]);
-  // walking
-  for (const [w0, w1, run] of a.walks) if (lt >= w0 && lt <= w1) {
-    const ph = (lt - w0) * (run ? 11 : 7.5), amp = run ? 1.6 : 1;
-    S.lift = [Math.max(0, Math.sin(ph)) * 34 * amp, Math.max(0, -Math.sin(ph)) * 34 * amp]; S.bob = -Math.abs(Math.sin(ph)) * 10 * amp;
-    S.legs = [[Math.sin(ph) * 0.18 * amp, Math.sin(ph) * 0.1], [-Math.sin(ph) * 0.18 * amp, -Math.sin(ph) * 0.1]];
-    if (!a.keepArms) S.arms = S.arms.map((A, i) => [A[0] + Math.sin(ph + i * Math.PI) * 0.3 * amp, A[1] + Math.sin(ph + i * Math.PI) * 0.35 * amp]);
-    S.walking = true; S.ph = ph;
+  // walking: the rig plants the feet against the real ground speed (see walkPose in chars.js)
+  for (const [w0, w1, run, x0, x1, y0, y1] of a.walks) if (lt >= w0 && lt <= w1 + 0.22) {
+    const dx = x1 - x0, dy = y1 - y0, dur = Math.max(w1 - w0, 0.05);
+    const side = Math.abs(dx) >= Math.abs(dy) * 0.7;
+    S.walk = { u: lt - w0, dur, v: Math.max(Math.hypot(dx, dy) / dur, 60), dir: side ? Math.sign(dx || 1) * (S.flip ? -1 : 1) : 0, run };
+    if (lt <= w1) { S.walking = true; S.ph = (lt - w0) * (run ? 11 : 7.5); }
+    if (K.startsWith('a:') && lt <= w1 && (S.pose === undefined || S.pose === 'stand' || S.pose === 'side')) S.pose = run ? 'run' : 'walk';
   }
+  if (anim === 'walk' || anim === 'run') { S.walk = { u: lt, dur: 1e9, v: a.speed ?? (anim === 'run' ? 900 : 320), dir: a.dir ?? 1, run: anim === 'run' }; S.walking = true; }
+  S.keepArms = a.keepArms;
   // procedural anims
   if (anim === 'shake') { S.x += Math.sin(t * 60) * 3; S.tilt += Math.sin(t * 47) * 0.02; }
   if (anim === 'tremble') { S.x += Math.sin(t * 70) * 1.6; }
@@ -93,7 +95,6 @@ function stateOf(a, lt, t, shot) {
   if (anim === 'headshake') { S.tilt += Math.sin(t * 13) * 0.1; }
   if (anim === 'wave') { const i = 1; S.arms = S.arms.map((A, k) => (k === i ? [A[0], A[1] + Math.sin(t * 13) * 0.35] : A)); }
   if (anim === 'gesture') { S.arms = S.arms.map((A, k) => [A[0] + Math.sin(t * 4.5 + k * 2) * 0.12, A[1] + Math.sin(t * 5 + k) * 0.35]); }
-  if (anim === 'run') { const ph = t * 12; S.lift = [Math.max(0, Math.sin(ph)) * 60, Math.max(0, -Math.sin(ph)) * 60]; S.bob = -Math.abs(Math.sin(ph)) * 16; S.arms = [[0.4 + Math.sin(ph) * 0.6, -0.9 + Math.sin(ph) * 0.4], [0.4 - Math.sin(ph) * 0.6, -0.9 - Math.sin(ph) * 0.4]]; S.lean += 0.05; }
   if (anim === 'sway') { S.lean += Math.sin(t * 1.6 + sd) * 0.05; }
   if (anim === 'chew') { S.face.mouth = (S.face.mouth || 0) + Math.max(0, Math.sin(t * 13)) * 0.22; }
   if (anim === 'sob') { S.bob += Math.abs(Math.sin(t * 9)) * 5; S.tilt += Math.sin(t * 9) * 0.02; }
@@ -130,6 +131,7 @@ function camAt(sh, lt) {
   const hh = c.hand ?? 1; x += wob(lt, 0.4, 1) * 5 * hh; y += wob(lt, 0.33, 2) * 4 * hh;
   if (c.shake) { const sk = typeof c.shake === 'number' ? c.shake : 1; x += Math.sin(lt * 53) * 9 * sk; y += Math.cos(lt * 61) * 7 * sk; }
   if (c.shakeAt) for (const [tt, amt, d] of c.shakeAt) { const k = sh.tm(tt); if (lt >= k && lt < k + (d || 0.6)) { const f = 1 - (lt - k) / (d || 0.6); x += Math.sin(lt * 57) * 16 * amt * f; y += Math.cos(lt * 63) * 12 * amt * f; } }
+  if (!c.free) { z = Math.max(z, 1); const hw = W / (2 * z), hh = H / (2 * z); x = clamp(x, hw, W - hw); y = clamp(y, hh, H - hh); }
   return [x, y, z];
 }
 function drawActor(a, S) {
@@ -137,6 +139,7 @@ function drawActor(a, S) {
   ctx.save(); ctx.globalAlpha = clamp(S.alpha);
   if (S.rot) { ctx.translate(S.x, S.y); ctx.rotate(S.rot); ctx.translate(-S.x, -S.y); }
   const k = a.k;
+  if (S.hold) { const h = {}; for (const sd of ['L', 'R']) { const v = S.hold[sd]; if (v) h[sd] = Array.isArray(v) ? HOLD(v[0], { ...v[1], t: S.t }) : HOLD(v, { t: S.t }); } S.hold = h; }
   if (CAST[k]) a.out = drawChar(ctx, CAST[k], S);
   else if (k.startsWith('a:')) drawAnimal(ctx, k.slice(2), S, a);
   else if (k.startsWith('p:')) drawProp(ctx, k.slice(2), S, a);
@@ -165,7 +168,11 @@ function drawShot(sh, t) {
   if (gr) { ctx.save(); ctx.globalCompositeOperation = gr.mode || 'soft-light'; ctx.fillStyle = gr.c; ctx.globalAlpha = gr.a ?? 0.35; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   if (sh.dark) { ctx.fillStyle = `rgba(8,4,20,${sh.dark})`; ctx.fillRect(0, 0, W, H); }
   vignette(sh.vig ?? B.vig ?? 0.5);
-  for (const o of sh.overs) if (lt >= o.t && lt < o.te) drawOverlay(ctx, o, lt - o.t, t, sh);
+  for (const o of sh.overs) if (lt >= o.t && lt < o.te) {
+    // name tags (and any overlay with world: true) are pinned to the set, so they follow the camera
+    const oo = (o.k === 'name' && o.world !== false) || o.world ? { ...o, x: (o.x - cx) * cz + W / 2, y: (o.y - cy) * cz + H / 2 } : o;
+    drawOverlay(ctx, oo, lt - o.t, t, sh);
+  }
 }
 let VIG = null;
 function vignette(a) {
@@ -183,7 +190,6 @@ function draw(t) {
   const nx = SHOTS[i + 1];
   if (nx && nx.tr === 'dip' && nx.t0 - t < 0.28) { ctx.fillStyle = `rgba(6,3,14,${1 - (nx.t0 - t) / 0.28})`; ctx.fillRect(0, 0, W, H); }
   if (sh.fadeOut && sh.t1 - t < sh.fadeOut) { ctx.fillStyle = `rgba(0,0,0,${1 - (sh.t1 - t) / sh.fadeOut})`; ctx.fillRect(0, 0, W, H); }
-  if (!sh.noCaps) drawCaptions(ctx, CAPS, t);
 }
 
 async function boot() {

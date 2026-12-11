@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#222}</style></head><body>
+<canvas id="cv" width="2400" height="1650"></canvas>
+<script type="module">
+import { loadAssets } from './src/assets.js';
+import { drawChar, POSE, FACE } from './src/chars.js';
+import { CAST } from './src/cast.js';
+await loadAssets();
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+ctx.fillStyle = '#7a6a9a'; ctx.fillRect(0,0,2400,1600);
+const rows = [['cody', 0, 260], ['grace', 0, 260], ['marcus', 0, 260], ['lily', 0, 200], ['cody', 1, 900]];
+const N = 8;
+rows.forEach(([k, run, v], r) => {
+  const y = 310 + r * 300;
+  ctx.strokeStyle = '#3a2a4a'; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(2400, y); ctx.stroke();
+  for (let i = 0; i < N; i++) {
+    const T = run ? 0.6 : 1.0, u = 0.5 + (i / N) * T;
+    drawChar(ctx, CAST[k], { x: 150 + i * 290, y, s: 0.27, arms: POSE.stand.arms, face: FACE.neutral, t: u, walk: { u, dur: 9, v: v * 0.27 / 0.6, dir: 1, run } });
+  }
+});
+// a front (toward camera) walk
+for (let i = 0; i < 6; i++) { const u = 0.5 + i * 0.17; drawChar(ctx, CAST.cody, { x: 150 + i * 290, y: 1590, s: 0.22, arms: POSE.stand.arms, face: FACE.neutral, t: u, walk: { u, dur: 9, v: 200, dir: 0 } }); }
+window.DONE = true;
+</script></body></html>

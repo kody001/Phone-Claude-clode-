@@ -64,9 +64,13 @@ function dogSide(x, S, P) {
 }
 function dogLie(x, S, P) {
   const t = S.t, br = Math.sin(t * 2) * 3;
-  E(x, -20, -46 - br, 140, 46 + br, P.c); E(x, 80, -20, 60, 16, shade(P.c, 0.05)); E(x, 120, -16, 26, 12, P.c);
+  x.save(); x.lineWidth = 20; x.strokeStyle = shade(P.c, -0.08); x.lineCap = 'round'; x.beginPath(); x.moveTo(-150, -30); x.quadraticCurveTo(-200, -20, -190, 8 + Math.sin(t * 1.5) * 4); x.stroke(); x.restore();
+  E(x, -100, -8, 38, 14, shade(P.c, -0.12)); E(x, -60, -4, 30, 12, shade(P.c, -0.12));
+  E(x, -20, -46 - br, 140, 46 + br, P.c); E(x, -40, -72 - br, 70, 16, shade(P.c, 0.12)); E(x, 30, -40, 46, 30, P.chest);
+  E(x, 96, -8, 46, 13, shade(P.c, 0.05)); E(x, 150, -6, 18, 11, P.chest); E(x, 120, 4, 44, 12, P.c); E(x, 172, 4, 18, 11, P.chest);
   x.save(); x.translate(110, -60); x.rotate(S.tilt ?? 0.1);
-  E(x, -20, 10, 24, 46, P.ear, { rot: 0.8 }); E(x, 0, 0, 64, 50, P.c); E(x, 40, 16, 38, 26, P.chest); E(x, 70, 8, 12, 9, '#1e1414');
+  E(x, 0, 0, 64, 50, P.c); E(x, 40, 16, 38, 26, P.chest); E(x, 70, 8, 12, 9, '#1e1414');
+  E(x, -26, 14, 22, 44, P.ear, { rot: 0.5 }); E(x, 14, -38, 16, 14, shade(P.c, -0.1));
   dotEye(x, 16, -10, 7, S.closed ? 1 : S.blink ? 1 : 0); mouthShape(x, 46, 32, 14, S.face?.mouth ?? 0);
   x.restore();
 }

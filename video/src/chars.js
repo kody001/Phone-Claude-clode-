@@ -72,7 +72,7 @@ export const FACE = {
   love: { brow: 0.7, ang: -0.3, eye: 1.1, mouth: 0.1, blush: 0.8 },
 };
 const FKEYS = ['brow', 'ang', 'eye', 'lid', 'mouth', 'blush', 'sweat', 'tear', 'skew'];
-export function blendFace(a, b, t) { const o = {}; for (const k of FKEYS) o[k] = lerp(a[k] ?? (k === 'eye' ? 1 : 0), b[k] ?? (k === 'eye' ? 1 : 0), t); o.mark = t < 0.5 ? a.mark : b.mark; return o; }
+export function blendFace(a, b, t) { const o = {}; for (const k of FKEYS) o[k] = lerp(a[k] ?? (k === 'eye' ? 1 : 0), b[k] ?? (k === 'eye' ? 1 : 0), t); o.mark = t < 0.5 ? a.mark : b.mark; o.closed = (t < 0.5 ? a : b).closed; o.look = (t < 0.5 ? a : b).look; return o; }
 
 const seamY = (S, x) => { for (let i = 0; i < S.length - 1; i++) if (x <= S[i + 1][0] || i === S.length - 2) { const u = clamp((x - S[i][0]) / (S[i + 1][0] - S[i][0])); return lerp(S[i][1], S[i + 1][1], u); } return S[0][1]; };
 function part(k, p) { const M = META[k].parts[p]; return { img: IMG[`${k}_${p}`], x: M[0], y: M[1], w: M[2], h: M[3] }; }
@@ -265,6 +265,9 @@ function drawLeg(ctx, R, mode, side, L, bottom, shoe, skin) {
   const hx = side * R.hipW * 0.55, hy = R.hipY - 10;
   const kx = hx + Math.sin(L[0]) * side * R.thigh * (L[2] ?? 1), ky = hy + Math.cos(L[0]) * R.thigh * (L[2] ?? 1);
   const ax = kx + Math.sin(L[1]) * side * R.shin, ay = ky + Math.cos(L[1]) * R.shin;
+  return legSegs(ctx, R, mode, side, hx, hy, kx, ky, ax, ay, bottom, shoe);
+}
+function legSegs(ctx, R, mode, side, hx, hy, kx, ky, ax, ay, bottom, shoe, foot) {
   const B = bottom || { t: 'jeans', c: '#1f2c57' }, [r0, r1] = R.legR;
   const cap = (x0, y0, x1, y1, a, b, c) => (mode === 'clay' ? clayCap(ctx, x0, y0, x1, y1, a, b, c) : inkCap(ctx, x0, y0, x1, y1, a, b, c));
   const skinC = R.skin[1];
@@ -274,18 +277,86 @@ function drawLeg(ctx, R, mode, side, L, bottom, shoe, skin) {
     if (B.socks) cap(lerp(kx, ax, 0.6), lerp(ky, ay, 0.6), ax, ay, r1 * 0.8, r1 * 0.78, B.socks);
   } else {
     cap(hx, hy - 6, kx, ky, r0, r1 * 1.02, B.c); cap(kx, ky, ax, ay, r1 * 1.02, r1 * 1.05, B.c);
-    if (B.t === 'jeans') { ctx.save(); ctx.strokeStyle = rgba('#c9a45a', 0.55); ctx.lineWidth = 2.5; ctx.setLineDash([7, 6]); ctx.beginPath(); ctx.moveTo(hx + side * r0 * 0.55, hy); ctx.lineTo(kx + side * r1 * 0.55, ky); ctx.lineTo(ax + side * r1 * 0.6, ay - 10); ctx.stroke(); ctx.restore(); }
+    if (B.t === 'jeans') {
+      // outer seam, offset from the bone toward the leg's outside (or its front while striding)
+      const off = (x0, y0, x1, y1, r) => { const a = Math.atan2(y1 - y0, x1 - x0); let nx = -Math.sin(a), ny = Math.cos(a); const want = foot ? foot.dir || side : side; if (nx * want < 0) { nx = -nx; ny = -ny; } return [nx * r * 0.55, ny * r * 0.55]; };
+      const [o1x, o1y] = off(hx, hy, kx, ky, r0), [o2x, o2y] = off(kx, ky, ax, ay, r1);
+      ctx.save(); ctx.strokeStyle = rgba('#c9a45a', 0.55); ctx.lineWidth = 2.5; ctx.setLineDash([7, 6]); ctx.beginPath(); ctx.moveTo(hx + o1x, hy + o1y); ctx.lineTo(kx + (o1x + o2x) / 2, ky + (o1y + o2y) / 2); ctx.lineTo(ax + o2x, ay + o2y - 10); ctx.stroke(); ctx.restore();
+    }
   }
-  drawShoe(ctx, mode, side, ax, ay, R, shoe);
+  drawShoe(ctx, mode, side, ax, ay, R, shoe, foot);
   return [ax, ay];
 }
-function drawShoe(ctx, mode, side, x, y, R, S) {
+// two-bone IK: knee bends toward `dir` (forward); dir 0 = facing camera (straight, foreshortened)
+function ik(hx, hy, fx, fy, L1, L2, dir) {
+  let dx = fx - hx, dy = fy - hy, d = Math.hypot(dx, dy);
+  const mx = (L1 + L2) * 0.999;
+  if (d > mx) { const k = mx / d; dx *= k; dy *= k; d = mx; fx = hx + dx; fy = hy + dy; }
+  if (!dir) { const k = L1 / (L1 + L2); return [hx + dx * k, hy + dy * k, fx, fy]; }
+  const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+  let px = -dy / d, py = dx / d; if (px * dir < 0) { px = -px; py = -py; }
+  return [hx + (dx * a) / d + px * h, hy + (dy * a) / d + py * h, fx, fy];
+}
+const sstep = (u) => u * u * (3 - 2 * u);
+// Walk / run cycle in the rig's own pixel units, modelled on the reference: planted feet, heel strike and toe-off,
+// knees that bend, the body dipping on each contact, a forward lean, and arms swinging against the legs.
+export function walkPose(R, st, s) {
+  const W_ = st.walk, run = !!W_.run, L = R.thigh + R.shin;
+  const vLoc = Math.max(1, W_.v / Math.max(s, 1e-3));
+  const beta = run ? 0.38 : 0.62;
+  const T = clamp(((run ? 1.05 : 0.68) * L) / (vLoc * beta), run ? 0.5 : 0.82, run ? 0.72 : 1.25);
+  const S = Math.min(vLoc * beta * T, L * (run ? 1.35 : 1.05));
+  const c = (W_.u / T) % 1;
+  const w = clamp(Math.min(W_.u / 0.18, (W_.dur + 0.18 - W_.u) / 0.22, 1));
+  const dir = W_.dir, front = dir === 0;
+  const hy0 = R.hipY - 10;
+  // hip height: lowest at double support, highest at mid-stance (walk) / in flight (run)
+  const drop = run ? L * (0.07 - 0.05 * Math.cos(TAU * 2 * (c - beta / 2 - 0.25))) : L * (0.045 - 0.026 * Math.cos(TAU * 2 * (c - beta / 2)));
+  const legs = [], feet = [];
+  for (const side of [-1, 1]) {
+    const near = front ? side < 0 : side === -dir;
+    const psi = (c + (near ? 0 : 0.5)) % 1;
+    const hxStand = side * R.hipW * 0.55, hx = front ? hxStand : lerp(hxStand, side * R.hipW * 0.2, w);
+    const hy = hy0 + drop * w;
+    let fwd, lift, pitch;
+    if (psi < beta) { const u = psi / beta; fwd = lerp(0.5, -0.5, u); lift = 0; pitch = u < 0.15 ? lerp(-0.3, 0, u / 0.15) : u > 0.7 ? lerp(0, 0.55, (u - 0.7) / 0.3) : 0; }
+    else { const u = (psi - beta) / (1 - beta); fwd = lerp(-0.5, 0.5, sstep(u)); lift = Math.sin(Math.PI * u) * (run ? 0.32 : 0.13) * L + (run ? Math.max(0, Math.sin(Math.PI * u * 1.6)) * 0.18 * L : 0); pitch = lerp(0.5, -0.3, sstep(u)); }
+    const heel = Math.max(0, pitch) * R.legR[1] * 0.9;
+    let fx, fy;
+    if (front) { fx = hxStand; fy = hy0 + L - lift * 0.9 * w - heel * w; }
+    else { fx = lerp(hxStand, hx + dir * fwd * S, w); fy = hy0 + L - (lift + heel) * w; }
+    const [kx, ky, ax, ay] = ik(hx, hy, fx, fy, R.thigh, R.shin, front ? 0 : dir);
+    legs.push({ side, near, hx, hy, kx, ky, ax, ay, foot: { dir: front ? 0 : dir, pitch: pitch * w, w: front ? 0 : w } });
+    feet.push(fwd);
+  }
+  // arms: each swings opposite to the leg on its own side
+  const A = run ? 0.75 : 0.42, arms = [];
+  for (const [i, side] of [[0, -1], [1, 1]]) {
+    const leg = legs.find((l) => l.side === side), psi = (c + (leg.near ? 0 : 0.5)) % 1;
+    let sw = -A * Math.cos(TAU * (psi - (run ? 0.12 : 0.08)));
+    // a frontal torso seen in 3/4: the near arm swings mostly back (not across the belly), the far one mostly forward
+    if (!front) sw = leg.near ? (sw > 0 ? sw * 0.35 : sw * 1.1) : (sw < 0 ? sw * 0.5 : sw * 1.05);
+    if (front) { arms[i] = [0.06 + sw * 0.12, 0.1 + Math.max(0, -sw) * 0.5]; continue; }
+    const a0 = side * dir * sw, bend = run ? 1.45 : 0.12 + 0.5 * Math.max(0, sw / A);
+    arms[i] = [a0, a0 + side * dir * bend];
+  }
+  const lean = front ? 0 : dir * (run ? 0.13 : 0.045) * w;
+  const tilt = (front ? 0.03 : 0.022) * Math.sin(TAU * c * 2) * w;
+  const sway = front ? Math.sin(TAU * c) * R.hipW * 0.12 * w : 0;
+  return { legs, arms, w, drop: drop * w, lean, tilt, sway, farSide: front ? 0 : dir };
+}
+function drawShoe(ctx, mode, side, x, y, R, S, foot) {
   S = S || { t: 'sneaker', c: '#f3f1ee' };
-  const c = side < 0 && S.left ? S.left : S.c, w = R.legR[1] * 1.45, h = R.legR[1] * 1.05, sx = x + side * 8, sy = y + 6;
-  const path = () => { ctx.beginPath(); ctx.moveTo(sx - w, sy + h * 0.55); ctx.bezierCurveTo(sx - w, sy - h * 0.9, sx + w, sy - h * 0.9, sx + w, sy + h * 0.55); ctx.closePath(); };
-  if (mode === 'clay') clay(ctx, path, c, sx - w, sy - h, w * 2, h * 1.6, { lo: 0.25 }); else ink(ctx, path, c, { lw: 5 });
-  ctx.save(); ctx.fillStyle = S.sole || (S.t === 'boot' ? '#3a2416' : '#d8d2cc'); rr(ctx, sx - w - 2, sy + h * 0.4, w * 2 + 4, h * 0.32, 6); ctx.fill();
-  if (S.t === 'sneaker') { ctx.strokeStyle = S.c2 || '#8a7ab8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(sx - w * 0.7, sy + h * 0.1); ctx.quadraticCurveTo(sx, sy - h * 0.25, sx + w * 0.7, sy + h * 0.1); ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(sx - 8, sy - h * 0.45 + i * 8 + 8); ctx.lineTo(sx + 8, sy - h * 0.45 + i * 8 + 8); ctx.stroke(); } }
+  const fw = foot ? foot.w : 0, dir = foot ? foot.dir : 0;
+  const c = side < 0 && S.left ? S.left : S.c, w = R.legR[1] * 1.45, h = R.legR[1] * 1.05, sx = x + side * 8 * (1 - fw) + dir * w * 0.35 * fw, sy = y + 6;
+  ctx.save();
+  if (fw > 0 && dir) { ctx.translate(x, y); ctx.rotate(foot.pitch * dir); ctx.translate(-x, -y); }
+  // seen from the side the shoe is longer toward the toe
+  const tf = 1 + 0.45 * fw, xa = dir >= 0 ? sx - w : sx - w * tf, xb = dir >= 0 ? sx + w * tf : sx + w;
+  const path = () => { ctx.beginPath(); ctx.moveTo(xa, sy + h * 0.55); ctx.bezierCurveTo(xa, sy - h * 0.9, xb, sy - h * 0.9, xb, sy + h * 0.55); ctx.closePath(); };
+  if (mode === 'clay') clay(ctx, path, c, xa, sy - h, xb - xa, h * 1.6, { lo: 0.25 }); else ink(ctx, path, c, { lw: 5 });
+  ctx.fillStyle = S.sole || (S.t === 'boot' ? '#3a2416' : '#d8d2cc'); rr(ctx, xa - 2, sy + h * 0.4, xb - xa + 4, h * 0.32, 6); ctx.fill();
+  if (S.t === 'sneaker') { const mx = (xa + xb) / 2 + dir * w * 0.12 * fw; ctx.strokeStyle = S.c2 || '#8a7ab8'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(mx - w * 0.7, sy + h * 0.1); ctx.quadraticCurveTo(mx, sy - h * 0.25, mx + w * 0.7, sy + h * 0.1); ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(mx - 8, sy - h * 0.45 + i * 8 + 8); ctx.lineTo(mx + 8, sy - h * 0.45 + i * 8 + 8); ctx.stroke(); } }
   ctx.restore();
 }
 function drawArm(ctx, R, mode, side, A, top, key, handImg, hold, out, xf) {
@@ -319,33 +390,39 @@ export function drawChar(ctx, ch, st) {
   // contact shadow
   ctx.save(); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 170 * s); g.addColorStop(0, 'rgba(20,8,30,0.38)'); g.addColorStop(1, 'rgba(20,8,30,0)'); ctx.fillStyle = g; ctx.scale(1, 0.22); ctx.beginPath(); ctx.arc(0, 0, 170 * s, 0, TAU); ctx.fill(); ctx.restore();
   ctx.scale(s * flip, s * (1 + (st.squash ?? 0)));
+  const WP = st.walk ? walkPose(R, st, s) : null;
   const sitDrop = (st.sit ?? 0) * R.thigh * 0.85;
   const kneel = st.kneel ?? 0;
-  ctx.translate(0, (st.bob ?? 0) + sitDrop + kneel * R.shin * 0.8);
+  ctx.translate(WP ? WP.sway : 0, (st.bob ?? 0) * (WP ? 1 - WP.w : 1) + sitDrop + kneel * R.shin * 0.8);
   // legs (sitting: thighs foreshortened toward camera)
   const legs = st.legs || [[0, 0], [0, 0]];
   const sit = st.sit ?? 0;
   const Lpose = (i) => { const l = legs[i]; return [l[0] + sit * 0.0, l[1], 1 - sit * 0.72 - kneel * 0.5]; };
-  ctx.save(); ctx.translate(0, -sitDrop * 0); // feet stay on ground when sitting
   const out = st.out || {};
   const outfit = ch.outfit || {};
+  if (WP) { // far leg first, then the near one
+    for (const l of [...WP.legs].sort((p, q) => p.near - q.near)) legSegs(ctx, R, mode, l.side, l.hx, l.hy, l.kx, l.ky, l.ax, l.ay, outfit.bottom, outfit.shoes, l.foot);
+    ctx.translate(0, WP.drop);
+  } else for (const i of [0, 1]) { ctx.save(); const lift = st.lift ? st.lift[i] : 0; ctx.translate(0, -lift); drawLeg(ctx, R, mode, i ? 1 : -1, Lpose(i), outfit.bottom, outfit.shoes); ctx.restore(); }
   // lean pivots around hips
-  const lean = st.lean ?? 0;
-  if (!(outfit.top && outfit.top.t === 'robe') || true) for (const i of [0, 1]) { ctx.save(); const lift = st.lift ? st.lift[i] : 0; ctx.translate(0, -lift); drawLeg(ctx, R, mode, i ? 1 : -1, Lpose(i), outfit.bottom, outfit.shoes); ctx.restore(); }
-  ctx.restore();
+  const lean = (st.lean ?? 0) + (WP ? WP.lean : 0);
   ctx.save(); ctx.translate(0, R.hipY); ctx.rotate(lean); ctx.translate(0, -R.hipY);
   const hc = hairColors(ch.hair?.color);
   // back hair (girls)
-  const headXf = () => { ctx.translate(0, R.neckY + (st.headY ?? 0)); ctx.rotate(st.tilt ?? 0); };
-  const hscale = ch.kid ? 1 / 0.6 * 0.6 / 0.78 * 0.78 : 1;
+  const headXf = () => { ctx.translate(0, R.neckY + (st.headY ?? 0)); ctx.rotate((st.tilt ?? 0) + (WP ? WP.tilt : 0)); };
   if (key === 'girl' && ch.hair?.style) { ctx.save(); headXf(); ctx.translate(-M.chin[0], -M.chin[1]); hairBack(ctx, ch.hair.style, hc); ctx.restore(); }
-  drawNeck(ctx, R, mode);
-  drawTorso(ctx, R, outfit.top, mode, R.skin);
-  const arms = st.arms || POSE.stand.arms;
+  let arms = st.arms || POSE.stand.arms;
+  if (WP && !st.keepArms) arms = arms.map((A, i) => [lerp(A[0], WP.arms[i][0], WP.w), lerp(A[1], WP.arms[i][1], WP.w)]);
   const handImg = IMG[`${key}_hand`];
   const xf = (px, py) => { const m = ctx.getTransform(); return [m.a * px + m.c * py + m.e, m.b * px + m.d * py + m.f]; };
+  // while striding, the far arm passes behind the body
+  const farI = WP && WP.farSide && WP.w > 0.5 ? (WP.farSide > 0 ? 1 : 0) : -1;
+  if (farI >= 0) drawArm(ctx, R, mode, farI ? 1 : -1, arms[farI], outfit.top, key, handImg, st.hold ? st.hold[farI ? 'R' : 'L'] : null, out, xf);
+  drawNeck(ctx, R, mode);
+  drawTorso(ctx, R, outfit.top, mode, R.skin);
   const late = [];
   for (const i of [0, 1]) {
+    if (i === farI) continue;
     const side = i ? 1 : -1, A = arms[i];
     const up = Math.cos(A[0]) * R.up + Math.cos(A[1]) * R.lo < -(R.shY - R.neckY) - 40;
     const hold = st.hold ? st.hold[i ? 'R' : 'L'] : null;

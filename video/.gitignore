@@ -5,3 +5,5 @@ renders/
 segments/
 node_modules/
 *.mp4
+review/
+dbg.html

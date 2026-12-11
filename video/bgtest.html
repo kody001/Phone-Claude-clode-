@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><body style="margin:0"><canvas id="cv" width="2400" height="1620"></canvas><script type="module">
+import { loadAssets } from './src/assets.js';
+import { bgCanvas, BG } from './src/bgs.js';
+await loadAssets();
+const q = new URLSearchParams(location.search), one = q.get('one');
+const list = [['kitchen'],['kitchen',{night:1}],['kitchen',{eve:1}],['bathroom'],['livingroom'],['bedroom'],['bedroom',{night:1,dogbed:1}],['hallDoor',{drawings:4}],['schoolExt'],['classroom'],['hallway'],['cafeteria',{table:1}],['street'],['street',{night:1}],['yard',{junk:1}],['garden'],['shed'],['alley'],['shop'],['clinicExt'],['clinic'],['wildlife'],['wildlife',{pool:1,rescue:1}],['park',{fountain:1}],['park',{eve:1}],['lake'],['studio',{audience:1}],['festival'],['stage',{audience:1}],['riverwalk',{cracks:1}],['embank',{crack:0}],['tunnelExt'],['tunnel',{hatch:1}],['aftermath'],['sunset'],['globe']];
+const cv = document.getElementById('cv'), x = cv.getContext('2d');
+const t0 = performance.now();
+if (one) { const [id, o] = list[+one]; cv.width = 1920; cv.height = 1080; const c = bgCanvas(id, o || {}); x.drawImage(c, 0, 0, 1920, 1080); const B = BG[id]; if (B.anim) B.anim(x, 1, o || {}, 1); if (B.front) B.front(x, 1, o || {}); }
+else { const w = 400, h = 225; list.forEach(([id, o], i) => { const c = bgCanvas(id, o || {}); const tc = document.createElement('canvas'); tc.width = 1920; tc.height = 1080; const tx = tc.getContext('2d'); tx.drawImage(c, 0, 0, 1920, 1080); const B = BG[id]; if (B.anim) B.anim(tx, 1, o || {}, 1); if (B.front) B.front(tx, 1, o || {}); x.drawImage(tc, (i % 6) * w, Math.floor(i / 6) * h, w, h); x.fillStyle = '#000'; x.fillRect((i % 6) * w, Math.floor(i / 6) * h, 190, 20); x.fillStyle = '#fff'; x.font = '14px monospace'; x.fillText(i + ' ' + id + (o ? JSON.stringify(o) : ''), (i % 6) * w + 4, Math.floor(i / 6) * h + 15); }); }
+console.log('ms', Math.round(performance.now() - t0));
+window.DONE = true;
+</script></body></html>
