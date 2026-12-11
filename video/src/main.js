@@ -217,7 +217,7 @@ OP.captions = () => CAPS.map((c) => ({ s: c.s, e: c.e, text: c.words.map((w) => 
 OP.cues = () => { const out = []; for (const s of SHOTS) for (const [n, t, v] of s.sfxT) out.push({ n, t: +t.toFixed(3), v }); return out; };
 OP.bgs = () => Object.keys(BG);
 OP.gaze = (t) => { const sh = SHOTS[at(t)], lt = t - sh.t0, st = sh.actors.map((a) => [a, stateOf(a, lt, t, sh)]); applyGaze(sh, lt, st);
-  return { l0: sh.l0, bg: sh.bg, a: st.filter(([a]) => a.spk).map(([a, S]) => ({ k: a.k, x: Math.round(S.x), s: +S.s.toFixed(2), why: S.gzWhy, turn: +(S.turn ?? 0).toFixed(2), talk: !!S.talking })) }; };
+  return { l0: sh.l0, bg: sh.bg, a: st.filter(([a]) => a.spk).map(([a, S]) => ({ k: a.k, x: Math.round(S.x), s: +S.s.toFixed(2), why: S.gzWhy, turn: +(S.turn ?? 0).toFixed(2), pitch: +(S.pitch ?? 0).toFixed(2), talk: !!S.talking })) }; };
 boot();
 // interactive preview: ?t=12.5 or play
 if (!QS.has('capture')) {

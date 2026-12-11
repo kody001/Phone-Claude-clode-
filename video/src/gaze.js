@@ -89,7 +89,7 @@ function target(a, lt, sh) {
   // the partner is out of frame (shot / reverse shot): talk and listen toward their side, not into the lens
   if (!near.length && a.off && inQ(sh, lt)) return offLook(a);
   // 3. walking: eyes on the way ahead
-  for (const [w0, w1, , x0, x1] of a.walks || []) if (lt >= w0 && lt <= w1 && Math.abs(x1 - x0) > 40) { const d = Math.sign(x1 - x0); return { turn: d * 0.6, pitch: 0.12, look: [d * 0.8, 0.15], why: 'walk' }; }
+  for (const [w0, w1, , x0, x1] of a.walks || []) if (lt >= w0 && lt <= w1 && Math.abs(x1 - x0) > 40) { const d = Math.sign(x1 - x0); return { turn: d * 0.6, pitch: 0, look: [d * 0.8, 0], why: 'walk' }; }
   // 4. a sound: the eyes go to where it comes from
   for (const s of sh.snd) if (lt >= s.a && lt <= s.b) {
     const f = s.f;
@@ -110,10 +110,10 @@ function target(a, lt, sh) {
   if (a.off) { if (r < 0.62) return offLook(a); if (r < 0.82) return CAM; }
   // alone: between the room and the camera
   const dir = me[0] < 900 ? 1 : me[0] > 1020 ? -1 : hash(a.seed * 7) < 0.5 ? -1 : 1;
+  // (eye level: the head only goes up or down toward someone or something that is there)
   if (r < 0.3) return CAM;
-  if (r < 0.58) return { turn: dir * 0.7, pitch: 0.05, look: [dir * 0.9, 0.1], why: 'alone' };
-  if (r < 0.8) return { turn: -dir * 0.4, pitch: -0.5, look: [-dir * 0.6, -0.8], why: 'alone' }; // up and away, thinking
-  return { turn: dir * 0.35, pitch: 0.55, look: [dir * 0.5, 0.8], why: 'alone' }; // down, to the side
+  if (r < 0.65) return { turn: dir * 0.7, pitch: 0, look: [dir * 0.9, 0], why: 'alone' };
+  return { turn: -dir * 0.45, pitch: 0, look: [-dir * 0.8, 0], why: 'alone' };
 }
 
 // smoothed: the head follows over ~0.4 s (an S-curve, slightly behind), the eyes lead over ~0.15 s
@@ -128,11 +128,7 @@ export function applyGaze(sh, lt, st) {
     S.face = { ...S.face, look: [lx * f, ly] };
     if (ly > 0.2) S.face.lid = Math.max(S.face.lid ?? 0, (ly - 0.2) * 0.45);
     if (ly < -0.3) S.face.brow = (S.face.brow ?? 0) + (-ly - 0.3) * 0.5;
-    // listening: small nods now and then; talking: the head moves with the voice
-    if (now && now.why === 'spk' && !S.talking) {
-      const per = 2.7, k = Math.floor((lt + a.seed * 2) / per), u = ((lt + a.seed * 2) % per) / 0.5;
-      if (hash(k + a.seed) > 0.4 && u < 1) { const b = Math.sin(Math.PI * u); S.pitch += 0.35 * b; S.headY = (S.headY ?? 0) + 4 * b; S.tilt += 0.02 * b * (S.turn >= 0 ? 1 : -1); }
-    }
-    if (S.talking) { const e = S.talking; S.tilt += Math.sin(S.t * 3.7 + a.seed) * 0.035 * e; S.pitch += Math.sin(S.t * 2.9 + a.seed * 2) * 0.12 * e; S.headY = (S.headY ?? 0) + e * 4; S.face.brow = (S.face.brow ?? 0) + clamp(e - 0.45, 0, 0.4) * 0.6; }
+    // talking: a little side-to-side life in the head and brows with the voice (no up-and-down bobbing)
+    if (S.talking) { const e = S.talking; S.tilt += Math.sin(S.t * 3.7 + a.seed) * 0.03 * e; S.face.brow = (S.face.brow ?? 0) + clamp(e - 0.45, 0, 0.4) * 0.6; }
   }
 }
