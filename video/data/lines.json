@@ -1,0 +1,3818 @@
+[
+{
+"i": 0,
+"text": "What If You Could Understand Every Animal\u2019s Language?",
+"s": 0,
+"e": 0.393
+},
+{
+"i": 1,
+"text": "You stand in the kitchen, eating cereal straight from the box.",
+"s": 0.0,
+"e": 3.1
+},
+{
+"i": 2,
+"text": "Your dog, Biscuit, sits beside the fridge.",
+"s": 3.96,
+"e": 6.3
+},
+{
+"i": 3,
+"text": "He looks at you.",
+"s": 7.04,
+"e": 7.86
+},
+{
+"i": 4,
+"text": "Then he speaks.",
+"s": 8.32,
+"e": 8.92
+},
+{
+"i": 5,
+"text": "\u201cYour mother knows about the broken vase.\u201d",
+"s": 9.82,
+"e": 11.56
+},
+{
+"i": 6,
+"text": "You stop chewing.",
+"s": 12.12,
+"e": 12.86
+},
+{
+"i": 7,
+"text": "Biscuit continues.",
+"s": 13.98,
+"e": 14.74
+},
+{
+"i": 8,
+"text": "\u201cAlso, your socks smell like a dead rat.\u201d",
+"s": 15.78,
+"e": 17.74
+},
+{
+"i": 9,
+"text": "You slowly lower the cereal box.",
+"s": 18.52,
+"e": 20.2
+},
+{
+"i": 10,
+"text": "\u201cWhat?\u201d",
+"s": 21.0,
+"e": 21.22
+},
+{
+"i": 11,
+"text": "The dog tilts his head.",
+"s": 21.96,
+"e": 23.14
+},
+{
+"i": 12,
+"text": "\u201cDon\u2019t act surprised. I\u2019ve been trying to tell you for weeks.\u201d",
+"s": 24.0,
+"e": 26.88
+},
+{
+"i": 13,
+"text": "You stare at him.",
+"s": 27.8,
+"e": 29.04
+},
+{
+"i": 14,
+"text": "He stares back.",
+"s": 29.74,
+"e": 30.48
+},
+{
+"i": 15,
+"text": "Then he asks something worse.",
+"s": 31.4,
+"e": 32.84
+},
+{
+"i": 16,
+"text": "\u201cCan I have your chicken?\u201d",
+"s": 33.9,
+"e": 34.66
+},
+{
+"i": 17,
+"text": "You scream.",
+"s": 35.4,
+"e": 36.06
+},
+{
+"i": 18,
+"text": "Nobody taught you how animals communicate.",
+"s": 37.16,
+"e": 39.02
+},
+{
+"i": 19,
+"text": "Nobody prepared you for what happens next.",
+"s": 39.88,
+"e": 41.9
+},
+{
+"i": 20,
+"text": "But somehow, you can understand EVERY animal on Earth.",
+"s": 43.16,
+"e": 45.74
+},
+{
+"i": 21,
+"text": "And they have a LOT to say.",
+"s": 46.44,
+"e": 47.7
+},
+{
+"i": 22,
+"text": "The first week, life becomes ridiculously easy.",
+"s": 48.24,
+"e": 50.88
+},
+{
+"i": 23,
+"text": "You wake up on Monday morning.",
+"s": 51.62,
+"e": 52.86
+},
+{
+"i": 24,
+"text": "Biscuit follows you into the bathroom.",
+"s": 53.62,
+"e": 55.04
+},
+{
+"i": 25,
+"text": "\u201cYour mother is making eggs.\u201d",
+"s": 55.04,
+"e": 57.3
+},
+{
+"i": 26,
+"text": "You look at him.",
+"s": 58.14,
+"e": 58.76
+},
+{
+"i": 27,
+"text": "\u201cHow do you know?\u201d",
+"s": 59.38,
+"e": 59.96
+},
+{
+"i": 28,
+"text": "\u201cKitchen window. I have eyes.\u201d",
+"s": 60.88,
+"e": 62.52
+},
+{
+"i": 29,
+"text": "Fair enough.",
+"s": 63.26,
+"e": 63.66
+},
+{
+"i": 30,
+"text": "You walk downstairs.",
+"s": 64.36,
+"e": 65.14
+},
+{
+"i": 31,
+"text": "Your mother, Grace, stands beside the stove.",
+"s": 66.08,
+"e": 68.72
+},
+{
+"i": 32,
+"text": "She has already packed your lunch.",
+"s": 69.58,
+"e": 71.0
+},
+{
+"i": 33,
+"text": "Biscuit follows you.",
+"s": 71.84,
+"e": 72.82
+},
+{
+"i": 34,
+"text": "\u201cTell her to add chicken.\u201d",
+"s": 73.42,
+"e": 74.38
+},
+{
+"i": 35,
+"text": "You ignore him.",
+"s": 75.1,
+"e": 75.82
+},
+{
+"i": 36,
+"text": "\u201cTell her I said please.\u201d",
+"s": 76.36,
+"e": 77.56
+},
+{
+"i": 37,
+"text": "You ignore him harder.",
+"s": 78.34,
+"e": 79.26
+},
+{
+"i": 38,
+"text": "He sighs.",
+"s": 80.12,
+"e": 80.52
+},
+{
+"i": 39,
+"text": "\u201cHumans are terrible negotiators.\u201d",
+"s": 80.52,
+"e": 83.68
+},
+{
+"i": 40,
+"text": "At Ifventure High School, things get even better.",
+"s": 83.68,
+"e": 87.4
+},
+{
+"i": 41,
+"text": "Your history teacher, Mr. Peterson, asks a question.",
+"s": 87.4,
+"e": 91.0
+},
+{
+"i": 42,
+"text": "Nobody raises their hand.",
+"s": 91.0,
+"e": 93.1
+},
+{
+"i": 43,
+"text": "Then a pigeon lands outside the classroom.",
+"s": 93.1,
+"e": 95.64
+},
+{
+"i": 44,
+"text": "Its name is Gerald.",
+"s": 95.64,
+"e": 97.68
+},
+{
+"i": 45,
+"text": "Gerald has apparently been watching the school windows.",
+"s": 97.68,
+"e": 101.16
+},
+{
+"i": 46,
+"text": "\u201cNapoleon lost because he underestimated winter.\u201d",
+"s": 101.16,
+"e": 104.56
+},
+{
+"i": 47,
+"text": "You blink.",
+"s": 104.56,
+"e": 105.82
+},
+{
+"i": 48,
+"text": "The pigeon continues.",
+"s": 105.82,
+"e": 107.44
+},
+{
+"i": 49,
+"text": "\u201cAlso, your teacher has spinach in his teeth.\u201d",
+"s": 107.44,
+"e": 110.78
+},
+{
+"i": 50,
+"text": "You raise your hand.",
+"s": 111.98,
+"e": 112.8
+},
+{
+"i": 51,
+"text": "You answer the question perfectly.",
+"s": 113.6,
+"e": 115.22
+},
+{
+"i": 52,
+"text": "Mr. Peterson looks impressed.",
+"s": 116.12,
+"e": 117.5
+},
+{
+"i": 53,
+"text": "You get full marks.",
+"s": 118.36,
+"e": 119.28
+},
+{
+"i": 54,
+"text": "Gerald receives half your sandwich.",
+"s": 120.32,
+"e": 121.86
+},
+{
+"i": 55,
+"text": "It\u2019s a fair business arrangement.",
+"s": 122.66,
+"e": 124.06
+},
+{
+"i": 56,
+"text": "By Wednesday, you discover something useful.",
+"s": 124.86,
+"e": 127.2
+},
+{
+"i": 57,
+"text": "Your neighbor, Derek Collins, hates you.",
+"s": 127.98,
+"e": 130.46
+},
+{
+"i": 58,
+"text": "He is the kind of person who complains about everything.",
+"s": 131.1,
+"e": 133.68
+},
+{
+"i": 59,
+"text": "Your basketball is too loud.",
+"s": 134.48,
+"e": 136.04
+},
+{
+"i": 60,
+"text": "Your music is too loud.",
+"s": 136.64,
+"e": 138.12
+},
+{
+"i": 61,
+"text": "Your existence is apparently too loud.",
+"s": 138.12,
+"e": 141.1
+},
+{
+"i": 62,
+"text": "But his cat, Princess, has other information.",
+"s": 141.68,
+"e": 144.7
+},
+{
+"i": 63,
+"text": "\u201cHe hides money inside the garden shed.\u201d",
+"s": 145.5,
+"e": 147.82
+},
+{
+"i": 64,
+"text": "You pause.",
+"s": 148.5,
+"e": 149.02
+},
+{
+"i": 65,
+"text": "\u201cWhy are you telling me?\u201d",
+"s": 149.86,
+"e": 150.78
+},
+{
+"i": 66,
+"text": "\u201cBecause he calls me fat.\u201d",
+"s": 151.28,
+"e": 152.44
+},
+{
+"i": 67,
+"text": "Interesting.",
+"s": 153.44,
+"e": 154.08
+},
+{
+"i": 68,
+"text": "You discover Derek has been secretly using your garden.",
+"s": 154.94,
+"e": 157.92
+},
+{
+"i": 69,
+"text": "He has been dumping old furniture there.",
+"s": 158.58,
+"e": 160.36
+},
+{
+"i": 70,
+"text": "You show your mother the evidence.",
+"s": 161.06,
+"e": 162.48
+},
+{
+"i": 71,
+"text": "Derek receives a very unpleasant visit.",
+"s": 162.48,
+"e": 165.46
+},
+{
+"i": 72,
+"text": "And you finally get your apology.",
+"s": 165.46,
+"e": 167.7
+},
+{
+"i": 73,
+"text": "Princess receives tuna.",
+"s": 168.76,
+"e": 169.68
+},
+{
+"i": 74,
+"text": "Everybody wins.",
+"s": 170.52,
+"e": 171.2
+},
+{
+"i": 75,
+"text": "Except Derek.",
+"s": 171.2,
+"e": 172.72
+},
+{
+"i": 76,
+"text": "On Thursday, you visit the Ifventure Park.",
+"s": 173.52,
+"e": 176.08
+},
+{
+"i": 77,
+"text": "You sit beneath a tree.",
+"s": 176.7,
+"e": 177.88
+},
+{
+"i": 78,
+"text": "A squirrel approaches.",
+"s": 178.54,
+"e": 179.54
+},
+{
+"i": 79,
+"text": "His name is Peanut.",
+"s": 180.34,
+"e": 181.24
+},
+{
+"i": 80,
+"text": "He looks directly at you.",
+"s": 182.08,
+"e": 183.64
+},
+{
+"i": 81,
+"text": "\u201cThere\u2019s a wallet under that bench.\u201d",
+"s": 184.12,
+"e": 185.54
+},
+{
+"i": 82,
+"text": "You look down.",
+"s": 186.36,
+"e": 187.04
+},
+{
+"i": 83,
+"text": "There it is.",
+"s": 187.04,
+"e": 188.34
+},
+{
+"i": 84,
+"text": "You pick it up.",
+"s": 188.88,
+"e": 189.46
+},
+{
+"i": 85,
+"text": "It contains money, cards, and an identification document.",
+"s": 190.08,
+"e": 193.4
+},
+{
+"i": 86,
+"text": "You find the owner.",
+"s": 194.1,
+"e": 194.94
+},
+{
+"i": 87,
+"text": "A woman named Helen.",
+"s": 195.94,
+"e": 196.78
+},
+{
+"i": 88,
+"text": "She nearly cries when you return it.",
+"s": 197.32,
+"e": 199.2
+},
+{
+"i": 89,
+"text": "Peanut watches from the tree.",
+"s": 199.76,
+"e": 201.02
+},
+{
+"i": 90,
+"text": "\u201cYou\u2019re welcome.\u201d",
+"s": 201.84,
+"e": 202.24
+},
+{
+"i": 91,
+"text": "You look up.",
+"s": 202.9,
+"e": 203.52
+},
+{
+"i": 92,
+"text": "\u201cDid you steal it?\u201d",
+"s": 204.08,
+"e": 204.86
+},
+{
+"i": 93,
+"text": "He looks offended.",
+"s": 205.34,
+"e": 206.18
+},
+{
+"i": 94,
+"text": "\u201cI found it.\u201d",
+"s": 206.78,
+"e": 207.6
+},
+{
+"i": 95,
+"text": "You decide not to investigate.",
+"s": 208.46,
+"e": 209.98
+},
+{
+"i": 96,
+"text": "By the second week, your grades improve.",
+"s": 210.64,
+"e": 212.64
+},
+{
+"i": 97,
+"text": "Your classmates start calling you the animal genius.",
+"s": 212.64,
+"e": 216.08
+},
+{
+"i": 98,
+"text": "You can ask birds about weather changes.",
+"s": 217.04,
+"e": 218.7
+},
+{
+"i": 99,
+"text": "You can ask dogs where missing things are.",
+"s": 219.48,
+"e": 221.5
+},
+{
+"i": 100,
+"text": "You can even ask ants where people dropped food.",
+"s": 222.56,
+"e": 224.62
+},
+{
+"i": 101,
+"text": "And ants are VERY good at finding food.",
+"s": 225.36,
+"e": 227.72
+},
+{
+"i": 102,
+"text": "They use chemical trails to guide other ants toward food sources.",
+"s": 228.36,
+"e": 231.32
+},
+{
+"i": 103,
+"text": "You watch a line of them cross your kitchen floor.",
+"s": 232.16,
+"e": 234.14
+},
+{
+"i": 104,
+"text": "One ant stops.",
+"s": 235.2,
+"e": 235.96
+},
+{
+"i": 105,
+"text": "\u201cYour biscuit crumbs are excellent.\u201d",
+"s": 236.8,
+"e": 238.48
+},
+{
+"i": 106,
+"text": "You have never felt so respected.",
+"s": 239.34,
+"e": 240.98
+},
+{
+"i": 107,
+"text": "Then you discover something even better.",
+"s": 241.82,
+"e": 243.4
+},
+{
+"i": 108,
+"text": "Bees can communicate food locations through movements called waggle dances.",
+"s": 244.32,
+"e": 248.14
+},
+{
+"i": 109,
+"text": "You watch one perform its little dance.",
+"s": 249.14,
+"e": 251.24
+},
+{
+"i": 110,
+"text": "You understand exactly where the flowers are.",
+"s": 252.02,
+"e": 254.24
+},
+{
+"i": 111,
+"text": "You tell your mother.",
+"s": 254.88,
+"e": 255.68
+},
+{
+"i": 112,
+"text": "She looks at you.",
+"s": 256.32,
+"e": 257.14
+},
+{
+"i": 113,
+"text": "You tell her about the bees.",
+"s": 257.68,
+"e": 259.02
+},
+{
+"i": 114,
+"text": "She looks at you harder.",
+"s": 259.84,
+"e": 260.8
+},
+{
+"i": 115,
+"text": "Then she quietly takes your temperature.",
+"s": 261.98,
+"e": 263.8
+},
+{
+"i": 116,
+"text": "By the end of the month, you have a routine.",
+"s": 264.5,
+"e": 266.52
+},
+{
+"i": 117,
+"text": "Dogs tell you which neighbors are friendly.",
+"s": 267.62,
+"e": 269.16
+},
+{
+"i": 118,
+"text": "Cats tell you which neighbors are annoying.",
+"s": 270.12,
+"e": 271.74
+},
+{
+"i": 119,
+"text": "Birds tell you where the best snacks are.",
+"s": 272.7,
+"e": 274.54
+},
+{
+"i": 120,
+"text": "Squirrels tell you where people hide things.",
+"s": 275.72,
+"e": 277.52
+},
+{
+"i": 121,
+"text": "And chickens mostly complain about their living conditions.",
+"s": 278.2,
+"e": 280.66
+},
+{
+"i": 122,
+"text": "Your mother has one saying.",
+"s": 281.6,
+"e": 282.78
+},
+{
+"i": 123,
+"text": "She repeats it whenever you get too excited.",
+"s": 283.48,
+"e": 285.36
+},
+{
+"i": 124,
+"text": "\u201cSmall things still count, Cody.\u201d",
+"s": 286.08,
+"e": 287.5
+},
+{
+"i": 125,
+"text": "You usually roll your eyes.",
+"s": 288.48,
+"e": 289.86
+},
+{
+"i": 126,
+"text": "But you remember it.",
+"s": 290.52,
+"e": 291.36
+},
+{
+"i": 127,
+"text": "Your little sister, Lily, loves your new ability.",
+"s": 291.96,
+"e": 294.28
+},
+{
+"i": 128,
+"text": "She is nine.",
+"s": 295.0,
+"e": 295.64
+},
+{
+"i": 129,
+"text": "She has a habit of naming every animal.",
+"s": 296.28,
+"e": 298.24
+},
+{
+"i": 130,
+"text": "Even mosquitoes.",
+"s": 299.0,
+"e": 299.64
+},
+{
+"i": 131,
+"text": "Especially mosquitoes.",
+"s": 300.62,
+"e": 301.34
+},
+{
+"i": 132,
+"text": "She asks you to translate whenever she sees something moving.",
+"s": 302.72,
+"e": 305.58
+},
+{
+"i": 133,
+"text": "One afternoon, she points at a butterfly.",
+"s": 306.34,
+"e": 308.26
+},
+{
+"i": 134,
+"text": "\u201cWhat is it saying?\u201d",
+"s": 309.06,
+"e": 309.78
+},
+{
+"i": 135,
+"text": "You listen.",
+"s": 310.44,
+"e": 311.0
+},
+{
+"i": 136,
+"text": "\u201cIt\u2019s asking why you\u2019re wearing two different shoes.\u201d",
+"s": 311.68,
+"e": 313.88
+},
+{
+"i": 137,
+"text": "Lily looks down.",
+"s": 315.34,
+"e": 315.96
+},
+{
+"i": 138,
+"text": "She has been wearing different shoes all morning.",
+"s": 316.46,
+"e": 318.54
+},
+{
+"i": 139,
+"text": "She immediately blames you.",
+"s": 319.18,
+"e": 320.38
+},
+{
+"i": 140,
+"text": "You are beginning to think animals are dangerous.",
+"s": 321.0,
+"e": 323.2
+},
+{
+"i": 141,
+"text": "Then word gets out.",
+"s": 323.96,
+"e": 325.36
+},
+{
+"i": 142,
+"text": "At first, it\u2019s one video.",
+"s": 326.0,
+"e": 327.64
+},
+{
+"i": 143,
+"text": "Someone records you arguing with a stray cat.",
+"s": 328.72,
+"e": 331.08
+},
+{
+"i": 144,
+"text": "The cat is sitting on a rubbish bin.",
+"s": 331.72,
+"e": 333.5
+},
+{
+"i": 145,
+"text": "You tell it to stop insulting your haircut.",
+"s": 334.26,
+"e": 336.3
+},
+{
+"i": 146,
+"text": "The video gets 48,000 views overnight.",
+"s": 337.08,
+"e": 339.66
+},
+{
+"i": 147,
+"text": "By Friday, it reaches 600,000.",
+"s": 340.38,
+"e": 343.908
+},
+{
+"i": 148,
+"text": "Someone uploads another video.",
+"s": 344.12,
+"e": 345.5
+},
+{
+"i": 149,
+"text": "This time, you interview a parrot.",
+"s": 346.18,
+"e": 347.74
+},
+{
+"i": 150,
+"text": "The parrot reveals that its owner snores like a broken generator.",
+"s": 348.38,
+"e": 351.44
+},
+{
+"i": 151,
+"text": "That video reaches 2.4 million views.",
+"s": 352.18,
+"e": 354.64
+},
+{
+"i": 152,
+"text": "Your nickname becomes Animal Boy.",
+"s": 355.4,
+"e": 357.02
+},
+{
+"i": 153,
+"text": "You hate it.",
+"s": 358.12,
+"e": 358.88
+},
+{
+"i": 154,
+"text": "Biscuit loves it.",
+"s": 359.62,
+"e": 360.44
+},
+{
+"i": 155,
+"text": "\u201cTell them I\u2019m your manager.\u201d",
+"s": 360.84,
+"e": 361.9
+},
+{
+"i": 156,
+"text": "You refuse.",
+"s": 362.7,
+"e": 363.32
+},
+{
+"i": 157,
+"text": "Your mother starts receiving calls.",
+"s": 364.18,
+"e": 365.8
+},
+{
+"i": 158,
+"text": "A television station wants an interview.",
+"s": 366.46,
+"e": 368.32
+},
+{
+"i": 159,
+"text": "A radio host wants you live.",
+"s": 369.12,
+"e": 370.56
+},
+{
+"i": 160,
+"text": "A company offers you $5,000 for one appearance.",
+"s": 371.9,
+"e": 374.88
+},
+{
+"i": 161,
+"text": "Your father, Marcus, nearly drops his phone.",
+"s": 375.68,
+"e": 378.32
+},
+{
+"i": 162,
+"text": "He works long hours.",
+"s": 378.98,
+"e": 380.04
+},
+{
+"i": 163,
+"text": "He has spent years trying to keep everything together.",
+"s": 380.76,
+"e": 383.14
+},
+{
+"i": 164,
+"text": "That money changes things.",
+"s": 383.82,
+"e": 385.08
+},
+{
+"i": 165,
+"text": "Your family replaces the old refrigerator.",
+"s": 385.98,
+"e": 387.88
+},
+{
+"i": 166,
+"text": "Your mother finally repairs her car.",
+"s": 388.68,
+"e": 390.42
+},
+{
+"i": 167,
+"text": "Lily gets the bicycle she has wanted.",
+"s": 391.36,
+"e": 393.06
+},
+{
+"i": 168,
+"text": "You even buy Biscuit a new bed.",
+"s": 393.78,
+"e": 395.36
+},
+{
+"i": 169,
+"text": "He refuses to sleep in it.",
+"s": 396.08,
+"e": 397.54
+},
+{
+"i": 170,
+"text": "He prefers your dirty laundry.",
+"s": 398.16,
+"e": 399.54
+},
+{
+"i": 171,
+"text": "By the next month, the offers become ridiculous.",
+"s": 400.58,
+"e": 403.14
+},
+{
+"i": 172,
+"text": "A wildlife company offers $25,000.",
+"s": 403.98,
+"e": 407.28
+},
+{
+"i": 173,
+"text": "A documentary producer offers $80,000.",
+"s": 407.48,
+"e": 410.978
+},
+{
+"i": 174,
+"text": "A television network offers $250,000.",
+"s": 411.16,
+"e": 414.858
+},
+{
+"i": 175,
+"text": "Your father reads the contract three times.",
+"s": 415.1,
+"e": 417.48
+},
+{
+"i": 176,
+"text": "Your mother reads it four times.",
+"s": 418.6,
+"e": 419.88
+},
+{
+"i": 177,
+"text": "You appear on television.",
+"s": 420.76,
+"e": 421.64
+},
+{
+"i": 178,
+"text": "The host places a parrot beside you.",
+"s": 422.44,
+"e": 424.22
+},
+{
+"i": 179,
+"text": "Its name is Captain.",
+"s": 424.84,
+"e": 425.7
+},
+{
+"i": 180,
+"text": "Captain looks at the cameras.",
+"s": 426.42,
+"e": 427.64
+},
+{
+"i": 181,
+"text": "\u201cThese people are very loud.\u201d",
+"s": 428.42,
+"e": 429.74
+},
+{
+"i": 182,
+"text": "The audience laughs.",
+"s": 430.56,
+"e": 431.34
+},
+{
+"i": 183,
+"text": "The host asks you whether animals have secrets.",
+"s": 432.34,
+"e": 434.8
+},
+{
+"i": 184,
+"text": "You nod.",
+"s": 435.58,
+"e": 436.12
+},
+{
+"i": 185,
+"text": "Captain interrupts.",
+"s": 437.16,
+"e": 437.56
+},
+{
+"i": 186,
+"text": "\u201cYour producer has a sandwich in his pocket.\u201d",
+"s": 438.4,
+"e": 440.42
+},
+{
+"i": 187,
+"text": "The audience loses it.",
+"s": 441.2,
+"e": 442.4
+},
+{
+"i": 188,
+"text": "Your clip reaches 12 million views.",
+"s": 443.0,
+"e": 444.94
+},
+{
+"i": 189,
+"text": "Then 30 million.",
+"s": 444.94,
+"e": 446.8
+},
+{
+"i": 190,
+"text": "Then 51 million.",
+"s": 447.74,
+"e": 448.72
+},
+{
+"i": 191,
+"text": "You become the most famous teenager in the country.",
+"s": 449.46,
+"e": 451.7
+},
+{
+"i": 192,
+"text": "You get invited to the Ifventure Wildlife Center.",
+"s": 452.44,
+"e": 454.66
+},
+{
+"i": 193,
+"text": "You meet elephants, dolphins, monkeys, and wolves.",
+"s": 455.46,
+"e": 458.52
+},
+{
+"i": 194,
+"text": "For the first time, you understand how much animals know.",
+"s": 459.64,
+"e": 463.08
+},
+{
+"i": 195,
+"text": "Elephants communicate using low-frequency sounds.",
+"s": 464.04,
+"e": 466.58
+},
+{
+"i": 196,
+"text": "Some of these sounds travel over long distances.",
+"s": 467.4,
+"e": 469.68
+},
+{
+"i": 197,
+"text": "Dolphins also use individual signature whistles.",
+"s": 470.88,
+"e": 473.5
+},
+{
+"i": 198,
+"text": "One dolphin can identify another through its distinctive whistle.",
+"s": 474.2,
+"e": 477.78
+},
+{
+"i": 199,
+"text": "You stand beside a dolphin named Blue.",
+"s": 478.62,
+"e": 480.72
+},
+{
+"i": 200,
+"text": "He looks at you.",
+"s": 481.46,
+"e": 482.34
+},
+{
+"i": 201,
+"text": "\u201cYour shoes are ugly.\u201d",
+"s": 483.02,
+"e": 484.08
+},
+{
+"i": 202,
+"text": "You look down.",
+"s": 484.78,
+"e": 485.5
+},
+{
+"i": 203,
+"text": "They\u2019re expensive shoes.",
+"s": 486.36,
+"e": 487.42
+},
+{
+"i": 204,
+"text": "You begin to understand that money cannot buy respect.",
+"s": 488.6,
+"e": 491.38
+},
+{
+"i": 205,
+"text": "For a while, everything feels perfect.",
+"s": 492.2,
+"e": 494.02
+},
+{
+"i": 206,
+"text": "Then something changes.",
+"s": 494.94,
+"e": 496.12
+},
+{
+"i": 207,
+"text": "It starts with a headache.",
+"s": 496.98,
+"e": 498.04
+},
+{
+"i": 208,
+"text": "You wake up at 3:12 in the morning.",
+"s": 498.78,
+"e": 500.46
+},
+{
+"i": 209,
+"text": "A dog is barking outside.",
+"s": 501.12,
+"e": 502.5
+},
+{
+"i": 210,
+"text": "You hear every word.",
+"s": 503.38,
+"e": 504.78
+},
+{
+"i": 211,
+"text": "\u201cSomeone is walking near the gate.\u201d",
+"s": 505.54,
+"e": 506.96
+},
+{
+"i": 212,
+"text": "You turn over.",
+"s": 507.58,
+"e": 508.34
+},
+{
+"i": 213,
+"text": "Then another voice comes.",
+"s": 509.02,
+"e": 510.1
+},
+{
+"i": 214,
+"text": "A pigeon.",
+"s": 510.82,
+"e": 511.24
+},
+{
+"i": 215,
+"text": "\u201cThere\u2019s a cat on the roof.\u201d",
+"s": 512.08,
+"e": 513.14
+},
+{
+"i": 216,
+"text": "Then a rat.",
+"s": 513.96,
+"e": 514.46
+},
+{
+"i": 217,
+"text": "\u201cThere\u2019s food in the kitchen.\u201d",
+"s": 515.66,
+"e": 516.7
+},
+{
+"i": 218,
+"text": "Then three cockroaches.",
+"s": 517.5,
+"e": 518.72
+},
+{
+"i": 219,
+"text": "\u201cHe\u2019s awake.\u201d",
+"s": 519.54,
+"e": 520.08
+},
+{
+"i": 220,
+"text": "You sit up.",
+"s": 520.86,
+"e": 521.54
+},
+{
+"i": 221,
+"text": "You cover your ears.",
+"s": 522.08,
+"e": 522.98
+},
+{
+"i": 222,
+"text": "But covering your ears does nothing.",
+"s": 523.7,
+"e": 525.34
+},
+{
+"i": 223,
+"text": "The voices are inside your understanding now.",
+"s": 526.24,
+"e": 528.5
+},
+{
+"i": 224,
+"text": "You hear the entire neighborhood.",
+"s": 529.18,
+"e": 530.66
+},
+{
+"i": 225,
+"text": "Every bird.",
+"s": 530.66,
+"e": 531.98
+},
+{
+"i": 226,
+"text": "Every dog.",
+"s": 532.62,
+"e": 533.38
+},
+{
+"i": 227,
+"text": "Every insect.",
+"s": 534.02,
+"e": 534.74
+},
+{
+"i": 228,
+"text": "Every animal.",
+"s": 535.4,
+"e": 536.1
+},
+{
+"i": 229,
+"text": "And they never stop talking.",
+"s": 536.76,
+"e": 537.98
+},
+{
+"i": 230,
+"text": "You go downstairs.",
+"s": 538.72,
+"e": 539.42
+},
+{
+"i": 231,
+"text": "Biscuit follows.",
+"s": 540.34,
+"e": 540.96
+},
+{
+"i": 232,
+"text": "\u201cYou\u2019re awake early.\u201d",
+"s": 542.2,
+"e": 543.12
+},
+{
+"i": 233,
+"text": "You say nothing.",
+"s": 543.68,
+"e": 544.5
+},
+{
+"i": 234,
+"text": "He continues.",
+"s": 545.02,
+"e": 545.58
+},
+{
+"i": 235,
+"text": "\u201cActually, I need to discuss something.\u201d",
+"s": 546.54,
+"e": 548.54
+},
+{
+"i": 236,
+"text": "You close your eyes.",
+"s": 549.24,
+"e": 550.02
+},
+{
+"i": 237,
+"text": "\u201cNot now.\u201d",
+"s": 550.66,
+"e": 551.2
+},
+{
+"i": 238,
+"text": "\u201cYour food portions are unacceptable.\u201d",
+"s": 551.88,
+"e": 553.34
+},
+{
+"i": 239,
+"text": "You walk away.",
+"s": 554.4,
+"e": 555.16
+},
+{
+"i": 240,
+"text": "For the first time, you wish he would stop speaking.",
+"s": 555.88,
+"e": 558.58
+},
+{
+"i": 241,
+"text": "The next morning, things get worse.",
+"s": 559.24,
+"e": 560.92
+},
+{
+"i": 242,
+"text": "You walk into Ifventure High School.",
+"s": 561.88,
+"e": 563.46
+},
+{
+"i": 243,
+"text": "Every animal has something to say.",
+"s": 564.32,
+"e": 565.96
+},
+{
+"i": 244,
+"text": "A fly complains about the classroom lights.",
+"s": 566.72,
+"e": 568.62
+},
+{
+"i": 245,
+"text": "A spider complains about the cleaning staff.",
+"s": 569.8,
+"e": 572.1
+},
+{
+"i": 246,
+"text": "A mouse complains about the principal.",
+"s": 572.84,
+"e": 574.66
+},
+{
+"i": 247,
+"text": "A hamster in someone\u2019s backpack requests legal representation.",
+"s": 575.42,
+"e": 578.72
+},
+{
+"i": 248,
+"text": "You try to concentrate.",
+"s": 579.56,
+"e": 580.64
+},
+{
+"i": 249,
+"text": "But the voices keep coming.",
+"s": 581.16,
+"e": 582.6
+},
+{
+"i": 250,
+"text": "During lunch, your best friend, Noah, notices.",
+"s": 583.26,
+"e": 586.46
+},
+{
+"i": 251,
+"text": "He is usually cheerful.",
+"s": 587.24,
+"e": 588.3
+},
+{
+"i": 252,
+"text": "Today, he watches you push food around.",
+"s": 589.02,
+"e": 591.14
+},
+{
+"i": 253,
+"text": "\u201cAre you okay?\u201d",
+"s": 591.88,
+"e": 592.44
+},
+{
+"i": 254,
+"text": "You nod.",
+"s": 593.0,
+"e": 593.52
+},
+{
+"i": 255,
+"text": "A pigeon lands beside your table.",
+"s": 594.1,
+"e": 595.76
+},
+{
+"i": 256,
+"text": "\u201cYour friend is hiding something.\u201d",
+"s": 596.68,
+"e": 598.32
+},
+{
+"i": 257,
+"text": "You look at Noah.",
+"s": 598.94,
+"e": 599.7
+},
+{
+"i": 258,
+"text": "\u201cWhat?\u201d",
+"s": 600.3,
+"e": 600.66
+},
+{
+"i": 259,
+"text": "The pigeon points its beak toward him.",
+"s": 601.28,
+"e": 603.12
+},
+{
+"i": 260,
+"text": "\u201cHe\u2019s been telling people about your conversations.\u201d",
+"s": 603.38,
+"e": 605.18
+},
+{
+"i": 261,
+"text": "You stare at Noah.",
+"s": 606.08,
+"e": 606.96
+},
+{
+"i": 262,
+"text": "He puts his fork down.",
+"s": 607.52,
+"e": 608.6
+},
+{
+"i": 263,
+"text": "You ask him about it.",
+"s": 609.56,
+"e": 610.76
+},
+{
+"i": 264,
+"text": "He admits everything.",
+"s": 611.18,
+"e": 612.18
+},
+{
+"i": 265,
+"text": "He has been recording your private animal conversations.",
+"s": 612.18,
+"e": 615.18
+},
+{
+"i": 266,
+"text": "He wants more followers.",
+"s": 616.16,
+"e": 617.2
+},
+{
+"i": 267,
+"text": "You leave before lunch ends.",
+"s": 618.18,
+"e": 619.38
+},
+{
+"i": 268,
+"text": "That afternoon, your mother asks about school.",
+"s": 620.12,
+"e": 622.56
+},
+{
+"i": 269,
+"text": "You don\u2019t answer.",
+"s": 623.8,
+"e": 624.62
+},
+{
+"i": 270,
+"text": "Biscuit sits beside the kitchen door.",
+"s": 625.46,
+"e": 627.14
+},
+{
+"i": 271,
+"text": "\u201cYour mother is worried.\u201d",
+"s": 628.02,
+"e": 629.1
+},
+{
+"i": 272,
+"text": "You already know.",
+"s": 629.66,
+"e": 630.44
+},
+{
+"i": 273,
+"text": "You can hear it in her voice.",
+"s": 631.04,
+"e": 632.28
+},
+{
+"i": 274,
+"text": "You just cannot handle another conversation.",
+"s": 633.0,
+"e": 635.18
+},
+{
+"i": 275,
+"text": "By the end of the week, you stop visiting Ifventure Park.",
+"s": 636.28,
+"e": 639.22
+},
+{
+"i": 276,
+"text": "You stop answering interviews.",
+"s": 639.84,
+"e": 641.26
+},
+{
+"i": 277,
+"text": "You stop picking up calls.",
+"s": 641.26,
+"e": 643.26
+},
+{
+"i": 278,
+"text": "Even Lily starts noticing.",
+"s": 644.26,
+"e": 645.5
+},
+{
+"i": 279,
+"text": "She brings you a small stuffed rabbit.",
+"s": 646.52,
+"e": 648.28
+},
+{
+"i": 280,
+"text": "She places it beside your bed.",
+"s": 649.14,
+"e": 650.64
+},
+{
+"i": 281,
+"text": "\u201cMaybe this one won\u2019t talk.\u201d",
+"s": 651.82,
+"e": 652.96
+},
+{
+"i": 282,
+"text": "You smile.",
+"s": 653.68,
+"e": 654.22
+},
+{
+"i": 283,
+"text": "Then the rabbit falls off the bed.",
+"s": 654.98,
+"e": 656.48
+},
+{
+"i": 284,
+"text": "You hear nothing.",
+"s": 657.1,
+"e": 657.82
+},
+{
+"i": 285,
+"text": "For once, nothing.",
+"s": 658.54,
+"e": 659.56
+},
+{
+"i": 286,
+"text": "You almost laugh.",
+"s": 660.2,
+"e": 661.04
+},
+{
+"i": 287,
+"text": "But the next morning, you discover another problem.",
+"s": 661.7,
+"e": 664.04
+},
+{
+"i": 288,
+"text": "Animals don\u2019t understand personal boundaries.",
+"s": 665.2,
+"e": 667.22
+},
+{
+"i": 289,
+"text": "A squirrel follows you to school.",
+"s": 668.02,
+"e": 669.6
+},
+{
+"i": 290,
+"text": "A crow waits outside your bedroom.",
+"s": 670.26,
+"e": 671.98
+},
+{
+"i": 291,
+"text": "A neighborhood dog begins sleeping outside your gate.",
+"s": 672.52,
+"e": 675.14
+},
+{
+"i": 292,
+"text": "They all want something.",
+"s": 675.84,
+"e": 676.86
+},
+{
+"i": 293,
+"text": "Food.",
+"s": 677.32,
+"e": 677.52
+},
+{
+"i": 294,
+"text": "Help.",
+"s": 678.16,
+"e": 678.42
+},
+{
+"i": 295,
+"text": "Attention.",
+"s": 679.5,
+"e": 679.5
+},
+{
+"i": 296,
+"text": "Protection.",
+"s": 680.14,
+"e": 680.48
+},
+{
+"i": 297,
+"text": "You cannot give everyone everything.",
+"s": 681.24,
+"e": 682.76
+},
+{
+"i": 298,
+"text": "And they don\u2019t understand why.",
+"s": 683.34,
+"e": 684.72
+},
+{
+"i": 299,
+"text": "One afternoon, you visit the Ifventure Animal Clinic.",
+"s": 685.32,
+"e": 688.08
+},
+{
+"i": 300,
+"text": "A small dog is sitting in a cage.",
+"s": 688.88,
+"e": 690.8
+},
+{
+"i": 301,
+"text": "His name is Milo.",
+"s": 691.58,
+"e": 692.38
+},
+{
+"i": 302,
+"text": "He belongs to a family moving away.",
+"s": 693.18,
+"e": 695.1
+},
+{
+"i": 303,
+"text": "They cannot take him.",
+"s": 695.8,
+"e": 696.76
+},
+{
+"i": 304,
+"text": "Milo looks at you.",
+"s": 697.66,
+"e": 698.6
+},
+{
+"i": 305,
+"text": "\u201cPlease tell them I\u2019ll behave.\u201d",
+"s": 698.6,
+"e": 700.6
+},
+{
+"i": 306,
+"text": "You stop walking.",
+"s": 701.52,
+"e": 702.3
+},
+{
+"i": 307,
+"text": "His owner, a woman named Rachel, stands nearby.",
+"s": 703.2,
+"e": 706.24
+},
+{
+"i": 308,
+"text": "You know what you should do.",
+"s": 707.24,
+"e": 708.34
+},
+{
+"i": 309,
+"text": "But you also know you cannot take another animal home.",
+"s": 709.14,
+"e": 711.9
+},
+{
+"i": 310,
+"text": "You already have Biscuit.",
+"s": 712.74,
+"e": 714.0
+},
+{
+"i": 311,
+"text": "You already have too many voices.",
+"s": 714.74,
+"e": 716.32
+},
+{
+"i": 312,
+"text": "You tell Rachel what Milo said.",
+"s": 717.38,
+"e": 718.86
+},
+{
+"i": 313,
+"text": "She kneels beside the cage.",
+"s": 719.56,
+"e": 720.74
+},
+{
+"i": 314,
+"text": "She holds his face.",
+"s": 721.44,
+"e": 722.28
+},
+{
+"i": 315,
+"text": "She starts crying.",
+"s": 723.02,
+"e": 723.82
+},
+{
+"i": 316,
+"text": "And you walk outside.",
+"s": 724.52,
+"e": 725.34
+},
+{
+"i": 317,
+"text": "You sit beside the building.",
+"s": 726.12,
+"e": 727.12
+},
+{
+"i": 318,
+"text": "You stare at your shoes.",
+"s": 727.12,
+"e": 728.86
+},
+{
+"i": 319,
+"text": "For the first time, understanding animals feels like a punishment.",
+"s": 729.9,
+"e": 733.06
+},
+{
+"i": 320,
+"text": "Then comes the worst part.",
+"s": 734.22,
+"e": 735.6
+},
+{
+"i": 321,
+"text": "You discover that animals know things about people.",
+"s": 736.42,
+"e": 738.84
+},
+{
+"i": 322,
+"text": "Things people never tell anyone.",
+"s": 739.64,
+"e": 741.14
+},
+{
+"i": 323,
+"text": "A dog knows when its owner cries at night.",
+"s": 741.96,
+"e": 744.02
+},
+{
+"i": 324,
+"text": "A cat knows which family member gets shouted at.",
+"s": 745.12,
+"e": 747.48
+},
+{
+"i": 325,
+"text": "A parrot remembers every argument in its home.",
+"s": 748.04,
+"e": 750.42
+},
+{
+"i": 326,
+"text": "A horse remembers the person who hurt it.",
+"s": 750.9,
+"e": 753.08
+},
+{
+"i": 327,
+"text": "And now, they tell YOU.",
+"s": 753.62,
+"e": 756.04
+},
+{
+"i": 328,
+"text": "You start hearing stories you cannot forget.",
+"s": 756.06,
+"e": 758.78
+},
+{
+"i": 329,
+"text": "A dog asks you to check on an elderly man.",
+"s": 759.82,
+"e": 762.2
+},
+{
+"i": 330,
+"text": "A crow tells you a little girl has been crying.",
+"s": 762.96,
+"e": 765.0
+},
+{
+"i": 331,
+"text": "A stray cat tells you someone has been sleeping outside.",
+"s": 765.84,
+"e": 768.42
+},
+{
+"i": 332,
+"text": "You try to help.",
+"s": 769.12,
+"e": 769.92
+},
+{
+"i": 333,
+"text": "But every problem leads to another.",
+"s": 770.58,
+"e": 772.2
+},
+{
+"i": 334,
+"text": "Your phone rings constantly.",
+"s": 773.28,
+"e": 774.7
+},
+{
+"i": 335,
+"text": "Your mother starts turning it off.",
+"s": 775.54,
+"e": 777.0
+},
+{
+"i": 336,
+"text": "Your father asks you to take a break.",
+"s": 777.74,
+"e": 779.54
+},
+{
+"i": 337,
+"text": "You snap at him.",
+"s": 780.18,
+"e": 781.1
+},
+{
+"i": 338,
+"text": "You regret it immediately.",
+"s": 781.74,
+"e": 782.8
+},
+{
+"i": 339,
+"text": "But you still cannot stop listening.",
+"s": 783.58,
+"e": 785.3
+},
+{
+"i": 340,
+"text": "One Saturday, you visit Ifventure Park again.",
+"s": 786.5,
+"e": 789.12
+},
+{
+"i": 341,
+"text": "You just want five minutes.",
+"s": 789.72,
+"e": 790.8
+},
+{
+"i": 342,
+"text": "You sit beside the fountain.",
+"s": 791.54,
+"e": 792.7
+},
+{
+"i": 343,
+"text": "A small bird lands near your shoe.",
+"s": 793.36,
+"e": 795.06
+},
+{
+"i": 344,
+"text": "\u201cYour friend Noah is here.\u201d",
+"s": 795.74,
+"e": 796.88
+},
+{
+"i": 345,
+"text": "You turn.",
+"s": 797.46,
+"e": 797.98
+},
+{
+"i": 346,
+"text": "Noah approaches.",
+"s": 798.74,
+"e": 799.38
+},
+{
+"i": 347,
+"text": "He has his phone out.",
+"s": 800.52,
+"e": 801.56
+},
+{
+"i": 348,
+"text": "He wants to apologize.",
+"s": 802.32,
+"e": 803.28
+},
+{
+"i": 349,
+"text": "You tell him to leave.",
+"s": 804.22,
+"e": 805.28
+},
+{
+"i": 350,
+"text": "He starts explaining.",
+"s": 805.92,
+"e": 806.86
+},
+{
+"i": 351,
+"text": "You interrupt him.",
+"s": 807.6,
+"e": 808.56
+},
+{
+"i": 352,
+"text": "Then a squirrel speaks.",
+"s": 809.26,
+"e": 810.2
+},
+{
+"i": 353,
+"text": "\u201cHe\u2019s still recording.\u201d",
+"s": 810.98,
+"e": 811.84
+},
+{
+"i": 354,
+"text": "You look down.",
+"s": 811.84,
+"e": 813.24
+},
+{
+"i": 355,
+"text": "Noah\u2019s phone is pointed at you.",
+"s": 814.38,
+"e": 815.74
+},
+{
+"i": 356,
+"text": "You grab it.",
+"s": 816.28,
+"e": 817.04
+},
+{
+"i": 357,
+"text": "You delete the video.",
+"s": 817.68,
+"e": 818.58
+},
+{
+"i": 358,
+"text": "Then you hear something worse.",
+"s": 819.34,
+"e": 820.46
+},
+{
+"i": 359,
+"text": "The squirrel continues.",
+"s": 821.38,
+"e": 822.38
+},
+{
+"i": 360,
+"text": "\u201cThere\u2019s another one.\u201d",
+"s": 823.32,
+"e": 824.04
+},
+{
+"i": 361,
+"text": "You turn the phone over.",
+"s": 824.74,
+"e": 825.78
+},
+{
+"i": 362,
+"text": "Another recording is running.",
+"s": 826.72,
+"e": 827.88
+},
+{
+"i": 363,
+"text": "You look at Noah.",
+"s": 828.7,
+"e": 829.44
+},
+{
+"i": 364,
+"text": "He reaches for it.",
+"s": 830.06,
+"e": 831.02
+},
+{
+"i": 365,
+"text": "You step back.",
+"s": 831.64,
+"e": 832.42
+},
+{
+"i": 366,
+"text": "You tell him everything.",
+"s": 833.18,
+"e": 834.1
+},
+{
+"i": 367,
+"text": "You tell him how much he has hurt you.",
+"s": 834.9,
+"e": 836.76
+},
+{
+"i": 368,
+"text": "You even reveal something the animals told you.",
+"s": 836.76,
+"e": 840.04
+},
+{
+"i": 369,
+"text": "His father has been secretly selling his gaming equipment.",
+"s": 840.76,
+"e": 843.6
+},
+{
+"i": 370,
+"text": "Noah goes completely still.",
+"s": 844.54,
+"e": 845.66
+},
+{
+"i": 371,
+"text": "You know you should not have said it.",
+"s": 846.46,
+"e": 848.16
+},
+{
+"i": 372,
+"text": "But you already have.",
+"s": 848.46,
+"e": 849.46
+},
+{
+"i": 373,
+"text": "He walks away.",
+"s": 850.12,
+"e": 850.94
+},
+{
+"i": 374,
+"text": "He doesn\u2019t look back.",
+"s": 851.56,
+"e": 852.44
+},
+{
+"i": 375,
+"text": "That evening, Lily finds you in the kitchen.",
+"s": 853.64,
+"e": 855.88
+},
+{
+"i": 376,
+"text": "She is holding a drawing.",
+"s": 856.64,
+"e": 857.68
+},
+{
+"i": 377,
+"text": "It shows you surrounded by animals.",
+"s": 858.32,
+"e": 860.08
+},
+{
+"i": 378,
+"text": "She has drawn herself beside you.",
+"s": 860.84,
+"e": 862.56
+},
+{
+"i": 379,
+"text": "You look at it.",
+"s": 863.08,
+"e": 864.04
+},
+{
+"i": 380,
+"text": "Then you hear a bird outside.",
+"s": 864.5,
+"e": 865.9
+},
+{
+"i": 381,
+"text": "\u201cYour sister wants you to come outside.\u201d",
+"s": 866.88,
+"e": 868.62
+},
+{
+"i": 382,
+"text": "You don\u2019t move.",
+"s": 869.36,
+"e": 870.1
+},
+{
+"i": 383,
+"text": "Lily waits.",
+"s": 871.06,
+"e": 871.44
+},
+{
+"i": 384,
+"text": "You keep staring at the drawing.",
+"s": 872.28,
+"e": 873.74
+},
+{
+"i": 385,
+"text": "She puts it on the table.",
+"s": 874.42,
+"e": 875.52
+},
+{
+"i": 386,
+"text": "Then she leaves.",
+"s": 876.2,
+"e": 876.86
+},
+{
+"i": 387,
+"text": "Your mother enters.",
+"s": 877.68,
+"e": 878.5
+},
+{
+"i": 388,
+"text": "She sees the drawing.",
+"s": 879.58,
+"e": 880.52
+},
+{
+"i": 389,
+"text": "She sees your untouched dinner.",
+"s": 881.26,
+"e": 882.52
+},
+{
+"i": 390,
+"text": "She places a fork beside your plate.",
+"s": 883.24,
+"e": 884.9
+},
+{
+"i": 391,
+"text": "\u201cSmall things still count, Cody.\u201d",
+"s": 885.86,
+"e": 887.06
+},
+{
+"i": 392,
+"text": "You look at her.",
+"s": 887.8,
+"e": 888.44
+},
+{
+"i": 393,
+"text": "She sits down.",
+"s": 889.06,
+"e": 889.74
+},
+{
+"i": 394,
+"text": "You have nothing to say.",
+"s": 890.42,
+"e": 891.42
+},
+{
+"i": 395,
+"text": "By the first week of summer, you disappear.",
+"s": 892.3,
+"e": 894.1
+},
+{
+"i": 396,
+"text": "You stop accepting interviews.",
+"s": 894.84,
+"e": 896.16
+},
+{
+"i": 397,
+"text": "You stop attending events.",
+"s": 896.92,
+"e": 898.2
+},
+{
+"i": 398,
+"text": "You even stop visiting the Ifventure Wildlife Center.",
+"s": 898.94,
+"e": 901.46
+},
+{
+"i": 399,
+"text": "Your family tries everything.",
+"s": 902.24,
+"e": 903.54
+},
+{
+"i": 400,
+"text": "Your father takes you fishing.",
+"s": 904.28,
+"e": 905.48
+},
+{
+"i": 401,
+"text": "Your mother makes your favorite dinner.",
+"s": 906.62,
+"e": 908.32
+},
+{
+"i": 402,
+"text": "Lily leaves animal drawings outside your door.",
+"s": 909.08,
+"e": 911.3
+},
+{
+"i": 403,
+"text": "Nothing seems to work.",
+"s": 912.16,
+"e": 913.16
+},
+{
+"i": 404,
+"text": "Then an invitation arrives.",
+"s": 913.88,
+"e": 915.52
+},
+{
+"i": 405,
+"text": "The Ifventure River Festival wants you.",
+"s": 916.4,
+"e": 918.4
+},
+{
+"i": 406,
+"text": "It\u2019s the biggest event in town.",
+"s": 919.04,
+"e": 920.56
+},
+{
+"i": 407,
+"text": "The organizers expect exactly 12,000 people.",
+"s": 921.5,
+"e": 924.32
+},
+{
+"i": 408,
+"text": "They offer your family $500,000.",
+"s": 925.08,
+"e": 927.834
+},
+{
+"i": 409,
+"text": "All you need to do is appear.",
+"s": 928.04,
+"e": 929.5
+},
+{
+"i": 410,
+"text": "You refuse.",
+"s": 930.22,
+"e": 930.82
+},
+{
+"i": 411,
+"text": "Then your mother explains something.",
+"s": 931.76,
+"e": 933.12
+},
+{
+"i": 412,
+"text": "The money could pay your father\u2019s debts.",
+"s": 933.88,
+"e": 935.5
+},
+{
+"i": 413,
+"text": "It could cover Lily\u2019s school fees.",
+"s": 936.24,
+"e": 937.68
+},
+{
+"i": 414,
+"text": "It could finally give your family breathing room.",
+"s": 938.52,
+"e": 940.56
+},
+{
+"i": 415,
+"text": "You agree.",
+"s": 941.24,
+"e": 941.7
+},
+{
+"i": 416,
+"text": "On Saturday, the festival begins.",
+"s": 942.46,
+"e": 944.14
+},
+{
+"i": 417,
+"text": "The entire Ifventure Riverwalk is packed.",
+"s": 949.68,
+"e": 950.551
+},
+{
+"i": 418,
+"text": "There are food stalls.",
+"s": 950.556,
+"e": 950.715
+},
+{
+"i": 419,
+"text": "There are music performances.",
+"s": 950.32,
+"e": 951.36
+},
+{
+"i": 420,
+"text": "There are animal displays.",
+"s": 952.38,
+"e": 953.46
+},
+{
+"i": 421,
+"text": "There are cameras everywhere.",
+"s": 954.36,
+"e": 955.68
+},
+{
+"i": 422,
+"text": "You stand on a huge stage.",
+"s": 956.52,
+"e": 958.1
+},
+{
+"i": 423,
+"text": "A presenter named Oliver holds the microphone.",
+"s": 958.96,
+"e": 961.32
+},
+{
+"i": 424,
+"text": "He introduces you.",
+"s": 962.08,
+"e": 963.14
+},
+{
+"i": 425,
+"text": "The crowd starts chanting.",
+"s": 964.12,
+"e": 965.46
+},
+{
+"i": 426,
+"text": "\u201cANIMAL BOY! ANIMAL BOY!\u201d",
+"s": 966.18,
+"e": 967.94
+},
+{
+"i": 427,
+"text": "You wave awkwardly.",
+"s": 968.72,
+"e": 969.58
+},
+{
+"i": 428,
+"text": "You feel like a chicken at a wedding.",
+"s": 970.4,
+"e": 971.8
+},
+{
+"i": 429,
+"text": "Then Oliver brings out a special guest.",
+"s": 972.58,
+"e": 974.4
+},
+{
+"i": 430,
+"text": "An African grey parrot named Professor.",
+"s": 975.22,
+"e": 977.22
+},
+{
+"i": 431,
+"text": "Professor belongs to the Ifventure Wildlife Center.",
+"s": 977.22,
+"e": 980.92
+},
+{
+"i": 432,
+"text": "He sits on a wooden stand.",
+"s": 981.72,
+"e": 982.88
+},
+{
+"i": 433,
+"text": "Oliver asks you to translate.",
+"s": 983.84,
+"e": 984.98
+},
+{
+"i": 434,
+"text": "You listen.",
+"s": 985.64,
+"e": 986.12
+},
+{
+"i": 435,
+"text": "Professor looks around.",
+"s": 986.78,
+"e": 987.64
+},
+{
+"i": 436,
+"text": "Then he speaks.",
+"s": 988.34,
+"e": 988.88
+},
+{
+"i": 437,
+"text": "\u201cSomeone here smells like boiled socks.\u201d",
+"s": 989.9,
+"e": 991.64
+},
+{
+"i": 438,
+"text": "The crowd explodes.",
+"s": 992.62,
+"e": 993.64
+},
+{
+"i": 439,
+"text": "Oliver nearly drops the microphone.",
+"s": 994.6,
+"e": 996.1
+},
+{
+"i": 440,
+"text": "You laugh.",
+"s": 996.82,
+"e": 997.32
+},
+{
+"i": 441,
+"text": "For the first time in months, things feel normal.",
+"s": 998.14,
+"e": 1000.56
+},
+{
+"i": 442,
+"text": "Then a crow lands on the stage.",
+"s": 1001.34,
+"e": 1002.86
+},
+{
+"i": 443,
+"text": "You recognize her.",
+"s": 1003.58,
+"e": 1004.58
+},
+{
+"i": 444,
+"text": "Her name is Midnight.",
+"s": 1004.58,
+"e": 1006.22
+},
+{
+"i": 445,
+"text": "She usually visits Ifventure Park.",
+"s": 1007.8,
+"e": 1009.5
+},
+{
+"i": 446,
+"text": "But today, she looks different.",
+"s": 1010.16,
+"e": 1011.88
+},
+{
+"i": 447,
+"text": "Her feathers are wet.",
+"s": 1012.62,
+"e": 1013.48
+},
+{
+"i": 448,
+"text": "Her breathing is fast.",
+"s": 1014.22,
+"e": 1015.42
+},
+{
+"i": 449,
+"text": "\u201cCody. The water is coming.\u201d",
+"s": 1016.46,
+"e": 1017.74
+},
+{
+"i": 450,
+"text": "You stop smiling.",
+"s": 1018.36,
+"e": 1019.2
+},
+{
+"i": 451,
+"text": "\u201cWhat water?\u201d",
+"s": 1020.02,
+"e": 1020.56
+},
+{
+"i": 452,
+"text": "She points toward the river.",
+"s": 1021.7,
+"e": 1022.86
+},
+{
+"i": 453,
+"text": "\u201cThe river is angry. The ground is shaking.\u201d",
+"s": 1023.56,
+"e": 1026.24
+},
+{
+"i": 454,
+"text": "You look toward the river.",
+"s": 1027.06,
+"e": 1028.18
+},
+{
+"i": 455,
+"text": "It looks normal.",
+"s": 1028.92,
+"e": 1029.68
+},
+{
+"i": 456,
+"text": "Then a second bird arrives.",
+"s": 1030.5,
+"e": 1031.84
+},
+{
+"i": 457,
+"text": "Then a third.",
+"s": 1032.62,
+"e": 1033.2
+},
+{
+"i": 458,
+"text": "A group of ducks rushes from the water.",
+"s": 1033.9,
+"e": 1035.88
+},
+{
+"i": 459,
+"text": "They are all shouting.",
+"s": 1037.14,
+"e": 1037.84
+},
+{
+"i": 460,
+"text": "\u201cThe tunnel is filling!\u201d",
+"s": 1038.66,
+"e": 1039.48
+},
+{
+"i": 461,
+"text": "\u201cGet away from the river!\u201d",
+"s": 1040.18,
+"e": 1041.06
+},
+{
+"i": 462,
+"text": "\u201cThe little humans are trapped!\u201d",
+"s": 1041.76,
+"e": 1043.1
+},
+{
+"i": 463,
+"text": "You look at the audience.",
+"s": 1043.96,
+"e": 1044.9
+},
+{
+"i": 464,
+"text": "Oliver thinks you\u2019re joking.",
+"s": 1045.86,
+"e": 1046.86
+},
+{
+"i": 465,
+"text": "Then you hear another voice.",
+"s": 1047.58,
+"e": 1048.96
+},
+{
+"i": 466,
+"text": "A rat.",
+"s": 1049.98,
+"e": 1050.42
+},
+{
+"i": 467,
+"text": "It runs across the stage.",
+"s": 1051.18,
+"e": 1052.64
+},
+{
+"i": 468,
+"text": "\u201cThe wall is breaking!\u201d",
+"s": 1053.36,
+"e": 1054.44
+},
+{
+"i": 469,
+"text": "Your stomach drops.",
+"s": 1055.24,
+"e": 1056.14
+},
+{
+"i": 470,
+"text": "You grab Oliver\u2019s microphone.",
+"s": 1057.08,
+"e": 1058.46
+},
+{
+"i": 471,
+"text": "You tell everyone to move away.",
+"s": 1059.12,
+"e": 1060.68
+},
+{
+"i": 472,
+"text": "Some people laugh.",
+"s": 1061.52,
+"e": 1062.32
+},
+{
+"i": 473,
+"text": "Others start recording.",
+"s": 1063.74,
+"e": 1064.58
+},
+{
+"i": 474,
+"text": "Then a loud CRACK comes from the riverbank.",
+"s": 1065.52,
+"e": 1068.28
+},
+{
+"i": 475,
+"text": "The ground shakes.",
+"s": 1069.18,
+"e": 1069.94
+},
+{
+"i": 476,
+"text": "Water bursts through a section of the embankment.",
+"s": 1070.88,
+"e": 1073.18
+},
+{
+"i": 477,
+"text": "People start screaming.",
+"s": 1073.92,
+"e": 1074.92
+},
+{
+"i": 478,
+"text": "The festival turns into chaos.",
+"s": 1075.7,
+"e": 1077.34
+},
+{
+"i": 479,
+"text": "You hear thousands of voices.",
+"s": 1078.5,
+"e": 1079.9
+},
+{
+"i": 480,
+"text": "But this time, they\u2019re not human.",
+"s": 1080.74,
+"e": 1082.54
+},
+{
+"i": 481,
+"text": "Dogs are barking warnings.",
+"s": 1083.6,
+"e": 1084.6
+},
+{
+"i": 482,
+"text": "Birds are calling from rooftops.",
+"s": 1085.56,
+"e": 1086.98
+},
+{
+"i": 483,
+"text": "Rats are rushing through drains.",
+"s": 1087.96,
+"e": 1089.26
+},
+{
+"i": 484,
+"text": "Ducks are leading their young away.",
+"s": 1090.3,
+"e": 1091.58
+},
+{
+"i": 485,
+"text": "A horse pulls against its handler.",
+"s": 1091.58,
+"e": 1094.24
+},
+{
+"i": 486,
+"text": "Every animal is trying to escape.",
+"s": 1094.96,
+"e": 1096.64
+},
+{
+"i": 487,
+"text": "Then you hear the voice.",
+"s": 1097.56,
+"e": 1098.38
+},
+{
+"i": 488,
+"text": "It\u2019s Biscuit.",
+"s": 1099.18,
+"e": 1100.16
+},
+{
+"i": 489,
+"text": "\u201cCody! Lily is near the lower walkway!\u201d",
+"s": 1100.96,
+"e": 1103.56
+},
+{
+"i": 490,
+"text": "You turn toward your mother.",
+"s": 1104.22,
+"e": 1105.36
+},
+{
+"i": 491,
+"text": "Lily is missing.",
+"s": 1106.32,
+"e": 1107.2
+},
+{
+"i": 492,
+"text": "Your mother starts searching the crowd.",
+"s": 1107.96,
+"e": 1109.56
+},
+{
+"i": 493,
+"text": "Your father runs toward the exit.",
+"s": 1110.3,
+"e": 1111.92
+},
+{
+"i": 494,
+"text": "You hear Biscuit again.",
+"s": 1112.66,
+"e": 1113.82
+},
+{
+"i": 495,
+"text": "\u201cShe\u2019s inside the old service tunnel!\u201d",
+"s": 1114.56,
+"e": 1116.12
+},
+{
+"i": 496,
+"text": "You look toward the river.",
+"s": 1116.82,
+"e": 1117.8
+},
+{
+"i": 497,
+"text": "The tunnel sits beneath the walkway.",
+"s": 1118.46,
+"e": 1120.72
+},
+{
+"i": 498,
+"text": "Water is already rushing inside.",
+"s": 1121.56,
+"e": 1123.02
+},
+{
+"i": 499,
+"text": "You run.",
+"s": 1123.7,
+"e": 1124.14
+},
+{
+"i": 500,
+"text": "Your father shouts after you.",
+"s": 1124.8,
+"e": 1126.18
+},
+{
+"i": 501,
+"text": "You don\u2019t stop.",
+"s": 1126.68,
+"e": 1127.4
+},
+{
+"i": 502,
+"text": "A security guard named Daniel grabs your shoulder.",
+"s": 1128.2,
+"e": 1130.56
+},
+{
+"i": 503,
+"text": "He tells you the tunnel is dangerous.",
+"s": 1131.52,
+"e": 1133.24
+},
+{
+"i": 504,
+"text": "You pull away.",
+"s": 1133.94,
+"e": 1134.68
+},
+{
+"i": 505,
+"text": "You hear a small voice.",
+"s": 1135.38,
+"e": 1136.6
+},
+{
+"i": 506,
+"text": "\u201cCody?\u201d",
+"s": 1137.5,
+"e": 1137.62
+},
+{
+"i": 507,
+"text": "It\u2019s Lily.",
+"s": 1138.34,
+"e": 1138.88
+},
+{
+"i": 508,
+"text": "You run toward the entrance.",
+"s": 1139.58,
+"e": 1140.86
+},
+{
+"i": 509,
+"text": "The water reaches your knees.",
+"s": 1141.54,
+"e": 1142.78
+},
+{
+"i": 510,
+"text": "You hear her crying.",
+"s": 1143.54,
+"e": 1144.48
+},
+{
+"i": 511,
+"text": "Then another voice.",
+"s": 1145.46,
+"e": 1146.36
+},
+{
+"i": 512,
+"text": "A dog.",
+"s": 1147.1,
+"e": 1147.6
+},
+{
+"i": 513,
+"text": "His name is Rocket.",
+"s": 1148.28,
+"e": 1149.22
+},
+{
+"i": 514,
+"text": "He belongs to a family near the festival.",
+"s": 1150.02,
+"e": 1151.88
+},
+{
+"i": 515,
+"text": "He stands beside a broken barrier.",
+"s": 1152.62,
+"e": 1154.34
+},
+{
+"i": 516,
+"text": "\u201cShe\u2019s behind that metal door.\u201d",
+"s": 1155.16,
+"e": 1156.4
+},
+{
+"i": 517,
+"text": "You push against it.",
+"s": 1157.14,
+"e": 1158.16
+},
+{
+"i": 518,
+"text": "It doesn\u2019t move.",
+"s": 1159.04,
+"e": 1160.04
+},
+{
+"i": 519,
+"text": "You hear Lily again.",
+"s": 1160.78,
+"e": 1161.64
+},
+{
+"i": 520,
+"text": "\u201cCody, I\u2019m scared.\u201d",
+"s": 1162.52,
+"e": 1163.62
+},
+{
+"i": 521,
+"text": "You grab the handle.",
+"s": 1164.5,
+"e": 1165.36
+},
+{
+"i": 522,
+"text": "You pull.",
+"s": 1166.04,
+"e": 1166.46
+},
+{
+"i": 523,
+"text": "Nothing.",
+"s": 1167.28,
+"e": 1167.46
+},
+{
+"i": 524,
+"text": "Then you hear something else.",
+"s": 1168.32,
+"e": 1169.3
+},
+{
+"i": 525,
+"text": "A group of rats.",
+"s": 1169.96,
+"e": 1170.76
+},
+{
+"i": 526,
+"text": "They know the tunnel.",
+"s": 1172.04,
+"e": 1173.0
+},
+{
+"i": 527,
+"text": "They know where the maintenance hatch is.",
+"s": 1173.56,
+"e": 1175.16
+},
+{
+"i": 528,
+"text": "\u201cBehind the pipe. There\u2019s another way.\u201d",
+"s": 1175.86,
+"e": 1177.54
+},
+{
+"i": 529,
+"text": "You crawl toward it.",
+"s": 1178.36,
+"e": 1179.38
+},
+{
+"i": 530,
+"text": "The water rises.",
+"s": 1179.98,
+"e": 1180.7
+},
+{
+"i": 531,
+"text": "You find the hatch.",
+"s": 1181.56,
+"e": 1182.38
+},
+{
+"i": 532,
+"text": "You pull it open.",
+"s": 1183.04,
+"e": 1183.8
+},
+{
+"i": 533,
+"text": "Inside, you see Lily.",
+"s": 1185.0,
+"e": 1186.04
+},
+{
+"i": 534,
+"text": "She is holding a small brown dog.",
+"s": 1186.76,
+"e": 1188.52
+},
+{
+"i": 535,
+"text": "It\u2019s a stray she has named Biscuit Junior.",
+"s": 1189.16,
+"e": 1191.18
+},
+{
+"i": 536,
+"text": "You reach for her.",
+"s": 1191.94,
+"e": 1192.78
+},
+{
+"i": 537,
+"text": "She shakes her head.",
+"s": 1193.36,
+"e": 1194.24
+},
+{
+"i": 538,
+"text": "\u201cThe puppy is hurt.\u201d",
+"s": 1194.92,
+"e": 1195.68
+},
+{
+"i": 539,
+"text": "You look at the dog.",
+"s": 1196.42,
+"e": 1197.3
+},
+{
+"i": 540,
+"text": "Its back leg is trapped.",
+"s": 1198.4,
+"e": 1199.84
+},
+{
+"i": 541,
+"text": "You hear a voice.",
+"s": 1200.56,
+"e": 1201.32
+},
+{
+"i": 542,
+"text": "\u201cPlease don\u2019t leave me.\u201d",
+"s": 1202.22,
+"e": 1203.1
+},
+{
+"i": 543,
+"text": "You look at Lily.",
+"s": 1203.76,
+"e": 1204.3
+},
+{
+"i": 544,
+"text": "Then at the puppy.",
+"s": 1205.04,
+"e": 1205.76
+},
+{
+"i": 545,
+"text": "Behind you, the tunnel begins filling faster.",
+"s": 1206.54,
+"e": 1208.96
+},
+{
+"i": 546,
+"text": "You could leave the puppy.",
+"s": 1209.76,
+"e": 1210.62
+},
+{
+"i": 547,
+"text": "You could carry Lily out.",
+"s": 1211.62,
+"e": 1213.22
+},
+{
+"i": 548,
+"text": "You could get everyone to safety.",
+"s": 1213.9,
+"e": 1215.5
+},
+{
+"i": 549,
+"text": "But Lily refuses to move.",
+"s": 1216.08,
+"e": 1217.7
+},
+{
+"i": 550,
+"text": "You hear another sound.",
+"s": 1218.4,
+"e": 1219.6
+},
+{
+"i": 551,
+"text": "A deep, low rumble.",
+"s": 1220.3,
+"e": 1221.82
+},
+{
+"i": 552,
+"text": "The tunnel ceiling shakes.",
+"s": 1222.36,
+"e": 1223.68
+},
+{
+"i": 553,
+"text": "You look at the puppy.",
+"s": 1224.44,
+"e": 1225.32
+},
+{
+"i": 554,
+"text": "You look at your sister.",
+"s": 1226.4,
+"e": 1227.48
+},
+{
+"i": 555,
+"text": "Then you hear your mother\u2019s voice.",
+"s": 1228.32,
+"e": 1229.54
+},
+{
+"i": 556,
+"text": "\u201cSmall things still count, Cody.\u201d",
+"s": 1230.64,
+"e": 1231.96
+},
+{
+"i": 557,
+"text": "You remember all those years.",
+"s": 1232.82,
+"e": 1234.08
+},
+{
+"i": 558,
+"text": "All those ordinary mornings.",
+"s": 1234.96,
+"e": 1236.24
+},
+{
+"i": 559,
+"text": "All those times she repeated it.",
+"s": 1237.16,
+"e": 1239.0
+},
+{
+"i": 560,
+"text": "You reach for the puppy.",
+"s": 1239.92,
+"e": 1240.8
+},
+{
+"i": 561,
+"text": "You pull its trapped leg free.",
+"s": 1241.42,
+"e": 1243.12
+},
+{
+"i": 562,
+"text": "Lily grabs your hand.",
+"s": 1243.94,
+"e": 1244.9
+},
+{
+"i": 563,
+"text": "You carry the puppy.",
+"s": 1245.58,
+"e": 1246.52
+},
+{
+"i": 564,
+"text": "You guide Lily toward the hatch.",
+"s": 1247.18,
+"e": 1248.64
+},
+{
+"i": 565,
+"text": "Outside, emergency workers are waiting.",
+"s": 1249.58,
+"e": 1251.88
+},
+{
+"i": 566,
+"text": "They pull all three of you out.",
+"s": 1252.8,
+"e": 1254.32
+},
+{
+"i": 567,
+"text": "Your mother runs toward you.",
+"s": 1254.98,
+"e": 1256.26
+},
+{
+"i": 568,
+"text": "She grabs Lily.",
+"s": 1256.72,
+"e": 1257.52
+},
+{
+"i": 569,
+"text": "Your father takes the puppy.",
+"s": 1258.26,
+"e": 1259.36
+},
+{
+"i": 570,
+"text": "You fall onto the wet ground.",
+"s": 1259.98,
+"e": 1261.34
+},
+{
+"i": 571,
+"text": "Then the tunnel collapses.",
+"s": 1262.02,
+"e": 1263.1
+},
+{
+"i": 572,
+"text": "The crowd goes silent.",
+"s": 1263.94,
+"e": 1264.96
+},
+{
+"i": 573,
+"text": "For several seconds, nobody moves.",
+"s": 1265.92,
+"e": 1267.94
+},
+{
+"i": 574,
+"text": "Then the cheering begins.",
+"s": 1268.68,
+"e": 1269.86
+},
+{
+"i": 575,
+"text": "You have saved your sister.",
+"s": 1270.68,
+"e": 1271.9
+},
+{
+"i": 576,
+"text": "You have rescued the puppy.",
+"s": 1272.6,
+"e": 1273.86
+},
+{
+"i": 577,
+"text": "You have helped people escape.",
+"s": 1274.54,
+"e": 1275.88
+},
+{
+"i": 578,
+"text": "The cameras capture everything.",
+"s": 1276.52,
+"e": 1277.9
+},
+{
+"i": 579,
+"text": "Your name appears across every screen.",
+"s": 1278.7,
+"e": 1280.94
+},
+{
+"i": 580,
+"text": "The news calls you a HERO.",
+"s": 1281.54,
+"e": 1283.0
+},
+{
+"i": 581,
+"text": "The festival organizers offer another $1 million.",
+"s": 1283.74,
+"e": 1286.34
+},
+{
+"i": 582,
+"text": "A television network offers a documentary.",
+"s": 1287.48,
+"e": 1289.56
+},
+{
+"i": 583,
+"text": "A wildlife foundation offers you a permanent position.",
+"s": 1290.38,
+"e": 1293.18
+},
+{
+"i": 584,
+"text": "You have everything you once wanted.",
+"s": 1294.36,
+"e": 1296.04
+},
+{
+"i": 585,
+"text": "But you look at Lily.",
+"s": 1296.7,
+"e": 1297.52
+},
+{
+"i": 586,
+"text": "She is holding the puppy.",
+"s": 1298.2,
+"e": 1299.26
+},
+{
+"i": 587,
+"text": "Her hands are shaking.",
+"s": 1300.0,
+"e": 1300.88
+},
+{
+"i": 588,
+"text": "You look at your mother.",
+"s": 1301.7,
+"e": 1302.46
+},
+{
+"i": 589,
+"text": "She is holding your father\u2019s hand.",
+"s": 1303.24,
+"e": 1304.7
+},
+{
+"i": 590,
+"text": "You finally understand.",
+"s": 1305.72,
+"e": 1306.76
+},
+{
+"i": 591,
+"text": "The best thing you can do with this power isn\u2019t becoming famous.",
+"s": 1307.44,
+"e": 1310.4
+},
+{
+"i": 592,
+"text": "It\u2019s knowing when someone needs help.",
+"s": 1310.4,
+"e": 1312.74
+},
+{
+"i": 593,
+"text": "You kneel beside Lily.",
+"s": 1313.62,
+"e": 1314.54
+},
+{
+"i": 594,
+"text": "You look at the puppy.",
+"s": 1315.06,
+"e": 1316.08
+},
+{
+"i": 595,
+"text": "Then you look at your mother.",
+"s": 1316.66,
+"e": 1317.88
+},
+{
+"i": 596,
+"text": "You give her saying back.",
+"s": 1318.42,
+"e": 1319.6
+},
+{
+"i": 597,
+"text": "\u201cSmall things still count, Mom.\u201d",
+"s": 1320.12,
+"e": 1321.62
+},
+{
+"i": 598,
+"text": "She smiles.",
+"s": 1322.2,
+"e": 1322.74
+},
+{
+"i": 599,
+"text": "And she holds your face.",
+"s": 1322.74,
+"e": 1324.5
+},
+{
+"i": 600,
+"text": "For once, you don\u2019t hear anything else.",
+"s": 1325.06,
+"e": 1327.22
+},
+{
+"i": 601,
+"text": "Not the birds.",
+"s": 1327.7,
+"e": 1328.5
+},
+{
+"i": 602,
+"text": "Not the dogs.",
+"s": 1329.14,
+"e": 1329.82
+},
+{
+"i": 603,
+"text": "Not the insects.",
+"s": 1331.0,
+"e": 1331.9
+},
+{
+"i": 604,
+"text": "Just your family.",
+"s": 1332.54,
+"e": 1333.42
+},
+{
+"i": 605,
+"text": "And that is enough.",
+"s": 1334.16,
+"e": 1334.98
+},
+{
+"i": 606,
+"text": "By the end of summer, the Ifventure Wildlife Center opens a new rescue program, and you help run it.",
+"s": 1335.7,
+"e": 1341.84
+},
+{
+"i": 607,
+"text": "Noah apologizes, and you slowly become friends again.",
+"s": 1342.44,
+"e": 1345.56
+},
+{
+"i": 608,
+"text": "Derek Collins stops complaining about your basketball, mostly because Princess now sleeps in his garden shed.",
+"s": 1346.84,
+"e": 1352.6
+},
+{
+"i": 609,
+"text": "Your father clears his debts and starts his own repair business.",
+"s": 1353.32,
+"e": 1356.32
+},
+{
+"i": 610,
+"text": "Lily keeps the rescued puppy and names him Peanut.",
+"s": 1357.34,
+"e": 1359.86
+},
+{
+"i": 611,
+"text": "Biscuit finally accepts his new bed, but only when nobody is watching.",
+"s": 1360.94,
+"e": 1364.66
+},
+{
+"i": 612,
+"text": "And you learn to turn down the animal voices whenever you need some quiet.",
+"s": 1364.66,
+"e": 1368.7
+},
+{
+"i": 613,
+"text": "Well, almost all of them.",
+"s": 1369.64,
+"e": 1371.02
+},
+{
+"i": 614,
+"text": "One evening, you return to the kitchen.",
+"s": 1371.62,
+"e": 1373.44
+},
+{
+"i": 615,
+"text": "You open the cupboard.",
+"s": 1374.08,
+"e": 1375.04
+},
+{
+"i": 616,
+"text": "You grab the cereal box.",
+"s": 1375.88,
+"e": 1377.26
+},
+{
+"i": 617,
+"text": "You pour yourself a bowl.",
+"s": 1377.98,
+"e": 1379.2
+},
+{
+"i": 618,
+"text": "Biscuit sits beside the fridge.",
+"s": 1380.06,
+"e": 1381.4
+},
+{
+"i": 619,
+"text": "He looks at you.",
+"s": 1382.26,
+"e": 1383.14
+},
+{
+"i": 620,
+"text": "Then he speaks.",
+"s": 1383.62,
+"e": 1384.26
+},
+{
+"i": 621,
+"text": "\u201cCody, we need to discuss something.\u201d",
+"s": 1385.38,
+"e": 1387.18
+},
+{
+"i": 622,
+"text": "You freeze.",
+"s": 1387.8,
+"e": 1388.4
+},
+{
+"i": 623,
+"text": "He tilts his head.",
+"s": 1389.2,
+"e": 1390.0
+},
+{
+"i": 624,
+"text": "\u201cYour mother is hiding chicken in the freezer.\u201d",
+"s": 1390.98,
+"e": 1393.0
+},
+{
+"i": 625,
+"text": "You stare at him.",
+"s": 1393.72,
+"e": 1394.58
+},
+{
+"i": 626,
+"text": "He stares back.",
+"s": 1395.4,
+"e": 1396.18
+},
+{
+"i": 627,
+"text": "Then he adds something.",
+"s": 1397.02,
+"e": 1397.96
+},
+{
+"i": 628,
+"text": "\u201cAlso, I\u2019ve been thinking about your haircut.\u201d",
+"s": 1398.8,
+"e": 1401.02
+},
+{
+"i": 629,
+"text": "You slowly put down the cereal.",
+"s": 1401.86,
+"e": 1403.44
+},
+{
+"i": 630,
+"text": "Some things never change.",
+"s": 1404.26,
+"e": 1405.46
+},
+{
+"i": 631,
+"text": "And honestly, you wouldn\u2019t want them to.",
+"s": 1406.56,
+"e": 1408.22
+},
+{
+"i": 632,
+"text": "But be honest.",
+"s": 1408.9,
+"e": 1409.44
+},
+{
+"i": 633,
+"text": "If you could understand every animal on Earth, would you take the deal?",
+"s": 1410.22,
+"e": 1413.62
+},
+{
+"i": 634,
+"text": "Even if you had to hear EVERYTHING they had to say?",
+"s": 1414.28,
+"e": 1416.74
+},
+{
+"i": 635,
+"text": "Or would you rather keep the mystery?",
+"s": 1417.42,
+"e": 1418.86
+}
+]

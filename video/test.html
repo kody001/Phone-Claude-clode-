@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#222}canvas{display:block}</style></head><body>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<script type="module">
+import { loadAssets } from './src/assets.js';
+import { drawChar, POSE, FACE } from './src/chars.js';
+await loadAssets();
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const g = ctx.createLinearGradient(0,0,0,1080); g.addColorStop(0,'#8e6fb8'); g.addColorStop(1,'#e9b98a'); ctx.fillStyle=g; ctx.fillRect(0,0,1920,1080);
+ctx.fillStyle='#6b5a4a'; ctx.fillRect(0,900,1920,180);
+const cody = { head:'cody', outfit:{ top:{t:'sweater', c:'#c3a3dc'}, bottom:{t:'jeans', c:'#1f2c57'}, shoes:{t:'sneaker', c:'#f3f1ee', c2:'#7d6bb0'} } };
+const dad = { head:'longface', outfit:{ top:{t:'plaid', c:'#a8442e', c2:'#2a1408'}, bottom:{t:'pants', c:'#4a4e58'}, shoes:{t:'boot', c:'#6a4426'} }, acc:['mustache'] };
+const noah = { head:'longface', outfit:{ top:{t:'hoodie', c:'#3d8a5a'}, bottom:{t:'jeans', c:'#2e3b6a'}, shoes:{t:'sneaker', c:'#ffffff', c2:'#e33'} }, acc:['capBack'] };
+const mom = { head:'girl', hair:{ color:'plum', style:'bun' }, outfit:{ top:{t:'blouse', c:'#f3e6c8', apron:'#7fb6a0'}, bottom:{t:'pants', c:'#5b4a7a'}, shoes:{t:'flat', c:'#c0564a'} } };
+const lily = { head:'girl', kid:true, hair:{ color:'orange', style:'pigtails', clip:true }, outfit:{ top:{t:'tee', c:'#f6a51c', pattern:'stripes', c2:'#fff1c8', overalls:'#5d8fd6'}, bottom:{t:'pants', c:'#5d8fd6'}, shoes:{t:'sneaker', c:'#ff6fa0', left:'#5fd06a'} } };
+const P = (p) => POSE[p].arms;
+const t = 0.4; ctx.save();
+drawChar(ctx, cody, { x: 260, y: 960, s: 0.62, arms: P('stand'), face: FACE.neutral, t });
+drawChar(ctx, cody, { x: 600, y: 960, s: 0.62, arms: P('armsUp'), face: FACE.scream, t });
+drawChar(ctx, dad, { x: 930, y: 960, s: 0.62, arms: P('hips'), face: FACE.angry, t });
+drawChar(ctx, noah, { x: 1230, y: 960, s: 0.62, arms: P('waveR'), face: FACE.happy, t });
+drawChar(ctx, mom, { x: 1520, y: 960, s: 0.62, arms: P('holdFront'), face: FACE.surprised, t });
+drawChar(ctx, lily, { x: 1780, y: 960, s: 0.62, arms: P('shrug'), face: FACE.sad, t });
+window.DONE = true;
+</script></body></html>

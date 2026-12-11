@@ -1,0 +1,7 @@
+data/narration.wav
+data/mix.wav
+data/sfx/
+renders/
+segments/
+node_modules/
+*.mp4

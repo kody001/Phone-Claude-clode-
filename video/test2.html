@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><style>body{margin:0;background:#222}</style></head><body>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<script type="module">
+import { loadAssets } from './src/assets.js';
+import { drawChar, POSE, FACE } from './src/chars.js';
+await loadAssets();
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+ctx.fillStyle = '#7a6a9a'; ctx.fillRect(0,0,1920,1080);
+const lily = { head:'girl', kid:true, hair:{ color:'orange', style:'pigtails', clip:true }, outfit:{ top:{t:'tee', c:'#f6a51c', pattern:'stripes', c2:'#fff1c8', overalls:'#5d8fd6'}, bottom:{t:'pants', c:'#5d8fd6'}, shoes:{t:'sneaker', c:'#ff6fa0'} } };
+const mom = { head:'girl', hair:{ color:'plum', style:'bun' }, outfit:{ top:{t:'blouse', c:'#f3e6c8'}, bottom:{t:'pants', c:'#5b4a7a'}, shoes:{t:'flat', c:'#c0564a'} } };
+const helen = { head:'girl', hair:{ color:'teal', style:'long' }, outfit:{ top:{t:'blazer', c:'#e86a8a'}, bottom:{t:'pants', c:'#3a3a4a'} } };
+drawChar(ctx, lily, { x: 420, y: 1500, s: 1.5, arms: POSE.stand.arms, face: FACE.neutral, t: 0 });
+drawChar(ctx, mom, { x: 1050, y: 1700, s: 1.05, arms: POSE.stand.arms, face: FACE.happy, t: 0 });
+drawChar(ctx, helen, { x: 1620, y: 1700, s: 1.05, arms: POSE.stand.arms, face: FACE.neutral, t: 0 });
+window.DONE = true;
+</script></body></html>

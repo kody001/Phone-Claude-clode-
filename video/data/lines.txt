@@ -1,0 +1,636 @@
+   0     0.00     0.39  What If You Could Understand Every Animal’s Language?
+   1     0.00     3.10  You stand in the kitchen, eating cereal straight from the box.
+   2     3.96     6.30  Your dog, Biscuit, sits beside the fridge.
+   3     7.04     7.86  He looks at you.
+   4     8.32     8.92  Then he speaks.
+   5     9.82    11.56  “Your mother knows about the broken vase.”
+   6    12.12    12.86  You stop chewing.
+   7    13.98    14.74  Biscuit continues.
+   8    15.78    17.74  “Also, your socks smell like a dead rat.”
+   9    18.52    20.20  You slowly lower the cereal box.
+  10    21.00    21.22  “What?”
+  11    21.96    23.14  The dog tilts his head.
+  12    24.00    26.88  “Don’t act surprised. I’ve been trying to tell you for weeks.”
+  13    27.80    29.04  You stare at him.
+  14    29.74    30.48  He stares back.
+  15    31.40    32.84  Then he asks something worse.
+  16    33.90    34.66  “Can I have your chicken?”
+  17    35.40    36.06  You scream.
+  18    37.16    39.02  Nobody taught you how animals communicate.
+  19    39.88    41.90  Nobody prepared you for what happens next.
+  20    43.16    45.74  But somehow, you can understand EVERY animal on Earth.
+  21    46.44    47.70  And they have a LOT to say.
+  22    48.24    50.88  The first week, life becomes ridiculously easy.
+  23    51.62    52.86  You wake up on Monday morning.
+  24    53.62    55.04  Biscuit follows you into the bathroom.
+  25    55.04    57.30  “Your mother is making eggs.”
+  26    58.14    58.76  You look at him.
+  27    59.38    59.96  “How do you know?”
+  28    60.88    62.52  “Kitchen window. I have eyes.”
+  29    63.26    63.66  Fair enough.
+  30    64.36    65.14  You walk downstairs.
+  31    66.08    68.72  Your mother, Grace, stands beside the stove.
+  32    69.58    71.00  She has already packed your lunch.
+  33    71.84    72.82  Biscuit follows you.
+  34    73.42    74.38  “Tell her to add chicken.”
+  35    75.10    75.82  You ignore him.
+  36    76.36    77.56  “Tell her I said please.”
+  37    78.34    79.26  You ignore him harder.
+  38    80.12    80.52  He sighs.
+  39    80.52    83.68  “Humans are terrible negotiators.”
+  40    83.68    87.40  At Ifventure High School, things get even better.
+  41    87.40    91.00  Your history teacher, Mr. Peterson, asks a question.
+  42    91.00    93.10  Nobody raises their hand.
+  43    93.10    95.64  Then a pigeon lands outside the classroom.
+  44    95.64    97.68  Its name is Gerald.
+  45    97.68   101.16  Gerald has apparently been watching the school windows.
+  46   101.16   104.56  “Napoleon lost because he underestimated winter.”
+  47   104.56   105.82  You blink.
+  48   105.82   107.44  The pigeon continues.
+  49   107.44   110.78  “Also, your teacher has spinach in his teeth.”
+  50   111.98   112.80  You raise your hand.
+  51   113.60   115.22  You answer the question perfectly.
+  52   116.12   117.50  Mr. Peterson looks impressed.
+  53   118.36   119.28  You get full marks.
+  54   120.32   121.86  Gerald receives half your sandwich.
+  55   122.66   124.06  It’s a fair business arrangement.
+  56   124.86   127.20  By Wednesday, you discover something useful.
+  57   127.98   130.46  Your neighbor, Derek Collins, hates you.
+  58   131.10   133.68  He is the kind of person who complains about everything.
+  59   134.48   136.04  Your basketball is too loud.
+  60   136.64   138.12  Your music is too loud.
+  61   138.12   141.10  Your existence is apparently too loud.
+  62   141.68   144.70  But his cat, Princess, has other information.
+  63   145.50   147.82  “He hides money inside the garden shed.”
+  64   148.50   149.02  You pause.
+  65   149.86   150.78  “Why are you telling me?”
+  66   151.28   152.44  “Because he calls me fat.”
+  67   153.44   154.08  Interesting.
+  68   154.94   157.92  You discover Derek has been secretly using your garden.
+  69   158.58   160.36  He has been dumping old furniture there.
+  70   161.06   162.48  You show your mother the evidence.
+  71   162.48   165.46  Derek receives a very unpleasant visit.
+  72   165.46   167.70  And you finally get your apology.
+  73   168.76   169.68  Princess receives tuna.
+  74   170.52   171.20  Everybody wins.
+  75   171.20   172.72  Except Derek.
+  76   173.52   176.08  On Thursday, you visit the Ifventure Park.
+  77   176.70   177.88  You sit beneath a tree.
+  78   178.54   179.54  A squirrel approaches.
+  79   180.34   181.24  His name is Peanut.
+  80   182.08   183.64  He looks directly at you.
+  81   184.12   185.54  “There’s a wallet under that bench.”
+  82   186.36   187.04  You look down.
+  83   187.04   188.34  There it is.
+  84   188.88   189.46  You pick it up.
+  85   190.08   193.40  It contains money, cards, and an identification document.
+  86   194.10   194.94  You find the owner.
+  87   195.94   196.78  A woman named Helen.
+  88   197.32   199.20  She nearly cries when you return it.
+  89   199.76   201.02  Peanut watches from the tree.
+  90   201.84   202.24  “You’re welcome.”
+  91   202.90   203.52  You look up.
+  92   204.08   204.86  “Did you steal it?”
+  93   205.34   206.18  He looks offended.
+  94   206.78   207.60  “I found it.”
+  95   208.46   209.98  You decide not to investigate.
+  96   210.64   212.64  By the second week, your grades improve.
+  97   212.64   216.08  Your classmates start calling you the animal genius.
+  98   217.04   218.70  You can ask birds about weather changes.
+  99   219.48   221.50  You can ask dogs where missing things are.
+ 100   222.56   224.62  You can even ask ants where people dropped food.
+ 101   225.36   227.72  And ants are VERY good at finding food.
+ 102   228.36   231.32  They use chemical trails to guide other ants toward food sources.
+ 103   232.16   234.14  You watch a line of them cross your kitchen floor.
+ 104   235.20   235.96  One ant stops.
+ 105   236.80   238.48  “Your biscuit crumbs are excellent.”
+ 106   239.34   240.98  You have never felt so respected.
+ 107   241.82   243.40  Then you discover something even better.
+ 108   244.32   248.14  Bees can communicate food locations through movements called waggle dances.
+ 109   249.14   251.24  You watch one perform its little dance.
+ 110   252.02   254.24  You understand exactly where the flowers are.
+ 111   254.88   255.68  You tell your mother.
+ 112   256.32   257.14  She looks at you.
+ 113   257.68   259.02  You tell her about the bees.
+ 114   259.84   260.80  She looks at you harder.
+ 115   261.98   263.80  Then she quietly takes your temperature.
+ 116   264.50   266.52  By the end of the month, you have a routine.
+ 117   267.62   269.16  Dogs tell you which neighbors are friendly.
+ 118   270.12   271.74  Cats tell you which neighbors are annoying.
+ 119   272.70   274.54  Birds tell you where the best snacks are.
+ 120   275.72   277.52  Squirrels tell you where people hide things.
+ 121   278.20   280.66  And chickens mostly complain about their living conditions.
+ 122   281.60   282.78  Your mother has one saying.
+ 123   283.48   285.36  She repeats it whenever you get too excited.
+ 124   286.08   287.50  “Small things still count, Cody.”
+ 125   288.48   289.86  You usually roll your eyes.
+ 126   290.52   291.36  But you remember it.
+ 127   291.96   294.28  Your little sister, Lily, loves your new ability.
+ 128   295.00   295.64  She is nine.
+ 129   296.28   298.24  She has a habit of naming every animal.
+ 130   299.00   299.64  Even mosquitoes.
+ 131   300.62   301.34  Especially mosquitoes.
+ 132   302.72   305.58  She asks you to translate whenever she sees something moving.
+ 133   306.34   308.26  One afternoon, she points at a butterfly.
+ 134   309.06   309.78  “What is it saying?”
+ 135   310.44   311.00  You listen.
+ 136   311.68   313.88  “It’s asking why you’re wearing two different shoes.”
+ 137   315.34   315.96  Lily looks down.
+ 138   316.46   318.54  She has been wearing different shoes all morning.
+ 139   319.18   320.38  She immediately blames you.
+ 140   321.00   323.20  You are beginning to think animals are dangerous.
+ 141   323.96   325.36  Then word gets out.
+ 142   326.00   327.64  At first, it’s one video.
+ 143   328.72   331.08  Someone records you arguing with a stray cat.
+ 144   331.72   333.50  The cat is sitting on a rubbish bin.
+ 145   334.26   336.30  You tell it to stop insulting your haircut.
+ 146   337.08   339.66  The video gets 48,000 views overnight.
+ 147   340.38   343.91  By Friday, it reaches 600,000.
+ 148   344.12   345.50  Someone uploads another video.
+ 149   346.18   347.74  This time, you interview a parrot.
+ 150   348.38   351.44  The parrot reveals that its owner snores like a broken generator.
+ 151   352.18   354.64  That video reaches 2.4 million views.
+ 152   355.40   357.02  Your nickname becomes Animal Boy.
+ 153   358.12   358.88  You hate it.
+ 154   359.62   360.44  Biscuit loves it.
+ 155   360.84   361.90  “Tell them I’m your manager.”
+ 156   362.70   363.32  You refuse.
+ 157   364.18   365.80  Your mother starts receiving calls.
+ 158   366.46   368.32  A television station wants an interview.
+ 159   369.12   370.56  A radio host wants you live.
+ 160   371.90   374.88  A company offers you $5,000 for one appearance.
+ 161   375.68   378.32  Your father, Marcus, nearly drops his phone.
+ 162   378.98   380.04  He works long hours.
+ 163   380.76   383.14  He has spent years trying to keep everything together.
+ 164   383.82   385.08  That money changes things.
+ 165   385.98   387.88  Your family replaces the old refrigerator.
+ 166   388.68   390.42  Your mother finally repairs her car.
+ 167   391.36   393.06  Lily gets the bicycle she has wanted.
+ 168   393.78   395.36  You even buy Biscuit a new bed.
+ 169   396.08   397.54  He refuses to sleep in it.
+ 170   398.16   399.54  He prefers your dirty laundry.
+ 171   400.58   403.14  By the next month, the offers become ridiculous.
+ 172   403.98   407.28  A wildlife company offers $25,000.
+ 173   407.48   410.98  A documentary producer offers $80,000.
+ 174   411.16   414.86  A television network offers $250,000.
+ 175   415.10   417.48  Your father reads the contract three times.
+ 176   418.60   419.88  Your mother reads it four times.
+ 177   420.76   421.64  You appear on television.
+ 178   422.44   424.22  The host places a parrot beside you.
+ 179   424.84   425.70  Its name is Captain.
+ 180   426.42   427.64  Captain looks at the cameras.
+ 181   428.42   429.74  “These people are very loud.”
+ 182   430.56   431.34  The audience laughs.
+ 183   432.34   434.80  The host asks you whether animals have secrets.
+ 184   435.58   436.12  You nod.
+ 185   437.16   437.56  Captain interrupts.
+ 186   438.40   440.42  “Your producer has a sandwich in his pocket.”
+ 187   441.20   442.40  The audience loses it.
+ 188   443.00   444.94  Your clip reaches 12 million views.
+ 189   444.94   446.80  Then 30 million.
+ 190   447.74   448.72  Then 51 million.
+ 191   449.46   451.70  You become the most famous teenager in the country.
+ 192   452.44   454.66  You get invited to the Ifventure Wildlife Center.
+ 193   455.46   458.52  You meet elephants, dolphins, monkeys, and wolves.
+ 194   459.64   463.08  For the first time, you understand how much animals know.
+ 195   464.04   466.58  Elephants communicate using low-frequency sounds.
+ 196   467.40   469.68  Some of these sounds travel over long distances.
+ 197   470.88   473.50  Dolphins also use individual signature whistles.
+ 198   474.20   477.78  One dolphin can identify another through its distinctive whistle.
+ 199   478.62   480.72  You stand beside a dolphin named Blue.
+ 200   481.46   482.34  He looks at you.
+ 201   483.02   484.08  “Your shoes are ugly.”
+ 202   484.78   485.50  You look down.
+ 203   486.36   487.42  They’re expensive shoes.
+ 204   488.60   491.38  You begin to understand that money cannot buy respect.
+ 205   492.20   494.02  For a while, everything feels perfect.
+ 206   494.94   496.12  Then something changes.
+ 207   496.98   498.04  It starts with a headache.
+ 208   498.78   500.46  You wake up at 3:12 in the morning.
+ 209   501.12   502.50  A dog is barking outside.
+ 210   503.38   504.78  You hear every word.
+ 211   505.54   506.96  “Someone is walking near the gate.”
+ 212   507.58   508.34  You turn over.
+ 213   509.02   510.10  Then another voice comes.
+ 214   510.82   511.24  A pigeon.
+ 215   512.08   513.14  “There’s a cat on the roof.”
+ 216   513.96   514.46  Then a rat.
+ 217   515.66   516.70  “There’s food in the kitchen.”
+ 218   517.50   518.72  Then three cockroaches.
+ 219   519.54   520.08  “He’s awake.”
+ 220   520.86   521.54  You sit up.
+ 221   522.08   522.98  You cover your ears.
+ 222   523.70   525.34  But covering your ears does nothing.
+ 223   526.24   528.50  The voices are inside your understanding now.
+ 224   529.18   530.66  You hear the entire neighborhood.
+ 225   530.66   531.98  Every bird.
+ 226   532.62   533.38  Every dog.
+ 227   534.02   534.74  Every insect.
+ 228   535.40   536.10  Every animal.
+ 229   536.76   537.98  And they never stop talking.
+ 230   538.72   539.42  You go downstairs.
+ 231   540.34   540.96  Biscuit follows.
+ 232   542.20   543.12  “You’re awake early.”
+ 233   543.68   544.50  You say nothing.
+ 234   545.02   545.58  He continues.
+ 235   546.54   548.54  “Actually, I need to discuss something.”
+ 236   549.24   550.02  You close your eyes.
+ 237   550.66   551.20  “Not now.”
+ 238   551.88   553.34  “Your food portions are unacceptable.”
+ 239   554.40   555.16  You walk away.
+ 240   555.88   558.58  For the first time, you wish he would stop speaking.
+ 241   559.24   560.92  The next morning, things get worse.
+ 242   561.88   563.46  You walk into Ifventure High School.
+ 243   564.32   565.96  Every animal has something to say.
+ 244   566.72   568.62  A fly complains about the classroom lights.
+ 245   569.80   572.10  A spider complains about the cleaning staff.
+ 246   572.84   574.66  A mouse complains about the principal.
+ 247   575.42   578.72  A hamster in someone’s backpack requests legal representation.
+ 248   579.56   580.64  You try to concentrate.
+ 249   581.16   582.60  But the voices keep coming.
+ 250   583.26   586.46  During lunch, your best friend, Noah, notices.
+ 251   587.24   588.30  He is usually cheerful.
+ 252   589.02   591.14  Today, he watches you push food around.
+ 253   591.88   592.44  “Are you okay?”
+ 254   593.00   593.52  You nod.
+ 255   594.10   595.76  A pigeon lands beside your table.
+ 256   596.68   598.32  “Your friend is hiding something.”
+ 257   598.94   599.70  You look at Noah.
+ 258   600.30   600.66  “What?”
+ 259   601.28   603.12  The pigeon points its beak toward him.
+ 260   603.38   605.18  “He’s been telling people about your conversations.”
+ 261   606.08   606.96  You stare at Noah.
+ 262   607.52   608.60  He puts his fork down.
+ 263   609.56   610.76  You ask him about it.
+ 264   611.18   612.18  He admits everything.
+ 265   612.18   615.18  He has been recording your private animal conversations.
+ 266   616.16   617.20  He wants more followers.
+ 267   618.18   619.38  You leave before lunch ends.
+ 268   620.12   622.56  That afternoon, your mother asks about school.
+ 269   623.80   624.62  You don’t answer.
+ 270   625.46   627.14  Biscuit sits beside the kitchen door.
+ 271   628.02   629.10  “Your mother is worried.”
+ 272   629.66   630.44  You already know.
+ 273   631.04   632.28  You can hear it in her voice.
+ 274   633.00   635.18  You just cannot handle another conversation.
+ 275   636.28   639.22  By the end of the week, you stop visiting Ifventure Park.
+ 276   639.84   641.26  You stop answering interviews.
+ 277   641.26   643.26  You stop picking up calls.
+ 278   644.26   645.50  Even Lily starts noticing.
+ 279   646.52   648.28  She brings you a small stuffed rabbit.
+ 280   649.14   650.64  She places it beside your bed.
+ 281   651.82   652.96  “Maybe this one won’t talk.”
+ 282   653.68   654.22  You smile.
+ 283   654.98   656.48  Then the rabbit falls off the bed.
+ 284   657.10   657.82  You hear nothing.
+ 285   658.54   659.56  For once, nothing.
+ 286   660.20   661.04  You almost laugh.
+ 287   661.70   664.04  But the next morning, you discover another problem.
+ 288   665.20   667.22  Animals don’t understand personal boundaries.
+ 289   668.02   669.60  A squirrel follows you to school.
+ 290   670.26   671.98  A crow waits outside your bedroom.
+ 291   672.52   675.14  A neighborhood dog begins sleeping outside your gate.
+ 292   675.84   676.86  They all want something.
+ 293   677.32   677.52  Food.
+ 294   678.16   678.42  Help.
+ 295   679.50   679.50  Attention.
+ 296   680.14   680.48  Protection.
+ 297   681.24   682.76  You cannot give everyone everything.
+ 298   683.34   684.72  And they don’t understand why.
+ 299   685.32   688.08  One afternoon, you visit the Ifventure Animal Clinic.
+ 300   688.88   690.80  A small dog is sitting in a cage.
+ 301   691.58   692.38  His name is Milo.
+ 302   693.18   695.10  He belongs to a family moving away.
+ 303   695.80   696.76  They cannot take him.
+ 304   697.66   698.60  Milo looks at you.
+ 305   698.60   700.60  “Please tell them I’ll behave.”
+ 306   701.52   702.30  You stop walking.
+ 307   703.20   706.24  His owner, a woman named Rachel, stands nearby.
+ 308   707.24   708.34  You know what you should do.
+ 309   709.14   711.90  But you also know you cannot take another animal home.
+ 310   712.74   714.00  You already have Biscuit.
+ 311   714.74   716.32  You already have too many voices.
+ 312   717.38   718.86  You tell Rachel what Milo said.
+ 313   719.56   720.74  She kneels beside the cage.
+ 314   721.44   722.28  She holds his face.
+ 315   723.02   723.82  She starts crying.
+ 316   724.52   725.34  And you walk outside.
+ 317   726.12   727.12  You sit beside the building.
+ 318   727.12   728.86  You stare at your shoes.
+ 319   729.90   733.06  For the first time, understanding animals feels like a punishment.
+ 320   734.22   735.60  Then comes the worst part.
+ 321   736.42   738.84  You discover that animals know things about people.
+ 322   739.64   741.14  Things people never tell anyone.
+ 323   741.96   744.02  A dog knows when its owner cries at night.
+ 324   745.12   747.48  A cat knows which family member gets shouted at.
+ 325   748.04   750.42  A parrot remembers every argument in its home.
+ 326   750.90   753.08  A horse remembers the person who hurt it.
+ 327   753.62   756.04  And now, they tell YOU.
+ 328   756.06   758.78  You start hearing stories you cannot forget.
+ 329   759.82   762.20  A dog asks you to check on an elderly man.
+ 330   762.96   765.00  A crow tells you a little girl has been crying.
+ 331   765.84   768.42  A stray cat tells you someone has been sleeping outside.
+ 332   769.12   769.92  You try to help.
+ 333   770.58   772.20  But every problem leads to another.
+ 334   773.28   774.70  Your phone rings constantly.
+ 335   775.54   777.00  Your mother starts turning it off.
+ 336   777.74   779.54  Your father asks you to take a break.
+ 337   780.18   781.10  You snap at him.
+ 338   781.74   782.80  You regret it immediately.
+ 339   783.58   785.30  But you still cannot stop listening.
+ 340   786.50   789.12  One Saturday, you visit Ifventure Park again.
+ 341   789.72   790.80  You just want five minutes.
+ 342   791.54   792.70  You sit beside the fountain.
+ 343   793.36   795.06  A small bird lands near your shoe.
+ 344   795.74   796.88  “Your friend Noah is here.”
+ 345   797.46   797.98  You turn.
+ 346   798.74   799.38  Noah approaches.
+ 347   800.52   801.56  He has his phone out.
+ 348   802.32   803.28  He wants to apologize.
+ 349   804.22   805.28  You tell him to leave.
+ 350   805.92   806.86  He starts explaining.
+ 351   807.60   808.56  You interrupt him.
+ 352   809.26   810.20  Then a squirrel speaks.
+ 353   810.98   811.84  “He’s still recording.”
+ 354   811.84   813.24  You look down.
+ 355   814.38   815.74  Noah’s phone is pointed at you.
+ 356   816.28   817.04  You grab it.
+ 357   817.68   818.58  You delete the video.
+ 358   819.34   820.46  Then you hear something worse.
+ 359   821.38   822.38  The squirrel continues.
+ 360   823.32   824.04  “There’s another one.”
+ 361   824.74   825.78  You turn the phone over.
+ 362   826.72   827.88  Another recording is running.
+ 363   828.70   829.44  You look at Noah.
+ 364   830.06   831.02  He reaches for it.
+ 365   831.64   832.42  You step back.
+ 366   833.18   834.10  You tell him everything.
+ 367   834.90   836.76  You tell him how much he has hurt you.
+ 368   836.76   840.04  You even reveal something the animals told you.
+ 369   840.76   843.60  His father has been secretly selling his gaming equipment.
+ 370   844.54   845.66  Noah goes completely still.
+ 371   846.46   848.16  You know you should not have said it.
+ 372   848.46   849.46  But you already have.
+ 373   850.12   850.94  He walks away.
+ 374   851.56   852.44  He doesn’t look back.
+ 375   853.64   855.88  That evening, Lily finds you in the kitchen.
+ 376   856.64   857.68  She is holding a drawing.
+ 377   858.32   860.08  It shows you surrounded by animals.
+ 378   860.84   862.56  She has drawn herself beside you.
+ 379   863.08   864.04  You look at it.
+ 380   864.50   865.90  Then you hear a bird outside.
+ 381   866.88   868.62  “Your sister wants you to come outside.”
+ 382   869.36   870.10  You don’t move.
+ 383   871.06   871.44  Lily waits.
+ 384   872.28   873.74  You keep staring at the drawing.
+ 385   874.42   875.52  She puts it on the table.
+ 386   876.20   876.86  Then she leaves.
+ 387   877.68   878.50  Your mother enters.
+ 388   879.58   880.52  She sees the drawing.
+ 389   881.26   882.52  She sees your untouched dinner.
+ 390   883.24   884.90  She places a fork beside your plate.
+ 391   885.86   887.06  “Small things still count, Cody.”
+ 392   887.80   888.44  You look at her.
+ 393   889.06   889.74  She sits down.
+ 394   890.42   891.42  You have nothing to say.
+ 395   892.30   894.10  By the first week of summer, you disappear.
+ 396   894.84   896.16  You stop accepting interviews.
+ 397   896.92   898.20  You stop attending events.
+ 398   898.94   901.46  You even stop visiting the Ifventure Wildlife Center.
+ 399   902.24   903.54  Your family tries everything.
+ 400   904.28   905.48  Your father takes you fishing.
+ 401   906.62   908.32  Your mother makes your favorite dinner.
+ 402   909.08   911.30  Lily leaves animal drawings outside your door.
+ 403   912.16   913.16  Nothing seems to work.
+ 404   913.88   915.52  Then an invitation arrives.
+ 405   916.40   918.40  The Ifventure River Festival wants you.
+ 406   919.04   920.56  It’s the biggest event in town.
+ 407   921.50   924.32  The organizers expect exactly 12,000 people.
+ 408   925.08   927.83  They offer your family $500,000.
+ 409   928.04   929.50  All you need to do is appear.
+ 410   930.22   930.82  You refuse.
+ 411   931.76   933.12  Then your mother explains something.
+ 412   933.88   935.50  The money could pay your father’s debts.
+ 413   936.24   937.68  It could cover Lily’s school fees.
+ 414   938.52   940.56  It could finally give your family breathing room.
+ 415   941.24   941.70  You agree.
+ 416   942.46   944.14  On Saturday, the festival begins.
+ 417   949.68   950.55  The entire Ifventure Riverwalk is packed.
+ 418   950.56   950.72  There are food stalls.
+ 419   950.32   951.36  There are music performances.
+ 420   952.38   953.46  There are animal displays.
+ 421   954.36   955.68  There are cameras everywhere.
+ 422   956.52   958.10  You stand on a huge stage.
+ 423   958.96   961.32  A presenter named Oliver holds the microphone.
+ 424   962.08   963.14  He introduces you.
+ 425   964.12   965.46  The crowd starts chanting.
+ 426   966.18   967.94  “ANIMAL BOY! ANIMAL BOY!”
+ 427   968.72   969.58  You wave awkwardly.
+ 428   970.40   971.80  You feel like a chicken at a wedding.
+ 429   972.58   974.40  Then Oliver brings out a special guest.
+ 430   975.22   977.22  An African grey parrot named Professor.
+ 431   977.22   980.92  Professor belongs to the Ifventure Wildlife Center.
+ 432   981.72   982.88  He sits on a wooden stand.
+ 433   983.84   984.98  Oliver asks you to translate.
+ 434   985.64   986.12  You listen.
+ 435   986.78   987.64  Professor looks around.
+ 436   988.34   988.88  Then he speaks.
+ 437   989.90   991.64  “Someone here smells like boiled socks.”
+ 438   992.62   993.64  The crowd explodes.
+ 439   994.60   996.10  Oliver nearly drops the microphone.
+ 440   996.82   997.32  You laugh.
+ 441   998.14  1000.56  For the first time in months, things feel normal.
+ 442  1001.34  1002.86  Then a crow lands on the stage.
+ 443  1003.58  1004.58  You recognize her.
+ 444  1004.58  1006.22  Her name is Midnight.
+ 445  1007.80  1009.50  She usually visits Ifventure Park.
+ 446  1010.16  1011.88  But today, she looks different.
+ 447  1012.62  1013.48  Her feathers are wet.
+ 448  1014.22  1015.42  Her breathing is fast.
+ 449  1016.46  1017.74  “Cody. The water is coming.”
+ 450  1018.36  1019.20  You stop smiling.
+ 451  1020.02  1020.56  “What water?”
+ 452  1021.70  1022.86  She points toward the river.
+ 453  1023.56  1026.24  “The river is angry. The ground is shaking.”
+ 454  1027.06  1028.18  You look toward the river.
+ 455  1028.92  1029.68  It looks normal.
+ 456  1030.50  1031.84  Then a second bird arrives.
+ 457  1032.62  1033.20  Then a third.
+ 458  1033.90  1035.88  A group of ducks rushes from the water.
+ 459  1037.14  1037.84  They are all shouting.
+ 460  1038.66  1039.48  “The tunnel is filling!”
+ 461  1040.18  1041.06  “Get away from the river!”
+ 462  1041.76  1043.10  “The little humans are trapped!”
+ 463  1043.96  1044.90  You look at the audience.
+ 464  1045.86  1046.86  Oliver thinks you’re joking.
+ 465  1047.58  1048.96  Then you hear another voice.
+ 466  1049.98  1050.42  A rat.
+ 467  1051.18  1052.64  It runs across the stage.
+ 468  1053.36  1054.44  “The wall is breaking!”
+ 469  1055.24  1056.14  Your stomach drops.
+ 470  1057.08  1058.46  You grab Oliver’s microphone.
+ 471  1059.12  1060.68  You tell everyone to move away.
+ 472  1061.52  1062.32  Some people laugh.
+ 473  1063.74  1064.58  Others start recording.
+ 474  1065.52  1068.28  Then a loud CRACK comes from the riverbank.
+ 475  1069.18  1069.94  The ground shakes.
+ 476  1070.88  1073.18  Water bursts through a section of the embankment.
+ 477  1073.92  1074.92  People start screaming.
+ 478  1075.70  1077.34  The festival turns into chaos.
+ 479  1078.50  1079.90  You hear thousands of voices.
+ 480  1080.74  1082.54  But this time, they’re not human.
+ 481  1083.60  1084.60  Dogs are barking warnings.
+ 482  1085.56  1086.98  Birds are calling from rooftops.
+ 483  1087.96  1089.26  Rats are rushing through drains.
+ 484  1090.30  1091.58  Ducks are leading their young away.
+ 485  1091.58  1094.24  A horse pulls against its handler.
+ 486  1094.96  1096.64  Every animal is trying to escape.
+ 487  1097.56  1098.38  Then you hear the voice.
+ 488  1099.18  1100.16  It’s Biscuit.
+ 489  1100.96  1103.56  “Cody! Lily is near the lower walkway!”
+ 490  1104.22  1105.36  You turn toward your mother.
+ 491  1106.32  1107.20  Lily is missing.
+ 492  1107.96  1109.56  Your mother starts searching the crowd.
+ 493  1110.30  1111.92  Your father runs toward the exit.
+ 494  1112.66  1113.82  You hear Biscuit again.
+ 495  1114.56  1116.12  “She’s inside the old service tunnel!”
+ 496  1116.82  1117.80  You look toward the river.
+ 497  1118.46  1120.72  The tunnel sits beneath the walkway.
+ 498  1121.56  1123.02  Water is already rushing inside.
+ 499  1123.70  1124.14  You run.
+ 500  1124.80  1126.18  Your father shouts after you.
+ 501  1126.68  1127.40  You don’t stop.
+ 502  1128.20  1130.56  A security guard named Daniel grabs your shoulder.
+ 503  1131.52  1133.24  He tells you the tunnel is dangerous.
+ 504  1133.94  1134.68  You pull away.
+ 505  1135.38  1136.60  You hear a small voice.
+ 506  1137.50  1137.62  “Cody?”
+ 507  1138.34  1138.88  It’s Lily.
+ 508  1139.58  1140.86  You run toward the entrance.
+ 509  1141.54  1142.78  The water reaches your knees.
+ 510  1143.54  1144.48  You hear her crying.
+ 511  1145.46  1146.36  Then another voice.
+ 512  1147.10  1147.60  A dog.
+ 513  1148.28  1149.22  His name is Rocket.
+ 514  1150.02  1151.88  He belongs to a family near the festival.
+ 515  1152.62  1154.34  He stands beside a broken barrier.
+ 516  1155.16  1156.40  “She’s behind that metal door.”
+ 517  1157.14  1158.16  You push against it.
+ 518  1159.04  1160.04  It doesn’t move.
+ 519  1160.78  1161.64  You hear Lily again.
+ 520  1162.52  1163.62  “Cody, I’m scared.”
+ 521  1164.50  1165.36  You grab the handle.
+ 522  1166.04  1166.46  You pull.
+ 523  1167.28  1167.46  Nothing.
+ 524  1168.32  1169.30  Then you hear something else.
+ 525  1169.96  1170.76  A group of rats.
+ 526  1172.04  1173.00  They know the tunnel.
+ 527  1173.56  1175.16  They know where the maintenance hatch is.
+ 528  1175.86  1177.54  “Behind the pipe. There’s another way.”
+ 529  1178.36  1179.38  You crawl toward it.
+ 530  1179.98  1180.70  The water rises.
+ 531  1181.56  1182.38  You find the hatch.
+ 532  1183.04  1183.80  You pull it open.
+ 533  1185.00  1186.04  Inside, you see Lily.
+ 534  1186.76  1188.52  She is holding a small brown dog.
+ 535  1189.16  1191.18  It’s a stray she has named Biscuit Junior.
+ 536  1191.94  1192.78  You reach for her.
+ 537  1193.36  1194.24  She shakes her head.
+ 538  1194.92  1195.68  “The puppy is hurt.”
+ 539  1196.42  1197.30  You look at the dog.
+ 540  1198.40  1199.84  Its back leg is trapped.
+ 541  1200.56  1201.32  You hear a voice.
+ 542  1202.22  1203.10  “Please don’t leave me.”
+ 543  1203.76  1204.30  You look at Lily.
+ 544  1205.04  1205.76  Then at the puppy.
+ 545  1206.54  1208.96  Behind you, the tunnel begins filling faster.
+ 546  1209.76  1210.62  You could leave the puppy.
+ 547  1211.62  1213.22  You could carry Lily out.
+ 548  1213.90  1215.50  You could get everyone to safety.
+ 549  1216.08  1217.70  But Lily refuses to move.
+ 550  1218.40  1219.60  You hear another sound.
+ 551  1220.30  1221.82  A deep, low rumble.
+ 552  1222.36  1223.68  The tunnel ceiling shakes.
+ 553  1224.44  1225.32  You look at the puppy.
+ 554  1226.40  1227.48  You look at your sister.
+ 555  1228.32  1229.54  Then you hear your mother’s voice.
+ 556  1230.64  1231.96  “Small things still count, Cody.”
+ 557  1232.82  1234.08  You remember all those years.
+ 558  1234.96  1236.24  All those ordinary mornings.
+ 559  1237.16  1239.00  All those times she repeated it.
+ 560  1239.92  1240.80  You reach for the puppy.
+ 561  1241.42  1243.12  You pull its trapped leg free.
+ 562  1243.94  1244.90  Lily grabs your hand.
+ 563  1245.58  1246.52  You carry the puppy.
+ 564  1247.18  1248.64  You guide Lily toward the hatch.
+ 565  1249.58  1251.88  Outside, emergency workers are waiting.
+ 566  1252.80  1254.32  They pull all three of you out.
+ 567  1254.98  1256.26  Your mother runs toward you.
+ 568  1256.72  1257.52  She grabs Lily.
+ 569  1258.26  1259.36  Your father takes the puppy.
+ 570  1259.98  1261.34  You fall onto the wet ground.
+ 571  1262.02  1263.10  Then the tunnel collapses.
+ 572  1263.94  1264.96  The crowd goes silent.
+ 573  1265.92  1267.94  For several seconds, nobody moves.
+ 574  1268.68  1269.86  Then the cheering begins.
+ 575  1270.68  1271.90  You have saved your sister.
+ 576  1272.60  1273.86  You have rescued the puppy.
+ 577  1274.54  1275.88  You have helped people escape.
+ 578  1276.52  1277.90  The cameras capture everything.
+ 579  1278.70  1280.94  Your name appears across every screen.
+ 580  1281.54  1283.00  The news calls you a HERO.
+ 581  1283.74  1286.34  The festival organizers offer another $1 million.
+ 582  1287.48  1289.56  A television network offers a documentary.
+ 583  1290.38  1293.18  A wildlife foundation offers you a permanent position.
+ 584  1294.36  1296.04  You have everything you once wanted.
+ 585  1296.70  1297.52  But you look at Lily.
+ 586  1298.20  1299.26  She is holding the puppy.
+ 587  1300.00  1300.88  Her hands are shaking.
+ 588  1301.70  1302.46  You look at your mother.
+ 589  1303.24  1304.70  She is holding your father’s hand.
+ 590  1305.72  1306.76  You finally understand.
+ 591  1307.44  1310.40  The best thing you can do with this power isn’t becoming famous.
+ 592  1310.40  1312.74  It’s knowing when someone needs help.
+ 593  1313.62  1314.54  You kneel beside Lily.
+ 594  1315.06  1316.08  You look at the puppy.
+ 595  1316.66  1317.88  Then you look at your mother.
+ 596  1318.42  1319.60  You give her saying back.
+ 597  1320.12  1321.62  “Small things still count, Mom.”
+ 598  1322.20  1322.74  She smiles.
+ 599  1322.74  1324.50  And she holds your face.
+ 600  1325.06  1327.22  For once, you don’t hear anything else.
+ 601  1327.70  1328.50  Not the birds.
+ 602  1329.14  1329.82  Not the dogs.
+ 603  1331.00  1331.90  Not the insects.
+ 604  1332.54  1333.42  Just your family.
+ 605  1334.16  1334.98  And that is enough.
+ 606  1335.70  1341.84  By the end of summer, the Ifventure Wildlife Center opens a new rescue program, and you help run it.
+ 607  1342.44  1345.56  Noah apologizes, and you slowly become friends again.
+ 608  1346.84  1352.60  Derek Collins stops complaining about your basketball, mostly because Princess now sleeps in his garden shed.
+ 609  1353.32  1356.32  Your father clears his debts and starts his own repair business.
+ 610  1357.34  1359.86  Lily keeps the rescued puppy and names him Peanut.
+ 611  1360.94  1364.66  Biscuit finally accepts his new bed, but only when nobody is watching.
+ 612  1364.66  1368.70  And you learn to turn down the animal voices whenever you need some quiet.
+ 613  1369.64  1371.02  Well, almost all of them.
+ 614  1371.62  1373.44  One evening, you return to the kitchen.
+ 615  1374.08  1375.04  You open the cupboard.
+ 616  1375.88  1377.26  You grab the cereal box.
+ 617  1377.98  1379.20  You pour yourself a bowl.
+ 618  1380.06  1381.40  Biscuit sits beside the fridge.
+ 619  1382.26  1383.14  He looks at you.
+ 620  1383.62  1384.26  Then he speaks.
+ 621  1385.38  1387.18  “Cody, we need to discuss something.”
+ 622  1387.80  1388.40  You freeze.
+ 623  1389.20  1390.00  He tilts his head.
+ 624  1390.98  1393.00  “Your mother is hiding chicken in the freezer.”
+ 625  1393.72  1394.58  You stare at him.
+ 626  1395.40  1396.18  He stares back.
+ 627  1397.02  1397.96  Then he adds something.
+ 628  1398.80  1401.02  “Also, I’ve been thinking about your haircut.”
+ 629  1401.86  1403.44  You slowly put down the cereal.
+ 630  1404.26  1405.46  Some things never change.
+ 631  1406.56  1408.22  And honestly, you wouldn’t want them to.
+ 632  1408.90  1409.44  But be honest.
+ 633  1410.22  1413.62  If you could understand every animal on Earth, would you take the deal?
+ 634  1414.28  1416.74  Even if you had to hear EVERYTHING they had to say?
+ 635  1417.42  1418.86  Or would you rather keep the mystery?
