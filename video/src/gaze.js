@@ -6,6 +6,17 @@ import { CAST } from './cast.js';
 import { faceOf } from './dsl.js';
 
 const HANG = 2.2, ANTIC = 0.2;
+// objects worth looking at: height of their middle above the prop's base (prop units)
+const THING = { wallet: 40, phone: 75, contract: 115, money: 30, idcard: 45, envelope: 70, tuna: 25, bowl: 40, plate: 15, sandwich: 40, drawing: 120, thermometer: 75,
+  basketball: 60, flowers: 100, dogBed: 45, tray: 20, fork: 90, backpack: 110, hatch: 110, slab: 60, tv: 200, speaker: 150, car: 170, bicycle: 90, fridgeNew: 400,
+  cageFront: 180, cereal: 125, lunchbox: 70, vase: 60, moneyJar: 90 };
+// holding something in front: where it is, as a fraction of the face height below the face
+const HELD = { holdFront: 0.42, kneelHold: 0.45, phoneFront: 0.3, holdR: 0.4, holdL: 0.4, holdUp: 0.12 };
+const POINT = { pointR: [1, 0], pointL: [-1, 0], pointUpR: [1, -1] };
+const CARRIED = new Set(['mic', 'rod', 'basketball', 'lunchbox', 'lamp', 'cane']); // held, but nothing to look at
+const itemOf = (v) => (Array.isArray(v) ? v[0] : v);
+const poseAt = (a, lt) => { let p = a.pose; if (a.poseT) for (const [tt, v] of a.poseT) if (lt >= tt) p = v; return p; };
+const holdAt = (a, lt) => { let h = a.opt?.hold; if (a.sets) for (const [tt, v] of a.sets) if (lt >= tt && v.hold !== undefined) h = v.hold; return h; };
 let segVal = null;
 const P = (i, s) => hash(i * 12.9898 + s * 78.233);
 const sv = (a, p, lt) => segVal(a.segs[p] || [], lt, a.base[p]);
@@ -26,8 +37,10 @@ export function prepGaze(sh, words, sv0) {
     a.spk = iv;
   }
   sh.qiv = []; for (const w of words) if (w.q) { const s0 = w.s - sh.t0 - 0.05, e = w.e - sh.t0 + 0.18, L = sh.qiv[sh.qiv.length - 1]; if (L && s0 - L[1] < 0.9) L[1] = e; else sh.qiv.push([s0, e]); }
-  sh.snd = (sh.fx || []).filter((f) => f.k === 'waves' || f.k === 'notes' || f.k === 'voices')
+  const EYE_FX = { waves: 1, notes: 1, voices: 1, spray: 1, splash: 1, shock: 1, steam: 1, drip: 1, zzz: 1, debris: 1, sparkle: 1 };
+  sh.snd = (sh.fx || []).filter((f) => EYE_FX[f.k] && (f.k !== 'sparkle' || (f.x !== undefined && (f.r ?? 300) <= 330)))
     .map((f) => ({ f, a: f.at !== undefined ? sh.tm(f.at) : 0, b: f.until !== undefined ? sh.tm(f.until) : 1e9 }));
+  sh.things = sh.actors.filter((b) => b.k.startsWith('p:') && !b.screen && THING[b.k.slice(2)] !== undefined);
 }
 
 function facePos(b, lt) {
@@ -38,6 +51,7 @@ function facePos(b, lt) {
   return [fx + dx, fy + dy, s, y];
 }
 const alive = (b, lt) => sv(b, 'alpha', lt) > 0.15;
+function thingPos(b, lt) { const x = sv(b, 'x', lt), y = sv(b, 'y', lt), s = sv(b, 's', lt); return [x, y - THING[b.k.slice(2)] * s, s, y]; }
 const big = (b) => !/^a:(ant|fly|bee|mosquito|spider|cockroach|rabbitToy)/.test(b.k);
 // close-ups: where is the partner this character was talking with in the neighbouring shots of the same scene (screen side)?
 export function linkScenes(SH) {
@@ -93,20 +107,37 @@ function target(a, lt, sh) {
   // 4. a sound: the eyes go to where it comes from
   for (const s of sh.snd) if (lt >= s.a && lt <= s.b) {
     const f = s.f;
+    if (f.k === 'debris') return toward(me, [((f.x0 ?? 0) + (f.x1 ?? W)) / 2, (f.y ?? 0) + (f.h ?? 900) * 0.3], 'snd');
     if (f.k !== 'voices') return toward(me, [f.x ?? 900, f.y ?? 500], 'snd');
     const n = f.n ?? 10, i = Math.floor((lt - s.a + a.seed) / 2.1) % n, ph = ((lt - s.a) * (f.sp ?? 0.35) + P(i, 1)) % 1;
     return toward(me, [(f.x0 ?? 80) + P(i, 2) * ((f.x1 ?? W - 80) - (f.x0 ?? 80)), (f.y1 ?? 720) - ph * ((f.y1 ?? 720) - (f.y0 ?? 120))], 'snd');
   }
-  // 5. a point of interest in the shot
+  // 5. what you point at, what you hold in front of you
+  const pose = poseAt(a, lt), fl2 = sv(a, 'flip', lt) > 0.5 ? -1 : 1;
+  const things = sh.things.filter((b) => alive(b, lt)).map((b) => [b, thingPos(b, lt)]).filter(([, p]) => Math.abs(p[0] - me[0]) < 1100 * Math.max(me[2], 0.4)).sort((p, q) => Math.abs(p[1][0] - me[0]) - Math.abs(q[1][0] - me[0]));
+  if (a.isP && POINT[pose]) {
+    const [px, up] = POINT[pose], d = px * fl2, cand = [...near, ...things].filter(([, p]) => Math.sign(p[0] - me[0]) === d && Math.abs(p[0] - me[0]) > 60);
+    if (cand.length && !up) return toward(me, cand[0][1], 'point');
+    return { turn: d * 0.75, pitch: up ? -0.6 : 0, look: [d, up ? -0.9 : 0], why: 'point' };
+  }
+  const hold = holdAt(a, lt), hR = hold && hold.R && !CARRIED.has(itemOf(hold.R)), hL = hold && hold.L && !CARRIED.has(itemOf(hold.L));
+  const r0 = hash(Math.floor((Math.max(lt, 1.2) + a.seed * 4) / 2.9) * 5.3 + a.seed * 13);
+  if (a.isP && (hR || hL) && HELD[pose] !== undefined && r0 < 0.72) {
+    const side = hR && !hL ? 1 : hL && !hR ? -1 : 0, fh = me[3] - me[1];
+    return toward(me, [me[0] + side * fl2 * fh * 0.18, me[1] + fh * HELD[pose]], 'held');
+  }
+  // 6. a point of interest in the shot
   const per = 2.4 + hash(a.seed * 3.1) * 1.6, seg = Math.floor((Math.max(lt, 1.2) + a.seed * 5) / per), r = hash(seg * 3.7 + a.seed * 11);
   if (sh.focus && r < 0.75) return sh.focus === 'cam' ? CAM : toward(me, Array.isArray(sh.focus) ? sh.focus : facePos(sh.byId[sh.focus], lt), 'focus');
   // 6. idle: glance at each other (someone at a similar depth), now and then at the camera
   const peers = near.filter(([b, p]) => Math.abs(p[3] - me[3]) < 190 * Math.max(me[2], 0.5));
   if (peers.length) {
-    if (r < 0.62) return toward(me, peers[0][1], 'idle');
+    if (r < 0.5) return toward(me, peers[0][1], 'idle');
+    if (r < 0.7 && things.length) return toward(me, things[0][1], 'thing');
     if (r < 0.85 || !a.isP) { const hum = !a.isP && peers.find(([b]) => b.isP); return toward(me, (hum || peers[1] || peers[0])[1], 'idle'); }
     return CAM;
   }
+  if (things.length && r < 0.6) return toward(me, things[0][1], 'thing');
   if (a.off) { if (r < 0.62) return offLook(a); if (r < 0.82) return CAM; }
   // alone: between the room and the camera
   const dir = me[0] < 900 ? 1 : me[0] > 1020 ? -1 : hash(a.seed * 7) < 0.5 ? -1 : 1;

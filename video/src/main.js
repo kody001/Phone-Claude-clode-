@@ -55,8 +55,8 @@ function prepActor(a, shot) {
   for (const [t, ch] of kfs) {
     const d = ch.d ?? 0.35, e = ch.e ?? 'io';
     for (const p of ['x', 'y', 's', 'rot', 'alpha', 'tilt', 'lean', 'sit', 'kneel', 'flip']) if (ch[p] !== undefined) add(p, t, p === 'flip' ? 0 : d, ch[p], e, num);
-    if (ch.pose) add('arms', t, ch.pd ?? 0.22, (POSE[ch.pose] || POSE.stand).arms, 'io', arr2);
-    if (ch.arms) add('arms', t, ch.pd ?? 0.22, ch.arms, 'io', arr2);
+    if (ch.pose) { add('arms', t, ch.pd ?? 0.22, (POSE[ch.pose] || POSE.stand).arms, 'io', arr2); (a.poseT = a.poseT || []).push([t, ch.pose]); }
+    if (ch.arms) { add('arms', t, ch.pd ?? 0.22, ch.arms, 'io', arr2); (a.poseT = a.poseT || []).push([t, null]); }
     if (ch.face) add('face', t, ch.fd ?? 0.16, typeof ch.face === 'object' ? ch.face : FACE[ch.face] || {}, 'io', blendFace);
     if (ch.walk) { const [tx, ty] = ch.walk, dd = ch.d ?? 1.2; a.walks.push([t, t + dd, ch.run ? 1 : 0, cur.x, tx, cur.y, ty ?? cur.y]); add('x', t, dd, tx, 'lin', num); if (ty !== undefined) add('y', t, dd, ty, 'lin', num); }
     if (ch.anim !== undefined) (a.anims = a.anims || []).push([t, ch.anim]);
