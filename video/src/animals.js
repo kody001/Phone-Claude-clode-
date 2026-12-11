@@ -23,7 +23,7 @@ function brows(x, cx, cy, gap, F) {
   x.restore();
 }
 // a front-facing head turns toward whoever it listens to: the face slides across the head, the eyes follow
-function faceTurn(x, S, amt) { const tn = clamp(S.turn ?? 0, -1, 1); x.save(); x.translate(tn * amt, 0); x.scale(1 - Math.abs(tn) * 0.1, 1); }
+function faceTurn(x, S, amt) { const tn = clamp(S.turn ?? 0, -1, 1), pt = clamp(S.pitch ?? 0, -1, 1); x.save(); x.translate(tn * amt, pt * amt * 0.6); x.scale(1 - Math.abs(tn) * 0.1, 1 - Math.abs(pt) * 0.06); }
 const eyeOff = (F) => [clamp(F.look?.[0] ?? 0, -1, 1) * 3.5, clamp(F.look?.[1] ?? 0, -1, 1) * 3];
 // ---------- dog ----------
 function dog(x, S, v) {
