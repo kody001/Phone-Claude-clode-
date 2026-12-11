@@ -10,7 +10,7 @@ export default function (S, h) {
   // 22 The first week, life becomes ridiculously easy.
   { const c = cody(980, 1000, { pose: 'armsUp', face: 'happy', anim: 'bounce' }); S(22, 22, { bg: 'street', actors: [c, bis(1350, 1010, { opt: { happy: true } })], cam: cam(1060, 560, 1.15, 1000, 540, 1.25), over: [lab('WEEK ONE', '📅')], cap: { y: 290 }, fx: [{ k: 'sparkle', x: 980, y: 520, r: 320 }], tr: 'dip', sfx: [['ding', 0.1, 0.5]] }); }
   // 23 You wake up on Monday morning.
-  { const c = cody(620, 930, { sit: 1, pose: 'armsUp', face: 'tired', kf: [[0.5, { face: 'calm' }]] }); S(23, 23, { bg: 'bedroom', actors: [c], cam: MS(c, 1.5), over: [lab('MONDAY', '☀', '#ffb84a')], cap: { y: 290, x: 1100 }, sfx: [['chirp', 0.1, 0.4], ['yawn', 0.3, 0.4]] }); }
+  { const c = cody(620, 880, { sit: 1, pose: 'armsUp', face: 'tired', kf: [[0.5, { face: 'calm' }]] }); S(23, 23, { bg: 'bedroom', actors: [c], cam: MS(c, 1.5), over: [lab('MONDAY', '☀', '#ffb84a')], cap: { y: 290, x: 1100 }, sfx: [['chirp', 0.1, 0.4], ['yawn', 0.3, 0.4]] }); }
   // 24 Biscuit follows you into the bathroom.
   { const c = cody(-150, 1010, { kf: [[0, { walk: [760], d: 1.5 }]] }), b = bis(-500, 1010, { opt: { pose: 'walk' }, kf: [[0.15, { walk: [380], d: 1.5 }]], s: 0.85 }); S(24, 24, { bg: 'bathroom', actors: [c, b], cam: cam(700, 560, 1.1, 640, 560, 1.15), sfx: [['steps', 0, 0.4], ['door', 0, 0.3]] }); }
   // 25 "Your mother is making eggs."

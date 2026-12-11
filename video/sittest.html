@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><body style="margin:0;background:#222"><canvas id="cv" width="2400" height="900"></canvas><script type="module">
+import { loadAssets } from './src/assets.js';
+import { drawChar, POSE, FACE } from './src/chars.js';
+import { CAST } from './src/cast.js';
+await loadAssets();
+const x = document.getElementById('cv').getContext('2d'); x.fillStyle = '#8a7aa8'; x.fillRect(0, 0, 2400, 900);
+x.fillStyle = '#5a4a6a'; x.fillRect(0, 400, 2400, 500);
+const arms = POSE[new URLSearchParams(location.search).get('pose') || 'stand'].arms;
+[['cody', 1], ['cody', 2], ['grace', 1], ['grace', 2], ['unhoused', 1], ['unhoused', 2], ['helen', 1], ['cryGirl', 1]].forEach(([k, sit], i) => {
+  const X = 150 + i * 290, Y = sit === 2 ? 700 : 760;
+  if (sit === 1) { x.fillStyle = '#b8a0d8'; x.fillRect(X - 130, Y - 170 * (CAST[k].kid ? 0.6 : 1), 260, 40); }
+  x.fillStyle = '#fff'; x.fillRect(X - 140, Y, 280, 2);
+  drawChar(x, CAST[k], { x: X, y: Y, s: 0.45, sit, arms: sit === 2 ? [[0.32, -0.55], [0.32, -0.55]] : arms, face: FACE.sad, t: 0 });
+});
+window.DONE = true;
+</script></body></html>

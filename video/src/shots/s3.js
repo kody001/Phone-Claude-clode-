@@ -9,7 +9,7 @@ export default function (S, h) {
   // 76 On Thursday, you visit the Ifventure Park.
   { const c = cody(1500, 1010, { kf: [[0, { walk: [1000], d: 2.4 }]], face: 'happy' }); S(76, 76, { ...PK, actors: [c], cam: cam(1150, 540, 1.05, 1050, 540, 1.12), over: [lab('THURSDAY', '🌳', '#8ae07a')], cap: { y: 290 }, fx: [leaves], tr: 'dip', sfx: [['birds', 0, 0.35]] }); }
   // 77 You sit beneath a tree.
-  const sitC = (o = {}) => cody(470, 930, { sit: 1, face: 'calm', ...o });
+  const sitC = (o = {}) => cody(470, 930, { sit: 2, pose: 'knees', face: 'calm', ...o });
   { const c = sitC(); S(77, 77, { ...PK, actors: [c], cam: cam(560, 600, 1.4, 540, 600, 1.45), fx: [leaves] }); }
   // 78 A squirrel approaches.
   const pea = (o = {}) => N('squirrel', 760, 960, 0.9, o);

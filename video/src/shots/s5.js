@@ -15,18 +15,18 @@ export default function (S, h) {
   // 207 It starts with a headache.
   { const c = cody(960, 1010, { pose: 'headGrab', face: { brow: -0.4, ang: -0.3, lid: 0.6 }, anim: 'tremble' }); S(207, 207, { bg: 'void', actors: [c], cam: CU(c, 2.1, { push: 1.08 }), fx: [{ k: 'shock', x: 960, y: 300, s: 1.1, c: '#ff5a6a' }], sfx: [['throb', 0, 0.5]] }); }
   // 208 You wake up at 3:12 in the morning.
-  { const c = cody(620, 930, { sit: 1, face: 'shock', pose: 'stand' }); S(208, 208, { ...NIGHT, actors: [c], cam: cam(800, 600, 1.2), over: [{ k: 'clock', text: '3:12', at: 0.15, x: 1400, y: 300 }], tr: 'dip', sfx: [['tick', 0.15, 0.4]] }); }
+  { const c = cody(620, 880, { sit: 1, face: 'shock', pose: 'stand' }); S(208, 208, { ...NIGHT, actors: [c], cam: cam(800, 600, 1.2), over: [{ k: 'clock', text: '3:12', at: 0.15, x: 1400, y: 300 }], tr: 'dip', sfx: [['tick', 0.15, 0.4]] }); }
   // 209 A dog is barking outside.
   const dg = (o = {}) => N('dog:rocket', 1100, 1010, 0.9, { face: 'angry', ...o });
   { const d = dg({ anim: 'bounce', face: { mouth: 0.6, brow: -0.5, ang: 0.4 } }); S(209, 209, { ...SN, actors: [d], cam: cam(1050, 800, 1.6), fx: [talkFx(1180, 780)], sfx: [['bark', 0.05, 0.55], ['bark', 0.45, 0.5]] }); }
   // 210 You hear every word.
-  { const c = cody(620, 930, { sit: 1, face: 'stare' }); S(210, 210, { ...NIGHT, actors: [c], cam: CU(c, 2.6, { push: 1.1 }) }); }
+  { const c = cody(620, 880, { sit: 1, face: 'stare' }); S(210, 210, { ...NIGHT, actors: [c], cam: CU(c, 2.6, { push: 1.1 }) }); }
   // 211 "Someone is walking near the gate."
   { const d = dg({ talk: true, face: 'focus' }); S(211, 211, { ...SN, actors: [d], cam: CU(d, 2.4), cap: { y: 220 } }); }
   // 212 You turn over.
-  { const c = cody(620, 930, { sit: 1, face: { closed: true }, kf: [[0.3, { flip: 1, tilt: 0.25, d: 0.3 }]] }); S(212, 212, { ...NIGHT, actors: [c], cam: MS(c, 1.6), sfx: [['rustle', 0.3, 0.4]] }); }
+  { const c = cody(620, 880, { sit: 1, face: { closed: true }, kf: [[0.3, { flip: 1, tilt: 0.25, d: 0.3 }]] }); S(212, 212, { ...NIGHT, actors: [c], cam: MS(c, 1.6), sfx: [['rustle', 0.3, 0.4]] }); }
   // 213 Then another voice comes.
-  { const c = cody(620, 930, { sit: 1, face: { closed: true }, tilt: 0.25, flip: 1, kf: [[0.5, { face: 'stare' }]] }); S(213, 213, { ...NIGHT, actors: [c], cam: CU(c, 2.8) }); }
+  { const c = cody(620, 880, { sit: 1, face: { closed: true }, tilt: 0.25, flip: 1, kf: [[0.5, { face: 'stare' }]] }); S(213, 213, { ...NIGHT, actors: [c], cam: CU(c, 2.8) }); }
   // 214 A pigeon.  215 "There's a cat on the roof."
   { const p = N('bird:pigeon', 1560, 520, 0.8, { face: 'focus' }); S(214, 214, { ...NIGHT, actors: [p], cam: CU(p, 2.6), sfx: [['coo', 0.1, 0.45]] }); }
   { const p = N('bird:pigeon', 1560, 520, 0.8, { talk: true, face: 'worried' }); S(215, 215, { ...NIGHT, actors: [p], cam: CU(p, 3.0), cap: { y: 220 } }); }
@@ -38,11 +38,11 @@ export default function (S, h) {
   { S(218, 218, { ...NIGHT, actors: roaches({ face: 'stare' }), cam: cam(1000, 690, 2.0, 1000, 690, 2.1), sfx: [['scuttle', 0.05, 0.5]] }); }
   { S(219, 219, { ...NIGHT, actors: roaches({ talk: true, face: 'smug' }), cam: cam(1000, 690, 2.3, 1000, 690, 2.5), cap: { y: 220 } }); }
   // 220 You sit up.
-  { const c = cody(620, 930, { sit: 1, face: 'shock', kf: [[0, { y: 990, d: 0 }], [0.05, { y: 930, d: 0.3, e: 'back' }]] }); S(220, 220, { ...NIGHT, actors: [c], cam: MS(c, 1.7), sfx: [['whoosh', 0.05, 0.4]] }); }
+  { const c = cody(620, 880, { sit: 1, face: 'shock', kf: [[0, { y: 990, d: 0 }], [0.05, { y: 930, d: 0.3, e: 'back' }]] }); S(220, 220, { ...NIGHT, actors: [c], cam: MS(c, 1.7), sfx: [['whoosh', 0.05, 0.4]] }); }
   // 221 You cover your ears.
-  { const c = cody(620, 930, { sit: 1, face: 'scared', pose: 'coverEars' }); S(221, 221, { ...NIGHT, actors: [c], cam: CU(c, 2.2) }); }
+  { const c = cody(620, 880, { sit: 1, face: 'scared', pose: 'coverEars' }); S(221, 221, { ...NIGHT, actors: [c], cam: CU(c, 2.2) }); }
   // 222 But covering your ears does nothing.
-  { const c = cody(620, 930, { sit: 1, face: 'worried', pose: 'coverEars', anim: 'shake' }); S(222, 222, { ...NIGHT, actors: [c], cam: MS(c, 1.5), fx: [{ k: 'voices', n: 10, sp: 0.6 }], sfx: [['chatter', 0, 0.45]] }); }
+  { const c = cody(620, 880, { sit: 1, face: 'worried', pose: 'coverEars', anim: 'shake' }); S(222, 222, { ...NIGHT, actors: [c], cam: MS(c, 1.5), fx: [{ k: 'voices', n: 10, sp: 0.6 }], sfx: [['chatter', 0, 0.45]] }); }
   // 223 The voices are inside your understanding now.
   { const c = cody(960, 1010, { face: 'scared', pose: 'headGrab', anim: 'tremble' }); S(223, 223, { bg: 'void', actors: [c], cam: CU(c, 1.9, { push: 1.15 }), fx: [{ k: 'voices', n: 14, sp: 0.5, a: 0.8 }, { k: 'waves', x: 960, y: 300, r: 900, sp: 0.5, a0: 0, a1: 6.3, c: '#9a7aff' }], sfx: [['chatter', 0, 0.5], ['drone', 0, 0.35]] }); }
   // 224 You hear the entire neighborhood.
@@ -146,23 +146,23 @@ export default function (S, h) {
   { S(275, 275, { bg: 'park', actors: [P('bench', 1150, 1000, 1)], cam: cam(960, 540, 1.05, 960, 540, 1.1), grade: { c: '#4a4a7a', a: 0.5, mode: 'multiply' }, over: [lab('END OF THE WEEK', '📅', '#a8a8c8')], cap: { y: 300 }, fx: [{ k: 'leaves', n: 8 }], tr: 'dip', sfx: [['wind', 0, 0.35]] }); }
   // 276 You stop answering interviews.  277 You stop picking up calls.
   { S(276, 276, { bg: 'bedroom', blur: 8, actors: [], over: [{ k: 'calls', items: [{ label: 'TV NETWORK', icon: '📺', c: '#e05a5a', sub: 'Declined', at: 0 }, { label: 'NEWS PODCAST', icon: '🎙', c: '#e05a5a', sub: 'Declined', at: 0.4 }] }], cap: { x: 640, y: 300 }, sfx: [['decline', 0.1, 0.4], ['decline', 0.5, 0.4]] }); }
-  { const c = cody(500, 930, { sit: 1, flip: 1, face: 'sad' }); S(277, 277, { bg: 'bedroom', actors: [c, P('phone', 900, 700, 0.8, { opt: { call: true }, anim: 'shake' })], cam: cam(700, 640, 1.35), grade: { c: '#4a4a7a', a: 0.3, mode: 'multiply' }, fx: [{ k: 'shock', x: 900, y: 620, s: 0.4 }], sfx: [['buzzphone', 0, 0.45]] }); }
+  { const c = cody(500, 880, { sit: 1, flip: 1, face: 'sad' }); S(277, 277, { bg: 'bedroom', actors: [c, P('phone', 900, 700, 0.8, { opt: { call: true }, anim: 'shake' })], cam: cam(700, 640, 1.35), grade: { c: '#4a4a7a', a: 0.3, mode: 'multiply' }, fx: [{ k: 'shock', x: 900, y: 620, s: 0.4 }], sfx: [['buzzphone', 0, 0.45]] }); }
   // 278 Even Lily starts noticing.
   { const l = A('lily', 1350, 1010, 0.6, { face: 'worried' }); S(278, 278, { bg: 'hallDoor', actors: [l], cam: CU(l, 2.0, { dy: 40 }) }); }
   // 279 She brings you a small stuffed rabbit.
-  { const l = A('lily', 1100, 1010, 0.6, { face: 'happy', pose: 'hug', opt: { hold: { R: ['a:rabbitToy', { as: 0.5, y: 60 }] } } }); S(279, 279, { bg: 'bedroom', actors: [cody(500, 930, { sit: 1, face: 'tired' }), l], cam: cam(860, 640, 1.3), sfx: [['squeak', 0.4, 0.25]] }); }
+  { const l = A('lily', 1100, 1010, 0.6, { face: 'happy', pose: 'hug', opt: { hold: { R: ['a:rabbitToy', { as: 0.5, y: 60 }] } } }); S(279, 279, { bg: 'bedroom', actors: [cody(500, 880, { sit: 1, face: 'tired' }), l], cam: cam(860, 640, 1.3), sfx: [['squeak', 0.4, 0.25]] }); }
   // 280 She places it beside your bed.
-  { S(280, 280, { bg: 'bedroom', actors: [N('rabbitToy', 950, 700, 0.6)], cam: cam(950, 620, 2.0, 950, 620, 2.1), fx: [{ k: 'sparkle', x: 950, y: 600, r: 120, n: 5 }] }); }
+  { S(280, 280, { bg: 'bedroom', actors: [N('rabbitToy', 950, 745, 0.6)], cam: cam(950, 620, 2.0, 950, 620, 2.1), fx: [{ k: 'sparkle', x: 950, y: 650, r: 120, n: 5 }] }); }
   // 281 "Maybe this one won't talk."
   { const l = A('lily', 1150, 1010, 0.6, { face: 'happy', talk: true }); S(281, 281, { bg: 'bedroom', actors: [l], cam: CU(l, 2.2), cap: { x: 600, y: 220 } }); }
   // 282 You smile.
-  { const c = cody(500, 930, { sit: 1, face: 'happy' }); S(282, 282, { bg: 'bedroom', actors: [c], cam: CU(c, 2.4) }); }
+  { const c = cody(500, 880, { sit: 1, face: 'happy' }); S(282, 282, { bg: 'bedroom', actors: [c], cam: CU(c, 2.4) }); }
   // 283 Then the rabbit falls off the bed.
-  { const r = N('rabbitToy', 950, 700, 0.6, { kf: [[0.3, { x: 1010, y: 860, rot: 1.4, d: 0.35, e: 'in' }]] }); S(283, 283, { bg: 'bedroom', actors: [r], cam: cam(980, 720, 1.8), sfx: [['thud', 0.65, 0.4]] }); }
+  { const r = N('rabbitToy', 950, 745, 0.6, { kf: [[0.3, { x: 1010, y: 920, rot: 1.4, d: 0.35, e: 'in' }]] }); S(283, 283, { bg: 'bedroom', actors: [r], cam: cam(980, 720, 1.8), sfx: [['thud', 0.65, 0.4]] }); }
   // 284 You hear nothing.  285 For once, nothing.  286 You almost laugh.
-  { const c = cody(500, 930, { sit: 1, face: { brow: 0.4, eye: 1.1 } }); S(284, 284, { bg: 'bedroom', actors: [c], cam: CU(c, 2.6, { push: 1.1 }) }); }
-  { const c = cody(500, 930, { sit: 1, face: 'calm' }); S(285, 285, { bg: 'bedroom', actors: [c], cam: MS(c, 1.6), fx: [{ k: 'glowSpot', x: 500, y: 500, r: 500, a: 0.3 }, { k: 'dust', n: 30 }] }); }
-  { const c = cody(500, 930, { sit: 1, face: 'grin', anim: 'sob' }); S(286, 286, { bg: 'bedroom', actors: [c], cam: CU(c, 2.3), sfx: [['chuckle', 0.1, 0.35]] }); }
+  { const c = cody(500, 880, { sit: 1, face: { brow: 0.4, eye: 1.1 } }); S(284, 284, { bg: 'bedroom', actors: [c], cam: CU(c, 2.6, { push: 1.1 }) }); }
+  { const c = cody(500, 880, { sit: 1, face: 'calm' }); S(285, 285, { bg: 'bedroom', actors: [c], cam: MS(c, 1.6), fx: [{ k: 'glowSpot', x: 500, y: 500, r: 500, a: 0.3 }, { k: 'dust', n: 30 }] }); }
+  { const c = cody(500, 880, { sit: 1, face: 'grin', anim: 'sob' }); S(286, 286, { bg: 'bedroom', actors: [c], cam: CU(c, 2.3), sfx: [['chuckle', 0.1, 0.35]] }); }
   // 287 But the next morning, you discover another problem.
   { S(287, 287, { bg: 'street', actors: [cody(960, 1010, { face: 'tired' })], cam: cam(960, 560, 1.05), tr: 'dip', sfx: [['birds', 0, 0.3]] }); }
   // 288 Animals don't understand personal boundaries.

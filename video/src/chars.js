@@ -41,6 +41,7 @@ export const POSE = {
   pushR: { arms: [[0.14, 0.08], [1.5, 1.4]] },
   pull: { arms: [[1.1, 0.6], [1.1, 0.6]] },
   kneelHold: { arms: [[0.4, -1.1], [0.4, -1.1]] },
+  knees: { arms: [[0.32, -0.55], [0.32, -0.55]] },
   hug: { arms: [[0.7, -1.6], [0.7, -1.6]] },
   crossed: { arms: [[0.35, -1.45], [0.4, -1.55]] },
   fists: { arms: [[0.55, -0.4], [0.55, -0.4]] },
@@ -267,6 +268,21 @@ function drawLeg(ctx, R, mode, side, L, bottom, shoe, skin) {
   const ax = kx + Math.sin(L[1]) * side * R.shin, ay = ky + Math.cos(L[1]) * R.shin;
   return legSegs(ctx, R, mode, side, hx, hy, kx, ky, ax, ay, bottom, shoe);
 }
+// sitting on the ground with the knees drawn up (front view): the shins rise in front of the body
+function kneesUp(ctx, R, mode, side, bottom, shoe) {
+  const hx = side * R.hipW * 0.5, hy = R.hipY - 6, kx = side * R.hipW * 0.98, ky = R.hipY - R.thigh * 0.62, ax = side * R.hipW * 0.8, ay = R.hipY + 2;
+  legSegs(ctx, R, mode, side, hx, hy, kx, ky, ax, ay, bottom, shoe);
+  kneeShine(ctx, kx, ky, R, bottom);
+}
+// seated on a chair, bed or bench: the thighs point at the camera, so the knees read as round caps over the lap
+function kneeCap(ctx, R, side, L, bottom) {
+  const hx = side * R.hipW * 0.55, hy = R.hipY - 10, kx = hx + Math.sin(L[0]) * side * R.thigh * (L[2] ?? 1), ky = hy + Math.cos(L[0]) * R.thigh * (L[2] ?? 1);
+  kneeShine(ctx, kx, ky, R, bottom);
+}
+function kneeShine(ctx, kx, ky, R, bottom) {
+  const B = bottom || { t: 'jeans', c: '#1f2c57' }, bare = B.t === 'shorts' || B.t === 'skirt' || B.t === 'none', c = bare ? R.skin[1] : B.c, r = R.legR[0] * 1.08;
+  ctx.save(); ctx.beginPath(); ctx.ellipse(kx, ky, r, r * 0.86, 0, 0, TAU); const g = ctx.createRadialGradient(kx - r * 0.3, ky - r * 0.35, 1, kx, ky, r); g.addColorStop(0, shade(c, 0.28)); g.addColorStop(0.6, c); g.addColorStop(1, shade(c, -0.25)); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = rgba('#2a1420', 0.45); ctx.stroke(); ctx.restore();
+}
 function legSegs(ctx, R, mode, side, hx, hy, kx, ky, ax, ay, bottom, shoe, foot) {
   const B = bottom || { t: 'jeans', c: '#1f2c57' }, [r0, r1] = R.legR;
   const cap = (x0, y0, x1, y1, a, b, c) => (mode === 'clay' ? clayCap(ctx, x0, y0, x1, y1, a, b, c) : inkCap(ctx, x0, y0, x1, y1, a, b, c));
@@ -391,19 +407,20 @@ export function drawChar(ctx, ch, st) {
   ctx.save(); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 170 * s); g.addColorStop(0, 'rgba(20,8,30,0.38)'); g.addColorStop(1, 'rgba(20,8,30,0)'); ctx.fillStyle = g; ctx.scale(1, 0.22); ctx.beginPath(); ctx.arc(0, 0, 170 * s, 0, TAU); ctx.fill(); ctx.restore();
   ctx.scale(s * flip, s * (1 + (st.squash ?? 0)));
   const WP = st.walk ? walkPose(R, st, s) : null;
-  const sitDrop = (st.sit ?? 0) * R.thigh * 0.85;
+  const gsit = (st.sit ?? 0) > 1.5; // sitting on the ground, knees up
+  const sitDrop = gsit ? -R.hipY * 0.94 : (st.sit ?? 0) * R.thigh * 0.85;
   const kneel = st.kneel ?? 0;
   ctx.translate(WP ? WP.sway : 0, (st.bob ?? 0) * (WP ? 1 - WP.w : 1) + sitDrop + kneel * R.shin * 0.8);
   // legs (sitting: thighs foreshortened toward camera)
   const legs = st.legs || [[0, 0], [0, 0]];
-  const sit = st.sit ?? 0;
-  const Lpose = (i) => { const l = legs[i]; return [l[0] + sit * 0.0, l[1], 1 - sit * 0.72 - kneel * 0.5]; };
+  const sit = gsit ? 0 : st.sit ?? 0;
+  const Lpose = (i) => { const l = legs[i]; return [l[0] + sit * 0.16, l[1] - sit * 0.1, 1 - sit * 0.72 - kneel * 0.5]; };
   const out = st.out || {};
   const outfit = ch.outfit || {};
   if (WP) { // far leg first, then the near one
     for (const l of [...WP.legs].sort((p, q) => p.near - q.near)) legSegs(ctx, R, mode, l.side, l.hx, l.hy, l.kx, l.ky, l.ax, l.ay, outfit.bottom, outfit.shoes, l.foot);
     ctx.translate(0, WP.drop);
-  } else for (const i of [0, 1]) { ctx.save(); const lift = st.lift ? st.lift[i] : 0; ctx.translate(0, -lift); drawLeg(ctx, R, mode, i ? 1 : -1, Lpose(i), outfit.bottom, outfit.shoes); ctx.restore(); }
+  } else if (!gsit) for (const i of [0, 1]) { ctx.save(); const lift = st.lift ? st.lift[i] : 0; ctx.translate(0, -lift); drawLeg(ctx, R, mode, i ? 1 : -1, Lpose(i), outfit.bottom, outfit.shoes); ctx.restore(); }
   // lean pivots around hips
   const lean = (st.lean ?? 0) + (WP ? WP.lean : 0);
   ctx.save(); ctx.translate(0, R.hipY); ctx.rotate(lean); ctx.translate(0, -R.hipY);
@@ -420,6 +437,8 @@ export function drawChar(ctx, ch, st) {
   if (farI >= 0) drawArm(ctx, R, mode, farI ? 1 : -1, arms[farI], outfit.top, key, handImg, st.hold ? st.hold[farI ? 'R' : 'L'] : null, out, xf);
   drawNeck(ctx, R, mode);
   drawTorso(ctx, R, outfit.top, mode, R.skin);
+  if (gsit) for (const i of [0, 1]) kneesUp(ctx, R, mode, i ? 1 : -1, outfit.bottom, outfit.shoes);
+  else if (sit > 0.5 && !WP) for (const i of [0, 1]) kneeCap(ctx, R, i ? 1 : -1, Lpose(i), outfit.bottom);
   const late = [];
   for (const i of [0, 1]) {
     if (i === farI) continue;

@@ -354,11 +354,12 @@ export const BG = {
     box(x, 300, 190, 500, 460, 0.01, n ? '#4a4a8a' : '#ff8a5a', { lw: 3 }); text(x, 'ROAR', 400, 330, { size: 44, color: n ? '#8a8ad0' : '#fff4d0' });
     floorP(x, 800, n ? '#3a3050' : '#a87a5a', 'planks');
     F(x, () => ell(x, 760, 960, 420, 70), n ? '#4a3a6a' : '#e0a8c8', { lw: 2.5 });
-    ao(x, 600, 832, 520, 26, 0.5);
-    box(x, 150, 420, 270, 720, 0.04, n ? '#4a3a5a' : '#8a5a3a');
-    box(x, 140, 600, 1060, 830, 0.07, n ? '#5a4a8a' : '#c8a8e8', { top: n ? '#6a5a9a' : '#dcc4f4' });
-    F(x, () => rr(x, 200, 548, 200, 92, 40), n ? '#8a8ab8' : '#ffffff', { lw: 3 });
-    x.save(); x.strokeStyle = rgba(INK, 0.3); x.lineWidth = 3; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(440 + i * 140, 610); x.quadraticCurveTo(470 + i * 140, 700, 450 + i * 140, 820); x.stroke(); } x.restore();
+    ao(x, 600, 866, 540, 26, 0.5);
+    box(x, 120, 560, 168, 870, 0.25, n ? '#4a3a5a' : '#8a5a3a');
+    box(x, 140, 770, 1060, 862, 0.25, n ? '#5a4a8a' : '#c8a8e8', { top: n ? '#6a5a9a' : '#dcc4f4' });
+    F(x, () => rr(x, 215, 690, 185, 66, 28), n ? '#8a8ab8' : '#ffffff', { lw: 3 });
+    F(x, () => poly(x, [[520, 772], [1060, 772], [1100, 686], [640, 686]]), n ? '#4a4a8a' : '#a888d8', { lw: 2.5 }); F(x, () => x.rect(520, 772, 540, 62), n ? '#42427a' : '#9a7ac8', { lw: 2.5 });
+    x.save(); x.strokeStyle = rgba(INK, 0.3); x.lineWidth = 3; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(600 + i * 120, 700); x.quadraticCurveTo(620 + i * 120, 760, 600 + i * 120, 830); x.stroke(); } x.restore();
     box(x, 1350, 560, 1770, 596, 0.06, n ? '#4a3a5a' : '#9a6a44'); F(x, () => x.rect(1380, 596, 20, 230), '#6a4a34'); F(x, () => x.rect(1720, 596, 20, 230), '#6a4a34'); ao(x, 1560, 830, 240, 14, 0.4);
     F(x, () => x.rect(1630, 440, 10, 120), '#333'); F(x, () => poly(x, [[1586, 440], [1684, 440], [1662, 396], [1608, 396]]), n ? '#c8a860' : '#ffd27a');
     if (n) glow(x, 1635, 440, 220, '#ffcf80', 0.35);
