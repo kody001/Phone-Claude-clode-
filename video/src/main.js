@@ -245,8 +245,9 @@ OP.bgs = () => Object.keys(BG);
 OP.gaze = (t) => { const sh = SHOTS[at(t)], lt = t - sh.t0, st = sh.actors.map((a) => [a, stateOf(a, lt, t, sh)]); applyGaze(sh, lt, st);
   return { l0: sh.l0, bg: sh.bg, a: st.filter(([a]) => a.spk).map(([a, S]) => ({ k: a.k, x: Math.round(S.x), s: +S.s.toFixed(2), why: S.gzWhy, turn: +(S.turn ?? 0).toFixed(2), pitch: +(S.pitch ?? 0).toFixed(2), talk: !!S.talking })) }; };
 // a still from a shot that is not in the film (thumbnails: src/thumbs.js); lt = seconds into the shot
-OP.still = async (name, q = 0.95) => {
+OP.still = async (name, toon = false) => {
   const { THUMBS, fonts } = await import('./thumbs.js'); await fonts(); const T = THUMBS[name];
+  if (toon) await loadAssets('assets/chars_toon/'); // flat 2D finish of the same character images (tools/toon.py)
   const sh = { l0: -1, l1: -1, actors: [], ...T.shot, t0: 0, t1: 1e4, abs: true };
   sh.actors = sh.actors.filter(Boolean); prepShot(sh); drawShot(sh, T.at ?? 2);
   if (T.post) { ctx.setTransform(1, 0, 0, 1, 0, 0); T.post(ctx, sh); }
