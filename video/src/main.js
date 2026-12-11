@@ -12,7 +12,8 @@ import { buildCaptions, drawCaptions } from './captions.js';
 import { buildShots } from './shots.js';
 import { prepGaze, applyGaze, linkScenes } from './gaze.js';
 
-const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const cv = document.getElementById('cv'), CTX = cv.getContext('2d');
+let ctx = CTX; // swapped to a layer while an actor with a neon rim (a.glow) is drawn
 const OP = (window.OP = { ready: false });
 let SHOTS = [], WORDS = [], LINES = [], ENV = [], CAPS = [], DUR = 0;
 const QS = new URLSearchParams(location.search);
@@ -162,7 +163,7 @@ function drawShot(sh, t) {
   const st = sh.actors.map((a) => [a, stateOf(a, lt, t, sh)]);
   applyGaze(sh, lt, st);
   st.sort((p, q) => (p[0].z ?? 0) - (q[0].z ?? 0) || (p[0].z === undefined && q[0].z === undefined ? p[1].y - q[1].y : 0));
-  for (const [a, S] of st) if (!a.screen) drawActor(a, S);
+  for (const [a, S] of st) if (!a.screen) { if (a.glow) glowActor(a, S); else drawActor(a, S); }
   if (B.front) B.front(ctx, t, sh.bgo || {}, lt);
   for (const f of sh.fx || []) drawFx(ctx, f, t, lt, sh);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -177,6 +178,17 @@ function drawShot(sh, t) {
     const oo = (o.k === 'name' && o.world !== false) || o.world ? { ...o, x: (o.x - cx) * cz + W / 2, y: (o.y - cy) * cz + H / 2 } : o;
     drawOverlay(ctx, oo, lt - o.t, t, sh);
   }
+}
+// neon rim light (thumbnails): draw the actor on its own layer, then lay it down with a coloured glow around its silhouette
+let LAY = null;
+function glowActor(a, S) {
+  if (!LAY) { LAY = document.createElement('canvas'); LAY.width = W; LAY.height = H; }
+  const L = LAY.getContext('2d'); L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, W, H); L.setTransform(CTX.getTransform());
+  ctx = L; drawActor(a, S); ctx = CTX;
+  const [c, blur = 34, n = 2] = Array.isArray(a.glow) ? a.glow : [a.glow];
+  CTX.save(); CTX.setTransform(1, 0, 0, 1, 0, 0); CTX.shadowColor = c; CTX.shadowBlur = blur;
+  for (let i = 0; i < n; i++) CTX.drawImage(LAY, 0, 0);
+  CTX.shadowBlur = 0; CTX.drawImage(LAY, 0, 0); CTX.restore();
 }
 let VIG = null;
 function vignette(a) {
@@ -218,6 +230,14 @@ OP.cues = () => { const out = []; for (const s of SHOTS) for (const [n, t, v] of
 OP.bgs = () => Object.keys(BG);
 OP.gaze = (t) => { const sh = SHOTS[at(t)], lt = t - sh.t0, st = sh.actors.map((a) => [a, stateOf(a, lt, t, sh)]); applyGaze(sh, lt, st);
   return { l0: sh.l0, bg: sh.bg, a: st.filter(([a]) => a.spk).map(([a, S]) => ({ k: a.k, x: Math.round(S.x), s: +S.s.toFixed(2), why: S.gzWhy, turn: +(S.turn ?? 0).toFixed(2), pitch: +(S.pitch ?? 0).toFixed(2), talk: !!S.talking })) }; };
+// a still from a shot that is not in the film (thumbnails: src/thumbs.js); lt = seconds into the shot
+OP.still = async (name, q = 0.95) => {
+  const { THUMBS } = await import('./thumbs.js'); const T = THUMBS[name];
+  const sh = { l0: -1, l1: -1, actors: [], ...T.shot, t0: 0, t1: 1e4, abs: true };
+  sh.actors = sh.actors.filter(Boolean); prepShot(sh); drawShot(sh, T.at ?? 2);
+  if (T.post) { ctx.setTransform(1, 0, 0, 1, 0, 0); T.post(ctx, sh); }
+  return cv.toDataURL('image/png');
+};
 boot();
 // interactive preview: ?t=12.5 or play
 if (!QS.has('capture')) {

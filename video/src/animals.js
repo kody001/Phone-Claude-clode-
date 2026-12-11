@@ -49,6 +49,9 @@ function dog(x, S, v) {
   E(x, 0, 12, 17, 12, '#1e1414', { hi: 0.4 });
   mouthShape(x, 0, 44, 20, m);
   const bl = S.blink ? 1 : 0, [ex, ey] = eyeOff(F); dotEye(x, -31 + ex, -14 + ey, 9 * (F.eye ?? 1), bl); dotEye(x, 31 + ex, -14 + ey, 9 * (F.eye ?? 1), bl);
+  // heavy lids (a sly or sleepy look): fur slides down over the top of each eye
+  const ld = F.lid ?? 0; if (ld > 0.05 && !bl) for (const s of [-1, 1]) { const r = 9 * (F.eye ?? 1) + 2, cx = s * 31 + ex, cy = -14 + ey, ly = cy - r + 2 * r * ld;
+    x.save(); ell(x, cx, cy, r, r); x.clip(); x.fillStyle = P.c; x.fillRect(cx - r, cy - r - 1, 2 * r, ly - cy + r + 1); x.strokeStyle = '#3a2418'; x.lineWidth = 3; x.beginPath(); x.moveTo(cx - r, ly); x.lineTo(cx + r, ly); x.stroke(); x.restore(); }
   brows(x, 0, -34, 31, F);
   x.restore(); x.restore();
 }
