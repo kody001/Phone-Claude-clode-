@@ -159,6 +159,7 @@ function drawShot(sh, t) {
   const img = bgCanvas(sh.bg, sh.bgo, sh.blur);
   ctx.drawImage(img, 0, 0, W, H);
   if (B.anim) B.anim(ctx, t, sh.bgo || {}, lt);
+  if (sh.under) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); sh.under(ctx, sh); ctx.restore(); } // thumbnails: grade and lights behind the actors
   // actors (by layer, then y)
   const st = sh.actors.map((a) => [a, stateOf(a, lt, t, sh)]);
   applyGaze(sh, lt, st);
@@ -179,16 +180,27 @@ function drawShot(sh, t) {
     drawOverlay(ctx, oo, lt - o.t, t, sh);
   }
 }
-// neon rim light (thumbnails): draw the actor on its own layer, then lay it down with a coloured glow around its silhouette
-let LAY = null;
+// thumbnail look (a.glow): the actor goes on its own layer, then is laid down with a coloured halo, a dark outline,
+// a neon rim light on its edges and optional depth-of-field blur. glow: [colour, blur, passes] or
+// { c, blur, n, line, lw, rim, rimD: [dx, dy], rimA, dof }
+let LAY = null, SIL = null;
+const layer = (c) => { if (!c) { c = document.createElement('canvas'); c.width = W; c.height = H; } const x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); return c; };
 function glowActor(a, S) {
-  if (!LAY) { LAY = document.createElement('canvas'); LAY.width = W; LAY.height = H; }
-  const L = LAY.getContext('2d'); L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, W, H); L.setTransform(CTX.getTransform());
+  LAY = layer(LAY); const L = LAY.getContext('2d'); L.setTransform(CTX.getTransform());
   ctx = L; drawActor(a, S); ctx = CTX;
-  const [c, blur = 34, n = 2] = Array.isArray(a.glow) ? a.glow : [a.glow];
-  CTX.save(); CTX.setTransform(1, 0, 0, 1, 0, 0); CTX.shadowColor = c; CTX.shadowBlur = blur;
-  for (let i = 0; i < n; i++) CTX.drawImage(LAY, 0, 0);
-  CTX.shadowBlur = 0; CTX.drawImage(LAY, 0, 0); CTX.restore();
+  const g = a.glow, o = Array.isArray(g) ? { c: g[0], blur: g[1], n: g[2] } : g;
+  let src = LAY;
+  if (o.dof) { const d = layer(); const x = d.getContext('2d'); x.filter = `blur(${o.dof}px)`; x.drawImage(LAY, 0, 0); src = d; }
+  CTX.save(); CTX.setTransform(1, 0, 0, 1, 0, 0);
+  if (o.c) { CTX.shadowColor = o.c; CTX.shadowBlur = o.blur ?? 34; for (let i = 0; i < (o.n ?? 2); i++) CTX.drawImage(src, 0, 0); CTX.shadowBlur = 0; CTX.shadowColor = 'transparent'; }
+  const tint = (col) => { SIL = layer(SIL); const x = SIL.getContext('2d'); x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, W, H); return SIL; };
+  if (o.line) { const s2 = tint(o.line), lw = o.lw ?? 5; for (let k = 0; k < 16; k++) { const an = (k / 16) * Math.PI * 2; CTX.drawImage(s2, Math.cos(an) * lw, Math.sin(an) * lw); } }
+  CTX.drawImage(src, 0, 0);
+  if (o.rim) { // light catching the edges: the silhouette minus itself shifted away from the light
+    const r = tint(o.rim), x = r.getContext('2d'); const [dx, dy] = o.rimD ?? [10, 6]; x.globalCompositeOperation = 'destination-out'; x.drawImage(src, dx, dy); x.globalCompositeOperation = 'source-over';
+    CTX.globalCompositeOperation = 'screen'; CTX.globalAlpha = o.rimA ?? 0.9; CTX.filter = 'blur(2px)'; CTX.drawImage(r, 0, 0); CTX.filter = 'none'; CTX.globalAlpha = 1; CTX.globalCompositeOperation = 'source-over';
+  }
+  CTX.restore();
 }
 let VIG = null;
 function vignette(a) {
@@ -232,7 +244,7 @@ OP.gaze = (t) => { const sh = SHOTS[at(t)], lt = t - sh.t0, st = sh.actors.map((
   return { l0: sh.l0, bg: sh.bg, a: st.filter(([a]) => a.spk).map(([a, S]) => ({ k: a.k, x: Math.round(S.x), s: +S.s.toFixed(2), why: S.gzWhy, turn: +(S.turn ?? 0).toFixed(2), pitch: +(S.pitch ?? 0).toFixed(2), talk: !!S.talking })) }; };
 // a still from a shot that is not in the film (thumbnails: src/thumbs.js); lt = seconds into the shot
 OP.still = async (name, q = 0.95) => {
-  const { THUMBS } = await import('./thumbs.js'); const T = THUMBS[name];
+  const { THUMBS, fonts } = await import('./thumbs.js'); await fonts(); const T = THUMBS[name];
   const sh = { l0: -1, l1: -1, actors: [], ...T.shot, t0: 0, t1: 1e4, abs: true };
   sh.actors = sh.actors.filter(Boolean); prepShot(sh); drawShot(sh, T.at ?? 2);
   if (T.post) { ctx.setTransform(1, 0, 0, 1, 0, 0); T.post(ctx, sh); }

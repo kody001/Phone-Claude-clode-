@@ -1,146 +1,155 @@
-// YouTube thumbnails: one staged still per entry, built from the film's own characters (no redrawing),
-// then bold quote text in white with one yellow word, neon rim light and a little story detail on top.
-// Render: node tools/thumb.mjs <name> out.jpg
+// YouTube thumbnails in the channel's IFNation-inspired look: huge faces, pink neon rim light and dark outlines,
+// a dark blurred night set full of bokeh, glowing pink "magic" lines and bubbles, and a big rounded quote on top
+// (white, one yellow word). Characters are the film's own (no redrawing). Render: node tools/thumb.mjs <name> out.jpg
 import { A, P, N } from './dsl.js';
-import { W, H, TAU, rgba, clamp } from './lib.js';
+import { W, H, TAU, rgba, clamp, hash } from './lib.js';
 
-const FONT = (px) => `900 ${px}px Inter`;
-const YEL = '#ffd21f';
+let FONTS = null;
+export function fonts() {
+  FONTS = FONTS || Promise.all([['Nunito', 'Nunito-Black-latin', '900'], ['Fredoka', 'Fredoka-Bold-latin', '700']].map(async ([f, file, w]) => { const ff = new FontFace(f, `url(assets/fonts/${file}.woff2)`, { weight: w }); await ff.load(); document.fonts.add(ff); }));
+  return FONTS;
+}
+const YEL = '#ffe414', PINK = '#ff2bd6', INK = '#0c0614';
+const R = (i, k) => hash(i * 7.31 + k * 13.7);
 
-// screen position of a world point under a still camera
-const toScreen = (sh, x, y) => { const [cx, cy, z] = sh.cam.a; return [(x - cx) * z + W / 2, (y - cy) * z + H / 2]; };
+// every character: soft pink halo, dark outline, pink light on the edges
+const LOOK = (o = {}) => ({ c: rgba(PINK, 0.85), blur: 38, n: 1, line: INK, lw: 5, rim: '#ff6ae8', rimD: [12, 8], rimA: 0.85, ...o });
 
-// "quote" text: parts = [[text, colour], ...]; thick black outline, a hard drop shadow, slight tilt
-function quote(x, parts, cx, cy, px, o = {}) {
-  x.save(); x.translate(cx, cy); x.rotate(o.rot ?? -0.035); x.font = FONT(px); x.textBaseline = 'middle'; x.lineJoin = 'round'; x.miterLimit = 2;
-  if (x.letterSpacing !== undefined) x.letterSpacing = `${-px * 0.02}px`;
+// ---------- 2D pieces ----------
+function title(x, parts, cx, cy, px, o = {}) {
+  x.save(); x.font = `900 ${px}px Nunito`; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  if (x.letterSpacing !== undefined) x.letterSpacing = `${-px * 0.015}px`;
   const ws = parts.map(([t]) => x.measureText(t).width), tw = ws.reduce((a, b) => a + b, 0);
-  let x0 = o.align === 'left' ? 0 : o.align === 'right' ? -tw : -tw / 2;
+  let x0 = o.align === 'left' ? cx : cx - tw / 2;
   const each = (fn) => { let xx = x0; parts.forEach((p, i) => { fn(p, xx); xx += ws[i]; }); };
-  // drop shadow
-  x.fillStyle = 'rgba(10,4,24,0.9)'; x.strokeStyle = 'rgba(10,4,24,0.9)'; x.lineWidth = px * 0.26;
-  each(([t], xx) => { x.strokeText(t, xx + px * 0.03, px * 0.09); x.fillText(t, xx + px * 0.03, px * 0.09); });
-  // outline
-  x.strokeStyle = '#0d0716'; x.lineWidth = px * 0.2; each(([t], xx) => x.strokeText(t, xx, 0));
-  // fill, with a soft top-to-bottom shade so it reads as a solid shape
-  each(([t, c], xx) => { const g = x.createLinearGradient(0, -px * 0.5, 0, px * 0.5); g.addColorStop(0, c); g.addColorStop(1, c === YEL ? '#ffb000' : '#e9e4f2'); x.fillStyle = g; x.fillText(t, xx, 0); });
+  x.fillStyle = INK; x.strokeStyle = INK; x.lineWidth = px * 0.16;
+  each(([t], xx) => { x.strokeText(t, xx, cy + px * 0.075); x.fillText(t, xx, cy + px * 0.075); }); // hard shadow below
+  x.lineWidth = px * 0.13; each(([t], xx) => x.strokeText(t, xx, cy));
+  each(([t, c], xx) => { x.fillStyle = c; x.fillText(t, xx, cy); });
   x.restore();
 }
-// glowing sound waves: arcs spreading from a speaker's mouth toward a listener
-function waves(x, [x0, y0], [x1, y1], c, n = 3, o = {}) {
-  const a = Math.atan2(y1 - y0, x1 - x0), r0 = o.r0 ?? 60, gap = o.gap ?? 46, sp = o.sp ?? 0.55;
-  x.save(); x.translate(x0, y0); x.rotate(a); x.lineCap = 'round';
-  for (let i = 0; i < n; i++) {
-    const r = r0 + i * gap, al = 1 - i * 0.12;
-    for (const [lw, col, bl] of [[18, rgba(c, 0.3 * al), 34], [9, rgba(c, al), 16], [3.5, rgba('#ffffff', al), 0]]) { x.shadowColor = c; x.shadowBlur = bl; x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); x.arc(0, 0, r, -sp, sp); x.stroke(); }
+// dark night grade behind the actors + blurred bokeh lights
+function night(x, o = {}) {
+  x.save();
+  x.globalCompositeOperation = 'multiply'; x.fillStyle = o.tint ?? '#3a3a9a'; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'source-over'; x.fillStyle = rgba('#070720', o.dark ?? 0.35); x.fillRect(0, 0, W, H);
+  const g = x.createRadialGradient(W * (o.gx ?? 0.5), H * (o.gy ?? 0.55), 50, W * 0.5, H * 0.5, W * 0.7); g.addColorStop(0, rgba(o.glow ?? '#ff3ac8', 0.22)); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.globalCompositeOperation = 'screen'; x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const cols = o.bokeh ?? ['#ff4fd8', '#ffb347', '#4fc8ff', '#ff4fd8', '#ffe27a'];
+  for (let i = 0; i < (o.nb ?? 26); i++) {
+    const bx = R(i, 1) * W, by = (o.by0 ?? 0.08) * H + R(i, 2) * H * (o.byH ?? 0.6), br = 14 + R(i, 3) * 46, c = cols[i % cols.length];
+    const gg = x.createRadialGradient(bx, by, 0, bx, by, br); gg.addColorStop(0, rgba(c, 0.55)); gg.addColorStop(0.7, rgba(c, 0.3)); gg.addColorStop(1, rgba(c, 0));
+    x.fillStyle = gg; x.beginPath(); x.arc(bx, by, br, 0, TAU); x.fill();
   }
   x.restore();
 }
-// round cereal hoops flying out of the box
-function cereal(x, pts) {
-  for (const [px, py, r, a] of pts) {
-    x.save(); x.translate(px, py); x.rotate(a); x.scale(1, 0.8);
-    x.lineWidth = r * 0.55; x.strokeStyle = '#3a1a08'; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.stroke();
-    x.lineWidth = r * 0.36; x.strokeStyle = '#f2b23a'; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.stroke();
-    x.lineWidth = r * 0.12; x.strokeStyle = '#ffe08a'; x.beginPath(); x.arc(-r * 0.1, -r * 0.1, r, 3.6, 5.2); x.stroke();
-    x.restore();
-  }
-}
-// bold comic speech bubble with a tail pointing at the speaker
-function bubble(x, text, cx, cy, px, [tx, ty], o = {}) {
-  x.save(); x.font = FONT(px); const w = x.measureText(text).width + px * 0.9, h = px * 1.45;
-  x.translate(cx, cy); x.rotate(o.rot ?? 0); tx -= cx; ty -= cy;
-  const ca = Math.cos(-(o.rot ?? 0)), sa = Math.sin(-(o.rot ?? 0)); [tx, ty] = [tx * ca - ty * sa, tx * sa + ty * ca];
-  const path = () => { x.beginPath(); const r = h / 2, a = Math.atan2(ty, tx), bx = Math.cos(a) * w * 0.32, by = Math.sin(a) * h * 0.3;
-    x.roundRect(-w / 2, -h / 2, w, h, r); x.moveTo(bx - Math.sin(a) * px * 0.32, by + Math.cos(a) * px * 0.32); x.lineTo(tx * 0.55, ty * 0.55); x.lineTo(bx + Math.sin(a) * px * 0.32, by - Math.cos(a) * px * 0.32); };
-  x.lineJoin = 'round'; x.shadowColor = 'rgba(10,4,24,0.6)'; x.shadowOffsetY = px * 0.12; x.shadowBlur = px * 0.2;
-  path(); x.strokeStyle = '#120a1e'; x.lineWidth = px * 0.24; x.stroke(); x.shadowColor = 'transparent';
-  path(); x.fillStyle = o.bg ?? '#ffffff'; x.fill();
-  x.fillStyle = o.c ?? '#1a1030'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 0, px * 0.04);
+function glitter(x, n = 90, seed = 3) {
+  x.save(); x.globalCompositeOperation = 'screen';
+  for (let i = 0; i < n; i++) { const px = R(i + seed * 100, 4) * W, py = R(i + seed * 100, 5) * H, r = 1.5 + R(i + seed * 100, 6) * 4; x.fillStyle = rgba('#ffffff', 0.35 + R(i, 7) * 0.5); x.beginPath(); x.arc(px, py, r, 0, TAU); x.fill(); }
   x.restore();
 }
-function sparkle(x, px, py, r, c = '#ffffff') {
-  x.save(); x.translate(px, py); x.shadowColor = c; x.shadowBlur = r * 1.2; x.fillStyle = c; x.beginPath();
-  for (let i = 0; i < 8; i++) { const a = (i * TAU) / 8, rr = i % 2 ? r * 0.22 : r; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+function star(x, px, py, r, c = '#ffffff') {
+  x.save(); x.translate(px, py); x.shadowColor = c; x.shadowBlur = r * 1.4; x.fillStyle = c; x.beginPath();
+  for (let i = 0; i < 8; i++) { const a = (i * TAU) / 8, rr = i % 2 ? r * 0.2 : r; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
   x.closePath(); x.fill(); x.restore();
 }
+// glowing pink stream (quadratic curve) with sparkles riding along it
+function neonLine(x, [x0, y0], [qx, qy], [x1, y1], o = {}) {
+  const c = o.c ?? PINK; x.save(); x.lineCap = 'round';
+  const path = () => { x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(qx, qy, x1, y1); };
+  for (const [lw, col, bl] of [[30, rgba(c, 0.25), 50], [14, rgba(c, 0.8), 26], [6, '#ffd8f6', 8]]) { x.shadowColor = c; x.shadowBlur = bl; x.strokeStyle = col; x.lineWidth = lw; path(); x.stroke(); }
+  x.shadowBlur = 0;
+  for (let i = 0; i < 70; i++) { const u = R(i, 8), a = 1 - u, px = a * a * x0 + 2 * a * u * qx + u * u * x1 + (R(i, 9) - 0.5) * 70, py = a * a * y0 + 2 * a * u * qy + u * u * y1 + (R(i, 10) - 0.5) * 70; x.fillStyle = rgba(i % 3 ? '#ffb8f0' : '#ffffff', 0.5 + R(i, 11) * 0.5); x.beginPath(); x.arc(px, py, 1.5 + R(i, 12) * 3.5, 0, TAU); x.fill(); }
+  star(x, x1, y1, 34, '#ffffff'); star(x, x1, y1, 22, '#ff9ef0');
+  x.restore();
+}
+// neon outline speech bubble
+function neonBubble(x, text, cx, cy, px, [tx, ty], o = {}) {
+  const c = o.c ?? PINK; x.save(); x.font = `700 ${px}px Fredoka`; const w = x.measureText(text).width + px * 1.1, h = px * 1.7;
+  const path = () => { x.beginPath(); x.ellipse(cx, cy, w / 2, h / 2, 0, 0, TAU); const a = Math.atan2(ty - cy, tx - cx), bx = cx + Math.cos(a) * w * 0.4, by = cy + Math.sin(a) * h * 0.4; x.moveTo(bx - 18, by); x.lineTo(tx, ty); x.lineTo(bx + 18, by + 4); };
+  x.lineJoin = 'round'; x.fillStyle = rgba('#1a0420', 0.55); path(); x.fill();
+  for (const [lw, col, bl] of [[16, rgba(c, 0.35), 36], [7, c, 18], [2.5, '#ffe0fa', 0]]) { x.shadowColor = c; x.shadowBlur = bl; x.strokeStyle = col; x.lineWidth = lw; path(); x.stroke(); }
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.shadowColor = c; x.shadowBlur = 22; x.fillStyle = '#ffe6fb'; x.fillText(text, cx, cy + px * 0.05); x.shadowBlur = 0; x.fillText(text, cx, cy + px * 0.05);
+  x.restore();
+}
 
-// 1. Biscuit drops the secret; Cody freezes mid-breakfast.
-function mom(o = {}) {
+// cartoon sweat drop (outlined, with a highlight)
+function sweat(x, px, py, r, rot = 0) {
+  x.save(); x.translate(px, py); x.rotate(rot); const path = () => { x.beginPath(); x.moveTo(0, -r * 1.6); x.bezierCurveTo(r * 0.9, -r * 0.4, r, r * 0.9, 0, r); x.bezierCurveTo(-r, r * 0.9, -r * 0.9, -r * 0.4, 0, -r * 1.6); };
+  x.lineJoin = 'round'; path(); x.lineWidth = r * 0.32; x.strokeStyle = INK; x.stroke(); const g = x.createLinearGradient(0, -r, 0, r); g.addColorStop(0, '#bff0ff'); g.addColorStop(1, '#4ab8f0'); x.fillStyle = g; x.fill();
+  x.fillStyle = 'rgba(255,255,255,0.85)'; x.beginPath(); x.ellipse(-r * 0.32, r * 0.1, r * 0.18, r * 0.32, 0.3, 0, TAU); x.fill(); x.restore();
+}
+
+// ---------- thumbnails ----------
+// 1. Busted: Biscuit snitches, Cody sweats, Mom already knows.
+function mom() {
   return {
     at: 2,
     shot: {
-      bg: 'kitchen', bgo: { night: true }, vig: 0.75,
-      grade: { mode: 'soft-light', c: '#ff3aa8', a: 0.28 },
-      cam: { a: [955, 600, 1.72], b: [955, 600, 1.72], hand: 0 },
+      bg: 'kitchen', bgo: { night: true }, blur: 9, vig: 0.55,
+      cam: { a: [960, 540, 1], b: [960, 540, 1], hand: 0 },
+      under: (x) => night(x, { gx: 0.5, gy: 0.45 }),
       actors: [
-        N('dog:biscuit', 640, 1090, 1.4, { id: 'bis', face: { brow: -0.15, ang: 0.45, lid: 0.45, mouth: 0.42, eye: 1.05, look: [0.9, -0.55] }, opt: { happy: true }, glow: ['#ffcc33', 30, 2] }),
-        P('cereal', 960, 860, 0.6, { rot: -0.75 }),
-        A('cody', 1255, 1120, 0.74, { id: 'cody', arms: o.arms || [[2.2, 2.75], [2.2, 2.75]], face: { brow: 1.35, eye: 1.5, mouth: 0.9, sweat: 1, look: o.look || [-0.4, 0.3] }, glow: ['#ff2fd0', 40, 3] }),
+        A('grace', 950, 1215, 0.86, { id: 'mom', pose: 'hips', face: { brow: -0.8, ang: 0.65, lid: 0.32, look: [0.45, 0.1] }, glow: LOOK({ dof: 2, rimA: 0.75 }) }),
+        N('dog:biscuit', 470, 1330, 2.55, { id: 'bis', face: { brow: -0.2, ang: 0.5, lid: 0.5, mouth: 0.3, look: [1, -0.4] }, glow: LOOK({ lw: 6 }) }),
+        A('cody', 1500, 1430, 1.18, { id: 'cody', face: { brow: 1.4, ang: -0.5, eye: 1.6, mouth: 0.6, sweat: 1, look: [-0.55, 0.1] }, glow: LOOK({ lw: 6, rimD: [-12, 8] }) }),
       ],
     },
-    post(x, sh) {
-      const mouth = toScreen(sh, 640 + 30, 1090 - 1.4 * 186);
-      waves(x, mouth, toScreen(sh, 1100, 560), '#3df2ff', 3, { r0: 215, gap: 52, sp: 0.42 });
-      const [bx, by] = toScreen(sh, 975, 700);
-      cereal(x, [[bx - 40, by - 70, 20, 0.3], [bx + 30, by - 130, 16, 1.2], [bx - 110, by - 160, 18, 2.2], [bx + 80, by - 40, 14, 0.8], [bx - 10, by - 220, 13, 1.7], [bx + 110, by - 190, 15, 0.4], [bx - 160, by - 60, 12, 2.6]]);
-      for (const [sx, sy, r] of [[150, 610, 16], [1820, 120, 20], [1060, 80, 12], [1880, 700, 14]]) sparkle(x, sx, sy, r);
-      quote(x, [['“your mom ', '#ffffff'], ['knows', YEL], ['..”', '#ffffff']], 80, 170, 150, { align: 'left', rot: -0.04 });
+    post(x) {
+      glitter(x, 70, 2);
+      neonLine(x, [600, 880], [930, 1040], [1235, 720]);
+      neonBubble(x, 'woof.', 330, 320, 66, [400, 480]);
+      sweat(x, 1790, 470, 26, 0.3); sweat(x, 1830, 590, 18, 0.45);
+      title(x, [['“your mom ', '#ffffff'], ['knows', YEL], ['..”', '#ffffff']], 960, 110, 170);
     },
   };
 }
 
-// 2. Every animal at once: Cody can't shut the voices out.
-function voices() {
-  const talk = (k, x, y, sc, o = {}) => N(k, x, y, sc, { glow: ['#c9a8ff', 18, 1], ...o, face: { brow: 0.5, mouth: 0.62, eye: 1.1, ...(o.face || {}) } });
+// 2. The cat spills the neighbour's secret; smug Cody hears it all, Derek sweats.
+function money() {
   return {
-    at: 2.35,
+    at: 2.6,
     shot: {
-      bg: 'void', vig: 0.7, grade: { mode: 'soft-light', c: '#7a3cff', a: 0.3 },
-      cam: { a: [960, 560, 1.0], b: [960, 560, 1.0], hand: 0 },
+      bg: 'shed', blur: 9, vig: 0.55,
+      cam: { a: [960, 540, 1], b: [960, 540, 1], hand: 0 },
+      under: (x) => night(x, { tint: '#2c3c9a', gx: 0.62, gy: 0.4, bokeh: ['#4fc8ff', '#ff4fd8', '#ffe27a', '#4fc8ff'] }),
       actors: [
-        talk('bird:sparrow', 300, 420, 1.25, { opt: { pose: 'fly' } }),
-        talk('bird:parrot', 1640, 380, 1.0, { opt: { pose: 'fly' }, flip: 1 }),
-        talk('dog:biscuit', 250, 1130, 1.35, { face: { brow: 0.3, mouth: 0.55, look: [0.7, -0.4] } }),
-        talk('squirrel', 560, 1110, 1.05, { face: { look: [0.6, -0.5] } }),
-        talk('rodent:rat', 1370, 1085, 1.7, { flip: 1, face: { look: [-0.5, -0.5] } }),
-        talk('cat:princess', 1690, 1110, 1.3, { flip: 1, face: { brow: -0.2, ang: 0.4, mouth: 0.5, look: [-0.6, -0.4] } }),
-        A('cody', 960, 1250, 0.98, { id: 'cody', pose: 'coverEars', face: { brow: 1.4, ang: -0.35, eye: 1.45, mouth: 1, sweat: 1, look: [0, -0.15] }, glow: ['#ff2fd0', 44, 3] }),
+        A('derek', 1560, 1235, 0.84, { id: 'derek', arms: [[0.14, 0.08], [0.45, -1.35]], opt: { hold: { R: 'money' } }, face: { brow: 1.45, ang: -0.6, eye: 1.5, mouth: 0.55, sweat: 1, look: [-0.7, 0] }, glow: LOOK({ dof: 2, rimA: 0.75 }) }),
+        A('cody', 640, 1440, 1.2, { id: 'cody', face: { brow: -0.3, ang: 0.35, lid: 0.5, mouth: 0.04, look: [0.45, 0] }, glow: LOOK({ lw: 6 }) }),
+        N('cat:princess', 1150, 1250, 2.3, { id: 'cat', flip: 1, face: { brow: -0.25, ang: 0.45, lid: 0.45, mouth: 0.3, look: [-1, -0.2] }, glow: LOOK({ lw: 6, rimD: [-12, 8] }) }),
       ],
     },
     post(x) {
-      bubble(x, 'FEED ME!', 300, 610, 46, [270, 760], { rot: -0.06 });
-      bubble(x, 'MINE!', 600, 790, 40, [580, 900], { rot: 0.05 });
-      bubble(x, 'HEY!!', 330, 225, 44, [320, 330], { rot: -0.05 });
-      bubble(x, 'HUMAN!', 1620, 220, 44, [1640, 330], { rot: 0.05 });
-      bubble(x, 'FOOD?', 1340, 870, 40, [1330, 980], { rot: -0.04 });
-      bubble(x, "HE'S LYING", 1660, 690, 40, [1680, 800], { rot: 0.04, bg: '#ffe14a' });
-      for (const [sx, sy, r] of [[110, 500, 14], [1820, 470, 18], [760, 330, 10], [1190, 300, 12]]) sparkle(x, sx, sy, r);
-      quote(x, [['“i hear ', '#ffffff'], ['everything', YEL], ['..”', '#ffffff']], 960, 110, 124, { rot: -0.03 });
+      glitter(x, 70, 5);
+      neonLine(x, [985, 760], [950, 640], [890, 640]);
+      neonBubble(x, 'meow.', 1290, 330, 62, [1200, 470]);
+      sweat(x, 1730, 470, 22, 0.35); sweat(x, 1380, 520, 18, -0.4);
+      title(x, [['“he hides ', '#ffffff'], ['money', YEL], ['..”', '#ffffff']], 960, 110, 170);
     },
   };
 }
-// 3. The festival flood: the embankment bursts and Midnight the crow brings the warning.
-function flood() {
+// 3. The festival flood: Midnight the crow screams the warning, Cody freezes.
+function water() {
   return {
-    at: 1.45,
+    at: 1.6,
     shot: {
-      bg: 'embank', bgo: { crack: -5, burst: 0.2 }, vig: 0.85, dark: 0.12, grade: { mode: 'soft-light', c: '#2a6cff', a: 0.4 },
-      cam: { a: [1180, 600, 1.12], b: [1180, 600, 1.12], hand: 0 },
-      fx: [{ k: 'splash', x: 1030, y: 560, at: 0.2, n: 40, w: 1.3 }, { k: 'rain', a: 0.45 }, { k: 'debris', n: 8 }],
+      bg: 'embank', bgo: { crack: -5, burst: 0.1 }, blur: 6, vig: 0.55,
+      cam: { a: [1000, 600, 1.05], b: [1000, 600, 1.05], hand: 0 },
+      under: (x) => night(x, { tint: '#5a6ae0', dark: 0.12, gx: 0.5, gy: 0.6, glow: '#3ac8ff' }),
+      fx: [{ k: 'splash', x: 1030, y: 560, at: 0.1, n: 50, w: 1.5 }, { k: 'rain', a: 0.4 }],
       actors: [
-        N('bird:crow', 720, 540, 1.7, { id: 'mid', face: { brow: 0.9, ang: -0.45, mouth: 0.75, eye: 1.25 }, opt: { pose: 'fly' }, glow: ['#5ad8ff', 26, 2] }),
-        A('cody', 1480, 1230, 0.9, { id: 'cody', arms: [[2.2, 2.75], [0.95, 1.1]], face: { brow: 1.4, ang: -0.4, eye: 1.5, mouth: 1, sweat: 1, look: [-0.55, -0.1] }, glow: ['#ff2fd0', 44, 3] }),
+        N('bird:crow', 600, 640, 2.7, { id: 'mid', face: { brow: 0.9, ang: -0.45, mouth: 0.8, eye: 1.25 }, opt: { pose: 'fly', shadow: false }, glow: LOOK({ lw: 6, c: rgba('#3ac8ff', 0.85), rim: '#8ae8ff' }) }),
+        A('cody', 1450, 1440, 1.2, { id: 'cody', face: { brow: 1.45, ang: -0.5, eye: 1.6, mouth: 0.95, sweat: 1, look: [-0.6, -0.15] }, glow: LOOK({ lw: 6, rimD: [-12, 8] }) }),
       ],
     },
     post(x) {
-      quote(x, [['“the ', '#ffffff'], ['water', YEL], [' is coming..”', '#ffffff']], 60, 130, 120, { align: 'left', rot: -0.035 });
+      glitter(x, 60, 8);
+      neonLine(x, [880, 390], [1100, 330], [1185, 700], { c: '#2ad4ff' });
+      neonBubble(x, 'CAW!!', 330, 330, 66, [470, 450], { c: '#2ad4ff' });
+      sweat(x, 1760, 450, 24, 0.3); sweat(x, 1110, 520, 18, -0.4);
+      title(x, [['“the ', '#ffffff'], ['water', YEL], [' is coming..”', '#ffffff']], 960, 110, 150);
     },
   };
 }
 
-export const THUMBS = {
-  mom: mom(),
-  voices: voices(),
-  flood: flood(),
-};
+export const THUMBS = { mom: mom(), money: money(), water: water() };
