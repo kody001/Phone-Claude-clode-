@@ -17,4 +17,9 @@ VF="fps=30,scale=960:540:flags=lanczos,hqdn3d=2:2:4:4"
 ffmpeg -y -loglevel error -i "$M" -vf "$VF" -c:v libx264 -preset slow -tune animation -b:v 215k -pass 1 -passlogfile out/p2 -an -f mp4 /dev/null
 ffmpeg -y -loglevel error -i "$M" -vf "$VF" -c:v libx264 -preset slow -tune animation -b:v 215k -pass 2 -passlogfile out/p2 -c:a aac -b:a 56k -ac 2 -movflags +faststart "$P"
 echo "phone: $(du -h "$P" | cut -f1)"
-ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of compact "$M" "$P"
+# full quality 1080p60 that still fits under 500 MB (two-pass, about 2.5 Mbps)
+F=out/what_if_animals_full_1080p60.mp4
+ffmpeg -y -loglevel error -i "$M" -c:v libx264 -preset fast -tune animation -b:v 2400k -pass 1 -passlogfile out/p3 -an -f mp4 /dev/null
+ffmpeg -y -loglevel error -i "$M" -c:v libx264 -preset fast -tune animation -b:v 2400k -pass 2 -passlogfile out/p3 -c:a aac -b:a 160k -movflags +faststart "$F"
+echo "full: $(du -h "$F" | cut -f1)"
+for f in "$M" "$P" "$F"; do ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of compact "$f"; done
