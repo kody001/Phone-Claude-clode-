@@ -22,6 +22,9 @@ function brows(x, cx, cy, gap, F) {
   for (const s of [-1, 1]) { x.save(); x.translate(cx + s * gap, cy - b * 8); x.rotate(s * -a); x.beginPath(); x.moveTo(-10, 0); x.lineTo(10, 0); x.stroke(); x.restore(); }
   x.restore();
 }
+// a front-facing head turns toward whoever it listens to: the face slides across the head, the eyes follow
+function faceTurn(x, S, amt) { const tn = clamp(S.turn ?? 0, -1, 1); x.save(); x.translate(tn * amt, 0); x.scale(1 - Math.abs(tn) * 0.1, 1); }
+const eyeOff = (F) => [clamp(F.look?.[0] ?? 0, -1, 1) * 3.5, clamp(F.look?.[1] ?? 0, -1, 1) * 3];
 // ---------- dog ----------
 function dog(x, S, v) {
   const P = DOG[v] || DOG.biscuit, t = S.t, m = S.face?.mouth ?? 0, F = S.face || {};
@@ -41,12 +44,13 @@ function dog(x, S, v) {
   if (P.pointy) { for (const s of [-1, 1]) C(x, () => poly(x, [[s * 30, -50], [s * 70, -112], [s * 82, -30]]), P.ear, s < 0 ? -82 : 30, -112, 52, 82); }
   else for (const s of [-1, 1]) E(x, s * 72, 4, 26, 56, P.ear, { rot: s * (0.35 + ef) });
   E(x, 0, 0, 82, 72, P.c);
+  faceTurn(x, S, 28);
   E(x, 0, 32, 48, 34, P.chest, { lo: 0.15 });
   E(x, 0, 12, 17, 12, '#1e1414', { hi: 0.4 });
   mouthShape(x, 0, 44, 20, m);
-  const bl = S.blink ? 1 : 0; dotEye(x, -31, -14, 9 * (F.eye ?? 1), bl); dotEye(x, 31, -14, 9 * (F.eye ?? 1), bl);
+  const bl = S.blink ? 1 : 0, [ex, ey] = eyeOff(F); dotEye(x, -31 + ex, -14 + ey, 9 * (F.eye ?? 1), bl); dotEye(x, 31 + ex, -14 + ey, 9 * (F.eye ?? 1), bl);
   brows(x, 0, -34, 31, F);
-  x.restore();
+  x.restore(); x.restore();
 }
 function dogSide(x, S, P) {
   const t = S.t, run = S.pose === 'run', ph = t * (run ? 14 : 9) * (S.pose === 'side' ? 0 : 1), m = S.face?.mouth ?? 0;
@@ -92,15 +96,17 @@ function catHead(x, P, S, k) {
   x.scale(k, k);
   for (const s of [-1, 1]) { C(x, () => poly(x, [[s * 22, -40], [s * 58, -104], [s * 76, -20]]), P.c, s < 0 ? -76 : 22, -104, 54, 84); C(x, () => poly(x, [[s * 34, -42], [s * 56, -86], [s * 66, -32]]), P.ear, s < 0 ? -66 : 34, -86, 32, 54, { grain: false }); }
   E(x, 0, 0, 76, 62, P.c);
+  faceTurn(x, S, 24);
   if (P.stripe) for (let i = 0; i < 3; i++) { x.save(); x.strokeStyle = rgba(P.stripe, 0.75); x.lineWidth = 7; x.beginPath(); x.moveTo(-14 + i * 14, -58); x.lineTo(-10 + i * 10, -30); x.stroke(); x.restore(); }
   E(x, 0, 24, 36, 22, shade(P.c, 0.15), { grain: false });
   C(x, () => poly(x, [[-9, 10], [9, 10], [0, 20]]), '#ff8aa0', -9, 10, 18, 10, { grain: false });
   mouthShape(x, 0, 30, 14, m, '#ff8a9a');
   x.save(); x.strokeStyle = 'rgba(60,40,40,0.7)'; x.lineWidth = 2.5; for (const s of [-1, 1]) for (let k2 = -1; k2 <= 1; k2++) { x.beginPath(); x.moveTo(s * 26, 22 + k2 * 6); x.lineTo(s * 76, 14 + k2 * 12); x.stroke(); } x.restore();
-  const bl = S.blink || S.closed ? 1 : 0; dotEye(x, -30, -10, 10 * (F.eye ?? 1), bl); dotEye(x, 30, -10, 10 * (F.eye ?? 1), bl);
+  const bl = S.blink || S.closed ? 1 : 0, [ex, ey] = eyeOff(F); dotEye(x, -30 + ex, -10 + ey, 10 * (F.eye ?? 1), bl); dotEye(x, 30 + ex, -10 + ey, 10 * (F.eye ?? 1), bl);
   if ((F.lid ?? 0) > 0.1 && !bl) { x.save(); x.fillStyle = P.c; x.fillRect(-46, -26, 32, 14 * F.lid + 2); x.fillRect(14, -26, 32, 14 * F.lid + 2); x.restore(); }
   brows(x, 0, -32, 30, F);
   if (P.bow) { E(x, -50, -58, 22, 14, P.bow, { rot: -0.5 }); E(x, -26, -70, 22, 14, P.bow, { rot: 0.5 }); E(x, -38, -64, 10, 10, shade(P.bow, -0.2)); }
+  x.restore();
 }
 // ---------- birds (side view, facing right) ----------
 const BIRD = {
@@ -252,8 +258,8 @@ function monkey(x, S) {
   x.save(); x.strokeStyle = c; x.lineWidth = 14; x.lineCap = 'round'; x.beginPath(); x.moveTo(40, -40); x.bezierCurveTo(140, -40, 140, -160, 90, -170 + Math.sin(t * 2) * 10); x.stroke(); x.restore();
   E(x, 0, -100, 60, 76, c); E(x, 0, -90, 34, 46, f, { grain: false });
   clayCap(x, -50, -140, -70, -60, 14, 12, c); clayCap(x, 50, -140, 70, -60, 14, 12, c);
-  x.save(); x.translate(0, -200); x.rotate(S.tilt ?? 0); E(x, -58, 0, 22, 22, f); E(x, 58, 0, 22, 22, f); E(x, 0, 0, 60, 56, c); E(x, 0, 10, 44, 40, f, { grain: false });
-  mouthShape(x, 0, 30, 16, m); dotEye(x, -18, -4, 8, S.blink ? 1 : 0); dotEye(x, 18, -4, 8, S.blink ? 1 : 0); x.restore();
+  x.save(); x.translate(0, -200); x.rotate(S.tilt ?? 0); E(x, -58, 0, 22, 22, f); E(x, 58, 0, 22, 22, f); E(x, 0, 0, 60, 56, c); faceTurn(x, S, 18); E(x, 0, 10, 44, 40, f, { grain: false });
+  mouthShape(x, 0, 30, 16, m); dotEye(x, -18, -4, 8, S.blink ? 1 : 0); dotEye(x, 18, -4, 8, S.blink ? 1 : 0); x.restore(); x.restore();
 }
 function horse(x, S) {
   const t = S.t, c = '#8a5632', mane = '#3a2214', rear = S.rear ? Math.abs(Math.sin(t * 3)) * 0.35 : 0;

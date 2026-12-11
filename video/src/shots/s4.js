@@ -89,7 +89,7 @@ export default function (S, h) {
   { const c = capt({ talk: true, face: 'annoyed' }); S(181, 181, { ...ST, actors: [P('stand', 1520, 1010, 1.1), c], cam: CU(c, 2.7), cap: { x: 800, y: 220 } }); }
   // 182 The audience laughs.
   const aud = (o = {}) => ['fanA', 'fanB', 'fanC', 'fanD', 'fanE', 'fanF'].map((k, i) => A(k, 180 + i * 315, 1110 + (i % 2) * 30, 0.62, { face: 'grin', anim: 'bounce', ...o }));
-  { S(182, 182, { ...ST, actors: aud(), cam: cam(960, 640, 1.1, 960, 640, 1.15), sfx: [['laugh', 0, 0.55]] }); }
+  { S(182, 182, { ...ST, focus: 'cam', actors: aud(), cam: cam(960, 640, 1.1, 960, 640, 1.15), sfx: [['laugh', 0, 0.55]] }); }
   // 183 The host asks you whether animals have secrets.
   { const hh = host({ anim: 'gesture', face: { brow: 0.6, mouth: 0.2 } }); S(183, 183, { ...ST, actors: [hh, codyS()], cam: MS(hh, 1.6, { dx: 250 }), cap: { x: 1250, y: 200 } }); }
   // 184 You nod.
@@ -100,11 +100,11 @@ export default function (S, h) {
   { const c = capt({ talk: true, face: 'smug' }); S(186, 186, { ...ST, actors: [P('stand', 1520, 1010, 1.1), c], cam: CU(c, 2.6), cap: { x: 800, y: 220 } }); }
   { const p = A('producer', 960, 1010, 0.62, { face: 'scared', pose: 'holdR', opt: { hold: { R: ['sandwich', { s: 0.6 }] } } }); S(186, 186, { start: h.wt(186, 'sandwich') - 0.1, ...ST, actors: [p], cam: CU(p, 2.0, { dy: 80 }), sfx: [['sting', 0.05, 0.4]] }); }
   // 187 The audience loses it.
-  { S(187, 187, { ...ST, actors: aud({ anim: 'jump', face: 'scream' }), cam: cam(960, 640, 1.15, 960, 640, 1.25), fx: [{ k: 'confetti', n: 60 }], sfx: [['laugh', 0, 0.7]] }); }
+  { S(187, 187, { ...ST, focus: 'cam', actors: aud({ anim: 'jump', face: 'scream' }), cam: cam(960, 640, 1.15, 960, 640, 1.25), fx: [{ k: 'confetti', n: 60 }], sfx: [['laugh', 0, 0.7]] }); }
   // 188-190 the views explode
   { S(188, 190, { bg: 'studio', blur: 8, actors: [], over: [ph({ x: 560, y: 520, from: 0, to: 12e6, d: 1.6, scene: 'studio' }), { k: 'views', from: 0, to: 12e6, d: 1.2, at: 'w:12', x: 1320, y: 380, size: 150 }, { k: 'views', from: 12e6, to: 30e6, d: 1.0, at: 'L189', x: 1320, y: 380, size: 160 }, { k: 'views', from: 30e6, to: 51e6, d: 1.0, at: 'L190', x: 1320, y: 380, size: 175 }], fx: [{ k: 'confetti', n: 40 }], cap: { x: 1320, y: 760 }, sfx: [['counter', 'w:12', 0.4], ['ding', 'L189', 0.4], ['ding', 'L190', 0.5]] }); }
   // 191 You become the most famous teenager in the country.
-  { const fans = ['fanA', 'fanC', 'fanE', 'fanG', 'fanH', 'kidA'].map((k, i) => A(k, [260, 520, 1400, 1660, 760, 1180][i], 1060 + (i % 3) * 20, 0.6, { pose: 'phoneFront', opt: { hold: { R: 'phone' } }, face: 'grin' })); S(191, 191, { bg: 'street', actors: [cody(960, 990, { pose: 'waveR', face: 'surprised', anim: 'wave' }), ...fans], cam: cam(960, 560, 1.05, 960, 560, 1.12), fx: [{ k: 'flash', d: 0.15 }, { k: 'sparkle', x: 960, y: 450, r: 500 }], sfx: [['shutter', 0.1, 0.4], ['shutter', 0.35, 0.4], ['shutter', 0.6, 0.4], ['cheer', 0, 0.3]] }); }
+  { const fans = ['fanA', 'fanC', 'fanE', 'fanG', 'fanH', 'kidA'].map((k, i) => A(k, [260, 520, 1400, 1660, 760, 1180][i], 1060 + (i % 3) * 20, 0.6, { pose: 'phoneFront', opt: { hold: { R: 'phone' } }, face: 'grin' })); S(191, 191, { bg: 'street', focus: [960, 570], actors: [cody(960, 990, { pose: 'waveR', face: 'surprised', anim: 'wave' }), ...fans], cam: cam(960, 560, 1.05, 960, 560, 1.12), fx: [{ k: 'flash', d: 0.15 }, { k: 'sparkle', x: 960, y: 450, r: 500 }], sfx: [['shutter', 0.1, 0.4], ['shutter', 0.35, 0.4], ['shutter', 0.6, 0.4], ['cheer', 0, 0.3]] }); }
   // 192 You get invited to the Ifventure Wildlife Center.
   { const c = cody(900, 1010, { pose: 'holdFront', opt: { hold: { L: 'envelope' } }, face: 'grin' }); S(192, 192, { bg: 'wildlife', actors: [c], cam: cam(960, 560, 1.05, 940, 560, 1.12), fx: [{ k: 'sparkle', x: 900, y: 650, r: 200 }], tr: 'dip', sfx: [['ding', 0.2, 0.5], ['birds', 0, 0.3]] }); }
   // 193 You meet elephants, dolphins, monkeys, and wolves.

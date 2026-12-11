@@ -2,6 +2,8 @@
 // Only the modern clothes, necks (head-matched skin), girls' extra hair pieces and accessories are drawn here.
 import { clamp, lerp, TAU, shade, rgba, mix, smooth, ell, rr, poly, clay, clayCap, inkCap, ink, capsulePath, grain, wob, hash, dotEye } from './lib.js';
 import { IMG, META, hairLayer, hairColors } from './assets.js';
+import { warpRows, silOf, lookEye, cacheGet, cachePut, canvasFor } from './turn.js';
+import { mk } from './lib.js';
 
 // body metrics in each head's own source-pixel units (origin = between the feet on the ground, y down)
 export const RIG = {
@@ -92,7 +94,8 @@ export function drawHead(ctx, key, F, o = {}) {
   if (open > 0.6) drawMouth(ctx, key, M, open);
   // eyes
   const eyes = key === 'girl' ? [part('girl', 'eye0'), part('girl', 'eye1')] : [part(key, 'eye0'), part(key, 'eye1')];
-  const es = F.eye ?? 1, lid = clamp(F.lid ?? 0, 0, 1), lx = (F.look?.[0] ?? 0) * 4, ly = (F.look?.[1] ?? 0) * 3;
+  const es = F.eye ?? 1, lid = clamp(F.lid ?? 0, 0, 1), gl = key === 'girl', lk0 = clamp(F.look?.[0] ?? 0, -1, 1), lk1 = clamp(F.look?.[1] ?? 0, -1, 1);
+  const lx = lk0 * (gl ? 3 : 7), ly = lk1 * (gl ? 6 : 5);
   eyes.forEach((e, i) => {
     const cx = e.x + e.w / 2, cy = e.y + e.h / 2;
     if (F.blink) {
@@ -101,7 +104,7 @@ export function drawHead(ctx, key, F, o = {}) {
       else { const r = e.w / 2 - 3; ctx.lineWidth = r * 0.42; ctx.beginPath(); ctx.arc(cx, cy - r * 0.9, r * 1.35, 0.28 * Math.PI, 0.72 * Math.PI); ctx.stroke(); }
       ctx.restore(); return;
     }
-    ctx.save(); ctx.translate(cx + lx, cy + ly); ctx.scale(es, es * (F.skew && i === 0 ? 1.12 : 1)); ctx.drawImage(e.img, -e.w / 2, -e.h / 2); ctx.restore();
+    ctx.save(); ctx.translate(cx + lx, cy + ly); ctx.scale(es, es * (F.skew && i === 0 ? 1.12 : 1)); ctx.drawImage(gl ? lookEye(e.img, 'g' + i, lk0) : e.img, -e.w / 2, -e.h / 2); ctx.restore();
     if (lid > 0.02) { // upper lid = the base face pixels redrawn over the top of the eye
       const top = cy - (e.h / 2) * es - 2, hh = (e.h * es + 4) * lid;
       ctx.save(); ctx.beginPath(); ctx.rect(e.x - 10, top - 4, e.w + 20, hh + 4); ctx.clip(); ctx.drawImage(base, 0, 0);
@@ -463,19 +466,53 @@ export function drawChar(ctx, ch, st) {
   ctx.save(); headXf(); ctx.translate(-M.chin[0], -M.chin[1]);
   out.head = xf(M.chin[0], M.chin[1] - 220);
   const F = { ...(st.face || {}), blink: st.blink };
-  drawHead(ctx, key, F, { hair: ch.hair?.color, clip: ch.hair?.clip });
-  if (key === 'girl' && ch.hair?.style) hairFront(ctx, ch.hair.style, hc);
-  for (const a of ch.acc || []) accessory(ctx, key, a);
-  if (st.headAcc) for (const a of st.headAcc) accessory(ctx, key, a);
-  faceFx(ctx, key, M, F, st.t ?? 0);
+  headBlock(ctx, key, ch, st, F, hc);
   ctx.restore();
   for (const f of late) f();
   ctx.restore();
   ctx.restore();
   return out;
 }
-function faceFx(ctx, key, M, F, t) {
+// ---- the head with its turn: everything that belongs to the face is composed at screen resolution, then slid sideways ----
+const HATS = new Set(['cap', 'capBack', 'securityCap', 'hardhat', 'beanie', 'flatcap', 'headset']);
+const MX = 200, MY = 230, MB = 90, RS = [0.25, 0.35, 0.5, 0.7, 1, 1.3, 1.6];
+function faceLayers(c, key, ch, st, F, hc) {
+  drawHead(c, key, F, { hair: ch.hair?.color, clip: ch.hair?.clip });
+  if (key === 'girl' && ch.hair?.style) hairFront(c, ch.hair.style, hc);
+  for (const a of [...(ch.acc || []), ...(st.headAcc || [])]) if (!HATS.has(a)) accessory(c, key, a);
+  faceFx(c, key, META[key], F, st.t ?? 0, 'in');
+}
+function hats(c, key, ch, st) { for (const a of [...(ch.acc || []), ...(st.headAcc || [])]) if (HATS.has(a)) accessory(c, key, a); }
+let SCRATCH = {};
+function headBlock(ctx, key, ch, st, F, hc) {
+  const M = META[key], turn = clamp(st.turn ?? 0, -1, 1), t = st.t ?? 0;
+  if (Math.abs(turn) < 0.012) { faceLayers(ctx, key, ch, st, F, hc); hats(ctx, key, ch, st); faceFx(ctx, key, M, F, t, 'out'); return; }
+  const m = ctx.getTransform(), sc = Math.hypot(m.a, m.b) * 1.08, rs = RS.find((r) => r >= sc) ?? RS[RS.length - 1];
+  const base = IMG[`${key}_head`], w = Math.ceil((base.width + 2 * MX) * rs), h = Math.ceil((base.height + MY + MB) * rs);
+  const r2 = (v) => (v === undefined ? '' : Math.round(v * 100));
+  const anim = (F.sweat ?? 0) > 0.05 || (F.tear ?? 0) > 0.05;
+  const sig = anim ? null : [key, rs, Math.round(turn * 100), ch.hair?.color, ch.hair?.clip ? 1 : 0, ch.hair?.style, (ch.acc || []).join(','), (st.headAcc || []).join(','),
+    r2(F.brow), r2(F.ang), r2(F.eye), r2(F.lid), r2(F.mouth), r2(F.blush), F.skew ? 1 : 0, F.blink ? 1 : 0, F.closed ? 1 : 0, F.look ? F.look.map(r2).join('/') : ''].join('|');
+  let hit = cacheGet(sig);
+  if (!hit) {
+    const cv = sig ? canvasFor(w, h) : (SCRATCH[w + 'x' + h] ||= mk(w, h)), c = cv.getContext('2d', { willReadFrequently: true });
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h); c.setTransform(rs, 0, 0, rs, MX * rs, MY * rs);
+    faceLayers(c, key, ch, st, F, hc);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    const S = silOf(key), y0 = Math.floor(MY * rs), y1 = Math.min(h, Math.ceil((MY + base.height) * rs)), id = c.getImageData(0, y0, w, y1 - y0);
+    const rowOf = (r) => Math.min(S.h - 1, Math.max(0, Math.round((r + y0) / rs - MY)));
+    warpRows(id, turn * 0.36, (r) => (S.xc[rowOf(r)] + MX) * rs, (r) => S.hw[rowOf(r)] * rs);
+    c.putImageData(id, 0, y0);
+    hit = { cv }; cachePut(sig, hit);
+  }
+  ctx.drawImage(hit.cv, 0, 0, w, h, -MX, -MY, w / rs, h / rs);
+  // hats ride along as a whole
+  ctx.save(); ctx.translate(turn * base.width * 0.07, 0); hats(ctx, key, ch, st); ctx.restore();
+  faceFx(ctx, key, M, F, t, 'out');
+}
+function faceFx(ctx, key, M, F, t, part = 'all') {
   const W = IMG[`${key}_head`].width, top = key === 'girl' ? 80 : 60;
+  if (part === 'out') F = { mark: F.mark }; else if (part === 'in') F = { ...F, mark: undefined };
   if ((F.sweat ?? 0) > 0.05) { ctx.save(); ctx.globalAlpha = clamp(F.sweat); const x = W * 0.86, y = top + 120 + ((t * 40) % 30); ctx.fillStyle = '#9fd8ff'; ctx.strokeStyle = '#2a5a8a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y - 34); ctx.quadraticCurveTo(x + 22, y, x, y + 14); ctx.quadraticCurveTo(x - 22, y, x, y - 34); ctx.fill(); ctx.stroke(); ctx.restore(); }
   if ((F.tear ?? 0) > 0.05) { ctx.save(); ctx.globalAlpha = clamp(F.tear) * 0.85; ctx.fillStyle = '#8fd0ff'; const E = key === 'girl' ? [M.eyes[0], M.eyes[1]] : M.eyes; for (const e of E) { const len = 40 + ((t * 70) % 60); rr(ctx, e[0] - 6, e[1] + 10, 12, len, 6); ctx.fill(); ell(ctx, e[0], e[1] + 14 + len, 10, 12); ctx.fill(); } ctx.restore(); }
   if (F.mark === 'anger') { ctx.save(); ctx.strokeStyle = '#e8283a'; ctx.lineWidth = 9; ctx.lineCap = 'round'; const x = W * 0.8, y = top + 30, p = 1 + 0.12 * Math.sin(t * 14); ctx.translate(x, y); ctx.scale(p, p); for (const [a, b] of [[[-26, -8], [-8, -8]], [[-8, -8], [-8, -26]], [[8, -26], [8, -8]], [[8, -8], [26, -8]], [[26, 8], [8, 8]], [[8, 8], [8, 26]], [[-8, 26], [-8, 8]], [[-8, 8], [-26, 8]]]) { ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); } ctx.restore(); }

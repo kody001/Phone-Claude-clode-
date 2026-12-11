@@ -10,6 +10,7 @@ import { drawFx } from './fx.js';
 import { drawOverlay } from './overlays.js';
 import { buildCaptions, drawCaptions } from './captions.js';
 import { buildShots } from './shots.js';
+import { prepGaze, applyGaze, linkScenes } from './gaze.js';
 
 const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 const OP = (window.OP = { ready: false });
@@ -61,6 +62,7 @@ function prepActor(a, shot) {
     if (ch.anim !== undefined) (a.anims = a.anims || []).push([t, ch.anim]);
     if (ch.say !== undefined) (a.says = a.says || []).push([t, ch.say]);
     if (ch.set) (a.sets = a.sets || []).push([t, ch.set]);
+    if (ch.gaze !== undefined) (a.gazes = a.gazes || []).push([t, ch.gaze]);
   }
   a.segs = segs;
 }
@@ -121,6 +123,7 @@ function prepShot(sh) {
     return 0;
   };
   for (const a of sh.actors) prepActor(a, sh);
+  prepGaze(sh, words, segVal);
   sh.overs = (sh.over || []).map((o) => ({ ...o, t: o.at !== undefined ? sh.tm(o.at) : 0, te: o.until !== undefined ? sh.tm(o.until) : 1e9 }));
   sh.sfxT = (sh.sfx || []).map(([n, m, v]) => [n, sh.t0 + sh.tm(m), v ?? 1]);
 }
@@ -157,6 +160,7 @@ function drawShot(sh, t) {
   if (B.anim) B.anim(ctx, t, sh.bgo || {}, lt);
   // actors (by layer, then y)
   const st = sh.actors.map((a) => [a, stateOf(a, lt, t, sh)]);
+  applyGaze(sh, lt, st);
   st.sort((p, q) => (p[0].z ?? 0) - (q[0].z ?? 0) || (p[0].z === undefined && q[0].z === undefined ? p[1].y - q[1].y : 0));
   for (const [a, S] of st) if (!a.screen) drawActor(a, S);
   if (B.front) B.front(ctx, t, sh.bgo || {}, lt);
@@ -200,6 +204,7 @@ async function boot() {
     DUR = LINES[LINES.length - 1].e + 2.2;
     SHOTS = buildShots(LINES, WORDS, DUR);
     for (const s of SHOTS) prepShot(s);
+    linkScenes(SHOTS);
     CAPS = buildCaptions(WORDS);
     OP.ready = true;
   } catch (e) { OP.bootError = String(e && e.stack || e); console.error(e); }
@@ -211,6 +216,8 @@ OP.shots = () => SHOTS.map((s, i) => ({ id: i, at: s.t0, end: s.t1, note: `${s.b
 OP.captions = () => CAPS.map((c) => ({ s: c.s, e: c.e, text: c.words.map((w) => w.w).join(' ') }));
 OP.cues = () => { const out = []; for (const s of SHOTS) for (const [n, t, v] of s.sfxT) out.push({ n, t: +t.toFixed(3), v }); return out; };
 OP.bgs = () => Object.keys(BG);
+OP.gaze = (t) => { const sh = SHOTS[at(t)], lt = t - sh.t0, st = sh.actors.map((a) => [a, stateOf(a, lt, t, sh)]); applyGaze(sh, lt, st);
+  return { l0: sh.l0, bg: sh.bg, a: st.filter(([a]) => a.spk).map(([a, S]) => ({ k: a.k, x: Math.round(S.x), s: +S.s.toFixed(2), why: S.gzWhy, turn: +(S.turn ?? 0).toFixed(2), talk: !!S.talking })) }; };
 boot();
 // interactive preview: ?t=12.5 or play
 if (!QS.has('capture')) {
