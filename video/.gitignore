@@ -8,3 +8,5 @@ node_modules/
 review/
 dbg.html
 out/
+data/cues.json
+tools/__pycache__/
