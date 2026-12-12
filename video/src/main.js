@@ -1,7 +1,7 @@
 // Engine: timeline of shots -> frames. window.OP is the capture API used by tools/render.mjs.
 import { W, H, FPS, clamp, lerp, ease, wob, hash, rgba, TAU } from './lib.js';
 import { loadAssets } from './assets.js';
-import { drawChar, POSE, FACE, blendFace, RIG } from './chars.js';
+import { drawChar, POSE, FACE, blendFace, RIG, STYLE } from './chars.js';
 import { CAST } from './cast.js';
 import { drawAnimal } from './animals.js';
 import { drawProp, HOLD } from './props.js';
@@ -247,7 +247,7 @@ OP.gaze = (t) => { const sh = SHOTS[at(t)], lt = t - sh.t0, st = sh.actors.map((
 // a still from a shot that is not in the film (thumbnails: src/thumbs.js); lt = seconds into the shot
 OP.still = async (name, toon = false) => {
   const { THUMBS, fonts } = await import('./thumbs.js'); await fonts(); const T = THUMBS[name];
-  if (toon) await loadAssets('assets/chars_toon/'); // flat 2D finish of the same character images (tools/toon.py)
+  if (toon) { await loadAssets('assets/chars_toon/'); STYLE.bigEyes = true; } // flat 2D finish of the same images (tools/toon.py) + big cartoon eyes for Cody
   const sh = { l0: -1, l1: -1, actors: [], ...T.shot, t0: 0, t1: 1e4, abs: true };
   sh.actors = sh.actors.filter(Boolean); prepShot(sh); drawShot(sh, T.at ?? 2);
   if (T.post) { ctx.setTransform(1, 0, 0, 1, 0, 0); T.post(ctx, sh); }

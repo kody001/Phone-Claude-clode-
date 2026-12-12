@@ -80,6 +80,33 @@ export function blendFace(a, b, t) { const o = {}; for (const k of FKEYS) o[k] =
 const seamY = (S, x) => { for (let i = 0; i < S.length - 1; i++) if (x <= S[i + 1][0] || i === S.length - 2) { const u = clamp((x - S[i][0]) / (S[i + 1][0] - S[i][0])); return lerp(S[i][1], S[i + 1][1], u); } return S[0][1]; };
 function part(k, p) { const M = META[k].parts[p]; return { img: IMG[`${k}_${p}`], x: M[0], y: M[1], w: M[2], h: M[3] }; }
 
+// ---- thumbnail look: big white cartoon eyes for Cody (STYLE.bigEyes; the film never sets it) ----
+export const STYLE = { bigEyes: false };
+const BIG = { c: [[170, 166], [330, 164]], rx: 43, ry: 52 }; // eye centres, just outside the nose on each side
+function bigEye(ctx, i, F, M) {
+  const es = 1 + ((F.eye ?? 1) - 1) * 0.35, [cx, cy] = BIG.c[i], rx = BIG.rx * es, ry = BIG.ry * es;
+  const lk0 = clamp(F.look?.[0] ?? 0, -1, 1), lk1 = clamp(F.look?.[1] ?? 0, -1, 1), lid = clamp(F.lid ?? 0, 0, 0.8), ang = (F.ang ?? 0) * (i ? -1 : 1);
+  const oval = () => { ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, TAU); };
+  ctx.save(); ctx.lineJoin = 'round';
+  if (F.blink) { ctx.strokeStyle = '#120a10'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - rx, cy); ctx.quadraticCurveTo(cx, cy + ry * 0.45, cx + rx, cy); ctx.stroke(); ctx.restore(); return; }
+  oval(); ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.save(); oval(); ctx.clip();
+  const g = ctx.createLinearGradient(0, cy - ry, 0, cy + ry); g.addColorStop(0, 'rgba(120,110,150,0.28)'); g.addColorStop(0.35, 'rgba(120,110,150,0)'); ctx.fillStyle = g; ctx.fillRect(cx - rx, cy - ry, rx * 2, ry * 2);
+  const pr = rx * 0.5, px = cx + lk0 * (rx - pr - 3), py = cy + lk1 * (ry - pr - 4) + ry * 0.06;
+  ctx.fillStyle = '#0c0812'; ctx.beginPath(); ctx.ellipse(px, py, pr, pr * 1.12, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(px - pr * 0.35, py - pr * 0.42, pr * 0.3, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(px + pr * 0.38, py + pr * 0.35, pr * 0.12, 0, TAU); ctx.fill();
+  // upper lid: skin comes down over the eye; its edge tilts with the mood (angry = inner end down, worried = outer end down)
+  if (lid > 0.02 || Math.abs(ang) > 0.05) {
+    const ly = cy - ry + ry * 2 * lid, tilt = clamp(ang, -1, 1) * ry * 0.35 * (lid > 0.02 ? 1 : 0.5), inner = i ? cx - rx : cx + rx, outer = i ? cx + rx : cx - rx;
+    const y0 = ly + tilt, y1 = ly - tilt; // y at inner and outer end
+    ctx.fillStyle = M.lids?.[i] ?? M.skin ?? '#d8a080'; ctx.beginPath(); ctx.moveTo(inner, cy - ry - 4); ctx.lineTo(outer, cy - ry - 4); ctx.lineTo(outer, y1); ctx.lineTo(inner, y0); ctx.closePath(); ctx.fill();
+    ctx.restore(); ctx.save(); ctx.strokeStyle = '#0c0812'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(inner + (i ? 4 : -4), y0); ctx.lineTo(outer + (i ? -4 : 4), y1); ctx.stroke();
+  }
+  ctx.restore();
+  oval(); ctx.strokeStyle = '#0c0812'; ctx.lineWidth = 7; ctx.stroke();
+  ctx.restore();
+}
+
 // ---- the head: base pixels + movable brows/eyes/lower lip ----
 export function drawHead(ctx, key, F, o = {}) {
   const M = META[key], R = RIG[key === 'girl' ? 'girl' : key], base = IMG[`${key}_head`];
@@ -96,7 +123,9 @@ export function drawHead(ctx, key, F, o = {}) {
   const eyes = key === 'girl' ? [part('girl', 'eye0'), part('girl', 'eye1')] : [part(key, 'eye0'), part(key, 'eye1')];
   const es = F.eye ?? 1, lid = clamp(F.lid ?? 0, 0, 1), gl = key === 'girl', lk0 = clamp(F.look?.[0] ?? 0, -1, 1), lk1 = clamp(F.look?.[1] ?? 0, -1, 1);
   const lx = lk0 * (gl ? 3 : 7), ly = lk1 * (gl ? 3 : 8);
+  const big = STYLE.bigEyes && key === 'cody';
   eyes.forEach((e, i) => {
+    if (big) return bigEye(ctx, i, F, M);
     const cx = e.x + e.w / 2, cy = e.y + e.h / 2;
     if (F.blink) {
       ctx.save(); ctx.strokeStyle = key === 'girl' ? '#140a0a' : '#2a1a14'; ctx.lineCap = 'round';
@@ -123,7 +152,7 @@ export function drawHead(ctx, key, F, o = {}) {
       ctx.translate(cx, cy - br + (F.ang ?? 0) * 3); ctx.rotate(s ? -ang : ang);
       ctx.drawImage(b.img, s ? hw : 0, 0, hw, b.h, -hw / 2 - (s ? 0.5 : 0), -b.h / 2, hw + 0.5, b.h); ctx.restore();
     }
-  } else {
+  } else if (!big) { // with the big cartoon eyes the lids carry the expression, as in the reference style
     for (let s = 0; s < 2; s++) {
       const b = part(key, 'brow' + s), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
       const extra = F.skew && s === 0 ? R.brow * 0.6 : 0;
