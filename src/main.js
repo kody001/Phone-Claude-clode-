@@ -1,6 +1,6 @@
 // main.js — boot: fonts, timeline, render API (used by index.html player and tools/render.js)
 'use strict';
-const APP = { ready: false, canvas: null, x: null };
+const APP = { ready: false, canvas: null, x: null }; window.APP = APP;
 async function boot(canvas, timing) {
   APP.canvas = canvas; APP.x = canvas.getContext('2d', { alpha: false });
   const faces = [['PatrickHand', 'PatrickHand-Regular.ttf'], ['Caveat', 'Caveat.ttf'], ['Oswald', 'Oswald.ttf'], ['OldStandard', 'OldStandard-Regular.ttf'], ['OldStandardB', 'OldStandard-Bold.ttf'], ['ShareTechMono', 'ShareTechMono-Regular.ttf']];

@@ -11,28 +11,48 @@ function estSpeech(text) {
   const commas = (clean.match(/[,;:—]/g) || []).length;
   return words / TL.wps + ell * 0.42 + stops * 0.22 + commas * 0.08;
 }
-// beat(id, voText, shots[], {pad, lead})
-function beat(id, text, shots, opt = {}) { TL.beats.push({ id, text, shots, pad: opt.pad || 0, lead: opt.lead || 0, minDur: opt.min || 0 }); }
-
+// beat(lines, shots[], opt): lines = script line index or [first, last] (inclusive). Beats must cover every
+// script line once, in order. With real VO timing a beat starts just before its first spoken word.
+// shot fields: w (weight), d (fixed seconds), at (word index in the beat where this shot cuts in).
+function beat(lines, shots, opt = {}) {
+  const L = Array.isArray(lines) ? lines : [lines, lines];
+  const text = (window.SCRIPT || []).slice(L[0], L[1] + 1).map(l => l.text).join(' ');
+  TL.beats.push({ id: L[0] === L[1] ? 'L' + L[0] : 'L' + L[0] + '-' + L[1], lines: L, text, shots, pad: opt.pad || 0, opt });
+}
+const PRE = 0.12; // cut lands this long before the word
 function buildTimeline(timing) {
-  TL.shots = []; let t = 0;
-  TL.beats.forEach((b, bi) => {
-    let dur;
-    if (timing && timing[b.id] != null) dur = timing[b.id];
-    else dur = Math.max(b.minDur, estSpeech(b.text) + 0.45 + b.pad + b.lead);
-    b.start = t; b.dur = dur;
-    const fixed = b.shots.reduce((a, s) => a + (s.d || 0), 0);
-    const wsum = b.shots.reduce((a, s) => a + (s.d ? 0 : (s.w || 1)), 0) || 1;
-    const flex = Math.max(0.5 * (b.shots.length - b.shots.filter(s => s.d).length), dur - fixed);
-    let tt = t;
-    b.shots.forEach((s, si) => {
-      const d = s.d ? s.d : (flex * (s.w || 1)) / wsum;
-      TL.shots.push(Object.assign({}, s, { start: tt, dur: d, beat: b, idx: TL.shots.length }));
-      tt += d;
-    });
-    t = tt;
+  TL.shots = []; TL.timing = timing;
+  const TB = TL.beats;
+  // beat start times
+  TB.forEach((b, bi) => {
+    const ln = timing && timing.lines[b.lines[0]];
+    b.start = bi === 0 ? 0 : (ln ? Math.max(0, ln.s - PRE + (b.opt.shift || 0)) : TB[bi - 1].start + 3);
+    b.words = []; if (timing) for (let i = b.lines[0]; i <= b.lines[1]; i++) b.words.push(...timing.lines[i].w);
   });
-  TL.total = t;
+  TB.forEach((b, bi) => {
+    const end = bi < TB.length - 1 ? TB[bi + 1].start : (timing ? timing.total : b.start + 4);
+    b.dur = end - b.start;
+    // anchors: shots with `at` start at that word
+    const S = b.shots, n = S.length, st = new Array(n).fill(null);
+    st[0] = b.start;
+    S.forEach((s, i) => { const wi = s.at != null && s.at < 0 ? b.words.length + s.at : s.at; if (i > 0 && wi != null && b.words[wi]) st[i] = Math.max(b.start + 0.3, b.words[wi][0] - PRE); });
+    // fill the remaining starts between anchors by weight
+    let i = 0;
+    while (i < n) {
+      let j = i + 1; while (j < n && st[j] == null) j++;
+      const segEnd = j < n ? st[j] : end, segStart = st[i];
+      const grp = S.slice(i, j), fixed = grp.reduce((a, s) => a + (s.d || 0), 0), wsum = grp.reduce((a, s) => a + (s.d ? 0 : (s.w || 1)), 0) || 1;
+      const flex = Math.max(0, segEnd - segStart - fixed);
+      let tt = segStart;
+      for (let k = i; k < j; k++) { st[k] = tt; tt += S[k].d ? Math.min(S[k].d, segEnd - tt) : flex * (S[k].w || 1) / wsum; }
+      i = j;
+    }
+    S.forEach((s, k) => {
+      const d = (k < n - 1 ? st[k + 1] : end) - st[k];
+      TL.shots.push(Object.assign({}, s, { start: st[k], dur: Math.max(0.05, d), beat: b, idx: TL.shots.length, wordsAbs: b.words }));
+    });
+  });
+  TL.total = timing ? timing.total : (TB.length ? TB[TB.length - 1].start + TB[TB.length - 1].dur : 0);
   return TL;
 }
 function shotAt(time) {
@@ -84,6 +104,7 @@ function renderFrame(x, f) {
     tc: Math.floor(t * 12) / 12,              // stepped "on twos" time for character acting
     L: (d, fn) => { x.save(); camApply(x, cam, d); fn(x); x.restore(); },
     k: (keys, tt = t, e = 'inOut') => kf(keys, tt, e),
+    wt: (i, end) => { const w = sh.wordsAbs[i < 0 ? sh.wordsAbs.length + i : i]; return w ? w[end ? 1 : 0] - sh.start : 0; },
   };
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none';
@@ -133,7 +154,7 @@ function whipSmear(x, k, dir) {
 function collectCues() {
   const cues = [];
   for (const sh of TL.shots) {
-    const add = (name, tt, o = {}) => { let at = typeof tt === 'string' && tt.endsWith('%') ? sh.dur * parseFloat(tt) / 100 : tt; if (at < 0) at = sh.dur + at; cues.push(Object.assign({ name, t: +(sh.start + at).toFixed(3) }, o)); };
+    const add = (name, tt, o = {}) => { let at = typeof tt === 'string' && tt.endsWith('%') ? sh.dur * parseFloat(tt) / 100 : (tt && typeof tt === 'object' ? (sh.wordsAbs[tt.w < 0 ? sh.wordsAbs.length + tt.w : tt.w] || [sh.start])[0] - sh.start + (tt.o || 0) : tt); if (at < 0) at = sh.dur + at; cues.push(Object.assign({ name, t: +(sh.start + at).toFixed(3) }, o)); };
     if (sh.in === 'flash') add('hitFlash', 0); if (sh.in === 'whip' || sh.out === 'whip') add('whoosh', sh.in === 'whip' ? -0.05 : sh.dur - 0.2, { v: 0.6 });
     (sh.sfx || []).forEach(c => add(c[0], c[1] || 0, c[2] || {}));
   }
@@ -144,5 +165,5 @@ function collectCues() {
     if (!cur || cur.name !== a) { if (cur) cur.end = sh.start; cur = a ? { name: a, start: sh.start, v: sh.ambV || 1 } : null; if (cur) amb.push(cur); if (!a) cur = null; }
   }
   if (cur) cur.end = TL.total;
-  return { cues: cues.sort((a, b) => a.t - b.t), amb, total: TL.total, beats: TL.beats.map(b => ({ id: b.id, start: b.start, dur: b.dur, text: b.text })) };
+  return { cues: cues.sort((a, b) => a.t - b.t), amb, total: TL.total, lead: TL.timing ? TL.timing.lead : 0, part2: TL.timing ? TL.timing.part2 : 0, beats: TL.beats.map(b => ({ id: b.id, start: b.start, dur: b.dur, text: b.text })) };
 }

@@ -232,7 +232,7 @@ function drawStadium(x, c, S, st = {}, extra = []) {
     items.push({ p: [side * 14, 4, 20], bias: 59, draw: (x, c) => { const R = rng(side + 9); for (let row = 0; row < 7; row++) for (let k = 0; k < 60; k++) { const zz = -40 + k * 1.6 + (R() - 0.5), xx = side * (8 + row * 2.1), yy = (Math.abs(xx) - 6) * 9 / 16; const P = proj(c, [xx, yy, zz]); if (!P) continue; const s = c.f / P[2]; if (s < 2) continue; const bob = Math.sin(S.T * 6 + k + row) * 0.04 * (st.cheer || 0);
       x.fillStyle = ['#5a3a3a', '#7a5a4a', '#e8dcc0', '#8a4a3a', '#4a3a4a'][Math.floor(R() * 5)]; x.beginPath(); x.ellipse(P[0], P[1] - s * (0.55 + bob), s * 0.22, s * 0.42, 0, 0, TAU); x.fill(); x.fillStyle = '#c8956a'; x.beginPath(); x.arc(P[0], P[1] - s * (1.1 + bob), s * 0.13, 0, TAU); x.fill(); } } });
   }
-  for (let i = 0; i < 6; i++) items.push(meshItem(mesh([...mBox([-0.35, 0, -0.35], [0.35, 6, 0.35], { top: '#e8dcc0', front: '#d8c8a8', side: '#c8b898' }), ...mBox([-0.5, 6, -0.5], [0.5, 6.4, 0.5], '#e8dcc0')]), { pos: [(i % 2 ? 8 : -8), 0, 60 + Math.floor(i / 2) * 6] }), L));
+  for (let i = 0; i < 6; i++) items.push(meshItem(mesh([...mBox([-0.35, 0, -0.35], [0.35, 6, 0.35], { top: '#e8dcc0', front: '#d8c8a8', side: '#c8b898' }), ...mBox([-0.5, 6, -0.5], [0.5, 6.4, 0.5], '#e8dcc0')], { pos: [(i % 2 ? 8 : -8), 0, 60 + Math.floor(i / 2) * 6] }), L));
   for (const it of extra) items.push(it);
   drawSorted(x, c, items);
 }

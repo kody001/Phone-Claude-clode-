@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><link rel="stylesheet" href="fonts.css"></head><body style="margin:0;background:#222">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../src/core.js"></script><script src="../src/people.js"></script>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const q=new URLSearchParams(location.search), v=+(q.get('v')||0);
+x.fillStyle=vgrad(x,0,1080,[[0,'#5a4a72'],[0.6,'#8a6f8c'],[1,'#c9a58e']]);x.fillRect(0,0,1920,1080);
+if(v===0){
+ const L=[['grandpa','stand','neutral',null],['mom','stand','worried',null],['maya','phone','smile','phone'],['suit','present','smug','contract'],['doctor','stand','neutral','clipboard'],['fire','pull','grin',null],['fire2','stand','shock',null],['fire3','stand','neutral',null],['locksmith','stand','neutral','toolbox'],['driver','stand','talk','clipboard'],['kid','wave','smile',null],['reporter','mic','talk','mic'],['principal','stand','smile','diploma'],['gran','stand','smile',null],['wrestler','stand','determined',null]];
+ L.forEach((a,i)=>{const col=i%8,row=(i/8)|0;drawPerson(x,{x:120+col*240,y:520+row*530,s:50,who:a[0],pose:a[1],expr:a[2],t:1,prop:a[3],yaw:(i%3-1)*0.25});x.fillStyle='#fff';x.font='20px Oswald';x.fillText(a[0],70+col*240,540+row*530);});
+}else{
+ const L=v===1?['grandpa','mom','maya','suit','doctor']:['fire','fire2','locksmith','kid','reporter'];
+ L.forEach((w,i)=>{x.save();x.translate(200+i*380,300);x.scale(300,300);drawPersonHead(x,CAST[w],{yaw:-0.35,expr:'neutral',t:1,lw:0.012});x.restore();
+  x.save();x.translate(200+i*380,800);x.scale(300,300);drawPersonHead(x,CAST[w],{yaw:0.45,expr:['smile','talk','worried','smug','laugh'][i],t:1.1,lw:0.012});x.restore();});
+}
+</script></body></html>

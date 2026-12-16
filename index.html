@@ -11,11 +11,13 @@
 <canvas id="c" width="1920" height="1080"></canvas>
 <div id="bar"><button id="pp">Play</button><input id="seek" type="range" min="0" max="1000" value="0"><span id="tm">0:00</span></div>
 <div id="beat"></div>
-<audio id="sfx" src="build/sfx.wav" preload="auto"></audio>
+<audio id="sfx" src="build/mix.m4a" preload="auto"></audio>
 <script src="src/core.js"></script><script src="src/owen.js"></script><script src="src/people.js"></script>
-<script src="src/props.js"></script><script src="src/sets.js"></script><script src="src/fx.js"></script>
-<script src="src/timeline.js"></script><script src="src/shots1.js"></script><script src="src/shots2.js"></script>
-<script src="build/timing.js" onerror="0"></script><script src="src/main.js"></script>
+<script src="src/sets.js"></script><script src="src/rooms.js"></script><script src="src/exteriors.js"></script>
+<script src="src/fx.js"></script><script src="src/props.js"></script><script src="src/shotkit.js"></script>
+<script src="src/timeline.js"></script><script src="build/script.js"></script>
+<script src="src/shots1.js"></script><script src="src/shots2.js"></script><script src="src/shots3.js"></script>
+<script src="build/timing.js"></script><script src="src/main.js"></script>
 <script>
 (async () => {
   const total = await RENDER.boot();
