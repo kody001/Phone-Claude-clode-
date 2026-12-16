@@ -1,0 +1,5213 @@
+{
+ "cues": [
+  {
+   "name": "wind",
+   "t": 0,
+   "v": 0.6
+  },
+  {
+   "name": "chalk",
+   "t": 0.8
+  },
+  {
+   "name": "calf",
+   "t": 4.8
+  },
+  {
+   "name": "whoosh",
+   "t": 6.64,
+   "v": 0.5
+  },
+  {
+   "name": "footsteps",
+   "t": 6.74,
+   "v": 0.4,
+   "n": 4
+  },
+  {
+   "name": "pop",
+   "t": 9.4
+  },
+  {
+   "name": "pop",
+   "t": 12
+  },
+  {
+   "name": "chalk",
+   "t": 14.04
+  },
+  {
+   "name": "tick",
+   "t": 14.24,
+   "n": 8,
+   "gap": 0.3
+  },
+  {
+   "name": "grunt",
+   "t": 17.56
+  },
+  {
+   "name": "crowd",
+   "t": 19.28,
+   "v": 0.8
+  },
+  {
+   "name": "crowdCheer",
+   "t": 22.44
+  },
+  {
+   "name": "bull",
+   "t": 22.74
+  },
+  {
+   "name": "chalk",
+   "t": 24.36
+  },
+  {
+   "name": "impact",
+   "t": 26.35,
+   "v": 0.7
+  },
+  {
+   "name": "chalk",
+   "t": 28.46
+  },
+  {
+   "name": "scratch",
+   "t": 29.06
+  },
+  {
+   "name": "impact",
+   "t": 30.72,
+   "v": 1
+  },
+  {
+   "name": "bull",
+   "t": 30.77
+  },
+  {
+   "name": "led",
+   "t": 31.77
+  },
+  {
+   "name": "counter",
+   "t": 33.22,
+   "dur": 1.6
+  },
+  {
+   "name": "truck",
+   "t": 35.04,
+   "v": 0.6
+  },
+  {
+   "name": "brakes",
+   "t": 35.44
+  },
+  {
+   "name": "hydraulic",
+   "t": 38.64
+  },
+  {
+   "name": "beepReverse",
+   "t": 38.74
+  },
+  {
+   "name": "stamp",
+   "t": 44.78
+  },
+  {
+   "name": "creakLid",
+   "t": 47.58
+  },
+  {
+   "name": "swell",
+   "t": 47.78,
+   "v": 0.6
+  },
+  {
+   "name": "chalk",
+   "t": 51.34
+  },
+  {
+   "name": "scratch",
+   "t": 51.64
+  },
+  {
+   "name": "scratch",
+   "t": 52.7
+  },
+  {
+   "name": "engrave",
+   "t": 53.68
+  },
+  {
+   "name": "shimmer",
+   "t": 53.78
+  },
+  {
+   "name": "pop",
+   "t": 56.17
+  },
+  {
+   "name": "paper",
+   "t": 58.84
+  },
+  {
+   "name": "paperUnfold",
+   "t": 60.14
+  },
+  {
+   "name": "pop",
+   "t": 64.24
+  },
+  {
+   "name": "chalk",
+   "t": 67.94
+  },
+  {
+   "name": "windCold",
+   "t": 69.1,
+   "v": 0.7
+  },
+  {
+   "name": "snowStep",
+   "t": 69.4
+  },
+  {
+   "name": "snowStep",
+   "t": 70.3
+  },
+  {
+   "name": "snowStep",
+   "t": 74.26
+  },
+  {
+   "name": "pen",
+   "t": 78.04,
+   "dur": 1
+  },
+  {
+   "name": "pen",
+   "t": 80.34,
+   "dur": 1
+  },
+  {
+   "name": "pen",
+   "t": 85.24,
+   "dur": 1
+  },
+  {
+   "name": "swell",
+   "t": 86.34,
+   "v": 0.5
+  },
+  {
+   "name": "frost",
+   "t": 88.48
+  },
+  {
+   "name": "pop",
+   "t": 92.62
+  },
+  {
+   "name": "metalLight",
+   "t": 93.62
+  },
+  {
+   "name": "cloth",
+   "t": 98.54
+  },
+  {
+   "name": "metalSlide",
+   "t": 100.54
+  },
+  {
+   "name": "clank",
+   "t": 102.87
+  },
+  {
+   "name": "tick",
+   "t": 103.36,
+   "n": 4,
+   "gap": 0.6
+  },
+  {
+   "name": "rumbleLow",
+   "t": 106.02,
+   "dur": 3
+  },
+  {
+   "name": "riser",
+   "t": 106.02,
+   "dur": 2.6
+  },
+  {
+   "name": "chalk",
+   "t": 108.74
+  },
+  {
+   "name": "whooshDown",
+   "t": 109.14
+  },
+  {
+   "name": "impact",
+   "t": 110.44,
+   "v": 1
+  },
+  {
+   "name": "woodCrack",
+   "t": 110.46
+  },
+  {
+   "name": "woodStress",
+   "t": 111.92
+  },
+  {
+   "name": "woodCrack",
+   "t": 113.84
+  },
+  {
+   "name": "debris",
+   "t": 113.94
+  },
+  {
+   "name": "heartbeat",
+   "t": 115.92,
+   "n": 3
+  },
+  {
+   "name": "clank",
+   "t": 119.53
+  },
+  {
+   "name": "impact",
+   "t": 119.7,
+   "v": 0.9
+  },
+  {
+   "name": "woodCrack",
+   "t": 119.72
+  },
+  {
+   "name": "impact",
+   "t": 121.71,
+   "v": 0.6
+  },
+  {
+   "name": "chalk",
+   "t": 123.44
+  },
+  {
+   "name": "chalk",
+   "t": 123.64
+  },
+  {
+   "name": "chalk",
+   "t": 126.16
+  },
+  {
+   "name": "chalk",
+   "t": 126.56
+  },
+  {
+   "name": "chain",
+   "t": 126.96
+  },
+  {
+   "name": "chain",
+   "t": 127.16
+  },
+  {
+   "name": "pianoThud",
+   "t": 127.56
+  },
+  {
+   "name": "chalk",
+   "t": 129.64
+  },
+  {
+   "name": "plates",
+   "t": 130.24
+  },
+  {
+   "name": "pop",
+   "t": 132.06
+  },
+  {
+   "name": "chalk",
+   "t": 133.92
+  },
+  {
+   "name": "pop",
+   "t": 134.02
+  },
+  {
+   "name": "tick",
+   "t": 135.74,
+   "n": 3,
+   "gap": 0.5
+  },
+  {
+   "name": "strain",
+   "t": 137.36
+  },
+  {
+   "name": "pop",
+   "t": 140.28
+  },
+  {
+   "name": "pop",
+   "t": 140.68
+  },
+  {
+   "name": "chalk",
+   "t": 142.26
+  },
+  {
+   "name": "chalk",
+   "t": 144.22
+  },
+  {
+   "name": "pop",
+   "t": 145.3
+  },
+  {
+   "name": "chalk",
+   "t": 146.63
+  },
+  {
+   "name": "scratch",
+   "t": 147.8
+  },
+  {
+   "name": "chalk",
+   "t": 148.63
+  },
+  {
+   "name": "scratch",
+   "t": 149.74
+  },
+  {
+   "name": "scrape",
+   "t": 151.06
+  },
+  {
+   "name": "chalk",
+   "t": 151.5
+  },
+  {
+   "name": "creak",
+   "t": 153.88
+  },
+  {
+   "name": "chalk",
+   "t": 156.08
+  },
+  {
+   "name": "pop",
+   "t": 157.66
+  },
+  {
+   "name": "whooshDown",
+   "t": 160.34
+  },
+  {
+   "name": "impact",
+   "t": 162.312,
+   "v": 0.8
+  },
+  {
+   "name": "creak",
+   "t": 163.52
+  },
+  {
+   "name": "woodGroan",
+   "t": 164.98
+  },
+  {
+   "name": "woodCrack",
+   "t": 167.24,
+   "v": 1
+  },
+  {
+   "name": "clockFlip",
+   "t": 168.92
+  },
+  {
+   "name": "woodGroan",
+   "t": 170.02
+  },
+  {
+   "name": "rumble",
+   "t": 171.12,
+   "dur": 3
+  },
+  {
+   "name": "woodCrack",
+   "t": 171.32
+  },
+  {
+   "name": "fallWhoosh",
+   "t": 174.76
+  },
+  {
+   "name": "crashBig",
+   "t": 176.16
+  },
+  {
+   "name": "tinnitus",
+   "t": 177.04,
+   "dur": 2.2
+  },
+  {
+   "name": "dustFall",
+   "t": 177.24
+  },
+  {
+   "name": "dustFall",
+   "t": 179.3
+  },
+  {
+   "name": "stairCreak",
+   "t": 182.14
+  },
+  {
+   "name": "footstepsStairs",
+   "t": 187.38,
+   "n": 3
+  },
+  {
+   "name": "pop",
+   "t": 192.66
+  },
+  {
+   "name": "boots",
+   "t": 193.88
+  },
+  {
+   "name": "radio",
+   "t": 194.48
+  },
+  {
+   "name": "hydraulic",
+   "t": 195.04
+  },
+  {
+   "name": "metalGrind",
+   "t": 195.34
+  },
+  {
+   "name": "metalSnap",
+   "t": 197.91
+  },
+  {
+   "name": "sparks",
+   "t": 197.91
+  },
+  {
+   "name": "laughMan",
+   "t": 199.11
+  },
+  {
+   "name": "stinger",
+   "t": 200.84,
+   "v": 0.4
+  },
+  {
+   "name": "xrayHum",
+   "t": 202.16
+  },
+  {
+   "name": "xrayClick",
+   "t": 204.82
+  },
+  {
+   "name": "xrayHum",
+   "t": 206.52
+  },
+  {
+   "name": "metalSlide",
+   "t": 210.84
+  },
+  {
+   "name": "needleSwing",
+   "t": 215.1
+  },
+  {
+   "name": "pop",
+   "t": 217.86
+  },
+  {
+   "name": "chalk",
+   "t": 219.68
+  },
+  {
+   "name": "chalk",
+   "t": 221.52
+  },
+  {
+   "name": "hum",
+   "t": 222.84,
+   "dur": 3
+  },
+  {
+   "name": "impact",
+   "t": 226.38,
+   "v": 0.5
+  },
+  {
+   "name": "drag",
+   "t": 230.46,
+   "dur": 1.2
+  },
+  {
+   "name": "lampClick",
+   "t": 232.56
+  },
+  {
+   "name": "cloth",
+   "t": 234.64
+  },
+  {
+   "name": "clockTick",
+   "t": 236.52,
+   "n": 6,
+   "gap": 0.6
+  },
+  {
+   "name": "fridgeHum",
+   "t": 242.3,
+   "dur": 4
+  },
+  {
+   "name": "swellSad",
+   "t": 248.88,
+   "v": 0.5
+  },
+  {
+   "name": "chalk",
+   "t": 253.12
+  },
+  {
+   "name": "heartbeatSlow",
+   "t": 254.96,
+   "n": 2
+  },
+  {
+   "name": "pop",
+   "t": 259.94
+  },
+  {
+   "name": "alarm",
+   "t": 261.98,
+   "dur": 2.2
+  },
+  {
+   "name": "cloth",
+   "t": 268.86
+  },
+  {
+   "name": "thud",
+   "t": 269.22
+  },
+  {
+   "name": "ironScrape",
+   "t": 270.22,
+   "dur": 3
+  },
+  {
+   "name": "ironScrapeFar",
+   "t": 274.86
+  },
+  {
+   "name": "dogBark",
+   "t": 275.96
+  },
+  {
+   "name": "stinger",
+   "t": 278.7,
+   "v": 0.6
+  },
+  {
+   "name": "chalk",
+   "t": 282.08
+  },
+  {
+   "name": "scratch",
+   "t": 283.24
+  },
+  {
+   "name": "chalk",
+   "t": 284.23
+  },
+  {
+   "name": "impact",
+   "t": 285.14,
+   "v": 0.5
+  },
+  {
+   "name": "chalk",
+   "t": 286.38
+  },
+  {
+   "name": "heartbeat",
+   "t": 286.98,
+   "n": 2,
+   "v": 0.5
+  },
+  {
+   "name": "chalk",
+   "t": 287.82
+  },
+  {
+   "name": "sparkle",
+   "t": 290.12,
+   "dur": 1.2
+  },
+  {
+   "name": "chalk",
+   "t": 291.12
+  },
+  {
+   "name": "pop",
+   "t": 294.25
+  },
+  {
+   "name": "spaceHum",
+   "t": 296.5,
+   "dur": 4
+  },
+  {
+   "name": "pop",
+   "t": 298.46
+  },
+  {
+   "name": "tennis",
+   "t": 301.44
+  },
+  {
+   "name": "chalk",
+   "t": 302.14
+  },
+  {
+   "name": "chalk",
+   "t": 302.44
+  },
+  {
+   "name": "swell",
+   "t": 305.98,
+   "v": 0.6
+  },
+  {
+   "name": "rope",
+   "t": 314.28
+  },
+  {
+   "name": "ropeCreak",
+   "t": 317.36
+  },
+  {
+   "name": "strain",
+   "t": 317.46
+  },
+  {
+   "name": "ropeCreak",
+   "t": 319.4
+  },
+  {
+   "name": "strain",
+   "t": 320.48
+  },
+  {
+   "name": "counter",
+   "t": 321.26,
+   "dur": 2
+  },
+  {
+   "name": "birdsSpring",
+   "t": 323.42
+  },
+  {
+   "name": "pop",
+   "t": 326.1
+  },
+  {
+   "name": "led",
+   "t": 327.45
+  },
+  {
+   "name": "ironScrape",
+   "t": 329.08,
+   "dur": 2,
+   "v": 0.6
+  },
+  {
+   "name": "strain",
+   "t": 329.08
+  },
+  {
+   "name": "clockFast",
+   "t": 331.86,
+   "dur": 1
+  },
+  {
+   "name": "pencil",
+   "t": 333.44
+  },
+  {
+   "name": "led",
+   "t": 336.37
+  },
+  {
+   "name": "pencil",
+   "t": 337.42
+  },
+  {
+   "name": "led",
+   "t": 338.81
+  },
+  {
+   "name": "pencilMany",
+   "t": 340.8
+  },
+  {
+   "name": "chalk",
+   "t": 347.16
+  },
+  {
+   "name": "chalk",
+   "t": 349.04
+  },
+  {
+   "name": "bull",
+   "t": 349.94,
+   "v": 0.4
+  },
+  {
+   "name": "footstepsStairs",
+   "t": 351.7,
+   "n": 4
+  },
+  {
+   "name": "chalk",
+   "t": 352.1
+  },
+  {
+   "name": "bagCrinkle",
+   "t": 359.1
+  },
+  {
+   "name": "tapeZip",
+   "t": 361.02
+  },
+  {
+   "name": "chalk",
+   "t": 368.92
+  },
+  {
+   "name": "marker",
+   "t": 370.16
+  },
+  {
+   "name": "tapeZip",
+   "t": 372.84
+  },
+  {
+   "name": "pop",
+   "t": 373.04
+  },
+  {
+   "name": "tapeZip",
+   "t": 374.04
+  },
+  {
+   "name": "pop",
+   "t": 374.24
+  },
+  {
+   "name": "tapeZip",
+   "t": 375.68
+  },
+  {
+   "name": "impact",
+   "t": 375.88,
+   "v": 0.5
+  },
+  {
+   "name": "chalk",
+   "t": 376.94
+  },
+  {
+   "name": "chalk",
+   "t": 377.94
+  },
+  {
+   "name": "chalk",
+   "t": 380.68
+  },
+  {
+   "name": "pop",
+   "t": 382.34
+  },
+  {
+   "name": "chalk",
+   "t": 383.4
+  },
+  {
+   "name": "impact",
+   "t": 384.06,
+   "v": 0.4
+  },
+  {
+   "name": "scratch",
+   "t": 387.24
+  },
+  {
+   "name": "ropeStretch",
+   "t": 389.06,
+   "dur": 2
+  },
+  {
+   "name": "chalk",
+   "t": 391.6
+  },
+  {
+   "name": "led",
+   "t": 393.64
+  },
+  {
+   "name": "strain",
+   "t": 393.84
+  },
+  {
+   "name": "chalk",
+   "t": 396.78
+  },
+  {
+   "name": "wetRope",
+   "t": 397.28,
+   "dur": 1.8
+  },
+  {
+   "name": "hitSoft",
+   "t": 399.18
+  },
+  {
+   "name": "chalkTicks",
+   "t": 400.74,
+   "n": 21,
+   "gap": 0.1
+  },
+  {
+   "name": "chalk",
+   "t": 404.72
+  },
+  {
+   "name": "led",
+   "t": 407.86
+  },
+  {
+   "name": "ironScrape",
+   "t": 409.4,
+   "dur": 2,
+   "v": 0.5
+  },
+  {
+   "name": "ironScrape",
+   "t": 411.26,
+   "dur": 2,
+   "v": 0.7
+  },
+  {
+   "name": "chalk",
+   "t": 413.96
+  },
+  {
+   "name": "pop",
+   "t": 414.16
+  },
+  {
+   "name": "clockFast",
+   "t": 415.2,
+   "dur": 2
+  },
+  {
+   "name": "breathHeavy",
+   "t": 417.42
+  },
+  {
+   "name": "phoneRec",
+   "t": 419.98
+  },
+  {
+   "name": "tapTap",
+   "t": 422.56,
+   "n": 6,
+   "gap": 0.25
+  },
+  {
+   "name": "typing",
+   "t": 426.02
+  },
+  {
+   "name": "phoneBuzz",
+   "t": 429.86
+  },
+  {
+   "name": "footstepsStairs",
+   "t": 434.26,
+   "n": 3
+  },
+  {
+   "name": "candle",
+   "t": 436.9
+  },
+  {
+   "name": "pop",
+   "t": 437
+  },
+  {
+   "name": "candle",
+   "t": 438.38
+  },
+  {
+   "name": "pop",
+   "t": 438.48
+  },
+  {
+   "name": "swellSad",
+   "t": 439.86,
+   "v": 0.4
+  },
+  {
+   "name": "birds",
+   "t": 443.42
+  },
+  {
+   "name": "murmur",
+   "t": 443.82
+  },
+  {
+   "name": "notify",
+   "t": 445.55
+  },
+  {
+   "name": "counter",
+   "t": 445.65,
+   "dur": 2
+  },
+  {
+   "name": "notifyMany",
+   "t": 446.65,
+   "n": 8
+  },
+  {
+   "name": "pinDrop",
+   "t": 450.54
+  },
+  {
+   "name": "carSlow",
+   "t": 452.4,
+   "dur": 2
+  },
+  {
+   "name": "vanDoor",
+   "t": 454.44
+  },
+  {
+   "name": "cameraZoom",
+   "t": 456.6
+  },
+  {
+   "name": "pop",
+   "t": 458.86
+  },
+  {
+   "name": "knock",
+   "t": 460.56,
+   "n": 3
+  },
+  {
+   "name": "doorOpen",
+   "t": 462.46
+  },
+  {
+   "name": "paperThud",
+   "t": 464.88
+  },
+  {
+   "name": "chalk",
+   "t": 467.02
+  },
+  {
+   "name": "hum",
+   "t": 476.18,
+   "dur": 3
+  },
+  {
+   "name": "impact",
+   "t": 477.48,
+   "v": 0.4
+  },
+  {
+   "name": "counter",
+   "t": 480.64,
+   "dur": 1.4
+  },
+  {
+   "name": "cashRegister",
+   "t": 481.84
+  },
+  {
+   "name": "concreteCreak",
+   "t": 490.98
+  },
+  {
+   "name": "gulp",
+   "t": 497.92
+  },
+  {
+   "name": "sawRev",
+   "t": 501.24
+  },
+  {
+   "name": "sawGrind",
+   "t": 503.52,
+   "dur": 2.4
+  },
+  {
+   "name": "glassShatter",
+   "t": 505.89
+  },
+  {
+   "name": "impact",
+   "t": 505.89,
+   "v": 0.9
+  },
+  {
+   "name": "footsteps",
+   "t": 507.32,
+   "n": 5
+  },
+  {
+   "name": "swell",
+   "t": 508.32,
+   "v": 0.5
+  },
+  {
+   "name": "impact",
+   "t": 510.624,
+   "v": 0.5
+  },
+  {
+   "name": "breathIn",
+   "t": 512.364
+  },
+  {
+   "name": "woodGrip",
+   "t": 515.544
+  },
+  {
+   "name": "woodCreak",
+   "t": 517.004
+  },
+  {
+   "name": "thud",
+   "t": 519.724
+  },
+  {
+   "name": "strainLong",
+   "t": 521.584,
+   "dur": 1.6
+  },
+  {
+   "name": "riser",
+   "t": 521.584,
+   "dur": 1.6
+  },
+  {
+   "name": "swell",
+   "t": 523.584,
+   "v": 0.8
+  },
+  {
+   "name": "shimmer",
+   "t": 527.944
+  },
+  {
+   "name": "tick",
+   "t": 531.884,
+   "n": 9,
+   "gap": 0.24
+  },
+  {
+   "name": "kneesBuckle",
+   "t": 534.444
+  },
+  {
+   "name": "impact",
+   "t": 537.244,
+   "v": 1
+  },
+  {
+   "name": "concreteCrack",
+   "t": 537.264
+  },
+  {
+   "name": "marker",
+   "t": 538.864
+  },
+  {
+   "name": "marker",
+   "t": 541.244
+  },
+  {
+   "name": "beep",
+   "t": 548.024
+  },
+  {
+   "name": "beep",
+   "t": 548.274
+  },
+  {
+   "name": "chalk",
+   "t": 549.344
+  },
+  {
+   "name": "chalk",
+   "t": 549.744
+  },
+  {
+   "name": "stinger",
+   "t": 552.184,
+   "v": 0.35
+  },
+  {
+   "name": "heartbeat",
+   "t": 553.824,
+   "n": 3
+  },
+  {
+   "name": "strain",
+   "t": 555.244
+  },
+  {
+   "name": "breathHold",
+   "t": 555.444
+  },
+  {
+   "name": "beepFast",
+   "t": 558.364,
+   "dur": 1.2
+  },
+  {
+   "name": "chalk",
+   "t": 561.204
+  },
+  {
+   "name": "plates",
+   "t": 561.804
+  },
+  {
+   "name": "impact",
+   "t": 563.774,
+   "v": 0.6
+  },
+  {
+   "name": "alarmBeep",
+   "t": 563.824
+  },
+  {
+   "name": "chalk",
+   "t": 566.164
+  },
+  {
+   "name": "impact",
+   "t": 566.564,
+   "v": 0.5
+  },
+  {
+   "name": "chalk",
+   "t": 571.404
+  },
+  {
+   "name": "exhale",
+   "t": 571.604
+  },
+  {
+   "name": "stomach",
+   "t": 573.604
+  },
+  {
+   "name": "stomach",
+   "t": 575.224
+  },
+  {
+   "name": "fireRoar",
+   "t": 576.504,
+   "dur": 2.5,
+   "v": 0.5
+  },
+  {
+   "name": "plate",
+   "t": 579.984,
+   "n": 6,
+   "gap": 0.2
+  },
+  {
+   "name": "counter",
+   "t": 582.204,
+   "dur": 1
+  },
+  {
+   "name": "impact",
+   "t": 582.304,
+   "v": 0.4
+  },
+  {
+   "name": "receipt",
+   "t": 584.604,
+   "dur": 0.8
+  },
+  {
+   "name": "cashRegister",
+   "t": 585.304
+  },
+  {
+   "name": "tape",
+   "t": 588.964
+  },
+  {
+   "name": "pop",
+   "t": 589.064
+  },
+  {
+   "name": "pop",
+   "t": 591.024
+  },
+  {
+   "name": "impact",
+   "t": 591.944,
+   "v": 0.5
+  },
+  {
+   "name": "breathIn",
+   "t": 594.264
+  },
+  {
+   "name": "strain",
+   "t": 596.384
+  },
+  {
+   "name": "scrapeShort",
+   "t": 598.324
+  },
+  {
+   "name": "boatDrag",
+   "t": 599.324,
+   "dur": 2.5
+  },
+  {
+   "name": "chalk",
+   "t": 602.424
+  },
+  {
+   "name": "ironScrape",
+   "t": 605.164,
+   "dur": 1.2
+  },
+  {
+   "name": "scratch",
+   "t": 607.244
+  },
+  {
+   "name": "skate",
+   "t": 608.244,
+   "dur": 2
+  },
+  {
+   "name": "equipment",
+   "t": 612.164
+  },
+  {
+   "name": "chalk",
+   "t": 615.284
+  },
+  {
+   "name": "thud",
+   "t": 619.524
+  },
+  {
+   "name": "beepRise",
+   "t": 621.224,
+   "dur": 1
+  },
+  {
+   "name": "powerDown",
+   "t": 623.894
+  },
+  {
+   "name": "pop",
+   "t": 625.344
+  },
+  {
+   "name": "carPass",
+   "t": 626.564
+  },
+  {
+   "name": "ironScrape",
+   "t": 629.704,
+   "dur": 1.5,
+   "v": 0.5
+  },
+  {
+   "name": "birds",
+   "t": 631.624
+  },
+  {
+   "name": "impact",
+   "t": 631.724,
+   "v": 0.4
+  },
+  {
+   "name": "chalk",
+   "t": 635.044
+  },
+  {
+   "name": "woodCreak",
+   "t": 635.544
+  },
+  {
+   "name": "scratch",
+   "t": 636.704
+  },
+  {
+   "name": "birds",
+   "t": 637.724
+  },
+  {
+   "name": "concreteMix",
+   "t": 637.924,
+   "dur": 2
+  },
+  {
+   "name": "trowel",
+   "t": 639.824,
+   "n": 4,
+   "gap": 0.5
+  },
+  {
+   "name": "crickets",
+   "t": 642.784
+  },
+  {
+   "name": "pop",
+   "t": 643.184
+  },
+  {
+   "name": "ironScrape",
+   "t": 646.844,
+   "dur": 2,
+   "v": 0.4
+  },
+  {
+   "name": "swell",
+   "t": 648.504,
+   "v": 0.8
+  },
+  {
+   "name": "birds",
+   "t": 648.504
+  },
+  {
+   "name": "breezeGrass",
+   "t": 654.804,
+   "dur": 3
+  },
+  {
+   "name": "clapSingle",
+   "t": 657.984,
+   "dur": 2
+  },
+  {
+   "name": "clapTwo",
+   "t": 660.544,
+   "dur": 1.5
+  },
+  {
+   "name": "applause",
+   "t": 661.824,
+   "dur": 3
+  },
+  {
+   "name": "cheer",
+   "t": 662.124
+  },
+  {
+   "name": "applause",
+   "t": 663.524,
+   "dur": 1.5,
+   "v": 0.5
+  },
+  {
+   "name": "soilSink",
+   "t": 666.594
+  },
+  {
+   "name": "thudSoft",
+   "t": 666.644
+  },
+  {
+   "name": "chalk",
+   "t": 669.104
+  },
+  {
+   "name": "pop",
+   "t": 670.704
+  },
+  {
+   "name": "whooshDown",
+   "t": 673.224
+  },
+  {
+   "name": "impact",
+   "t": 676.364,
+   "v": 0.6
+  },
+  {
+   "name": "soilSink",
+   "t": 677.544
+  },
+  {
+   "name": "soilSink",
+   "t": 678.844
+  },
+  {
+   "name": "mowerStop",
+   "t": 681.924
+  },
+  {
+   "name": "stinger",
+   "t": 685.744,
+   "v": 0.3
+  },
+  {
+   "name": "impact",
+   "t": 687.144,
+   "v": 0.4
+  },
+  {
+   "name": "chalk",
+   "t": 688.564
+  },
+  {
+   "name": "scratch",
+   "t": 689.564
+  },
+  {
+   "name": "scratch",
+   "t": 689.864
+  },
+  {
+   "name": "elevatorMusic",
+   "t": 691.704,
+   "dur": 3,
+   "v": 0.3
+  },
+  {
+   "name": "pop",
+   "t": 696.004
+  },
+  {
+   "name": "pop",
+   "t": 696.844
+  },
+  {
+   "name": "elevatorDoor",
+   "t": 698.644
+  },
+  {
+   "name": "elevatorBeep",
+   "t": 700.454,
+   "n": 3,
+   "gap": 0.25
+  },
+  {
+   "name": "buzzer",
+   "t": 702.004
+  },
+  {
+   "name": "keys",
+   "t": 704.264
+  },
+  {
+   "name": "engineStart",
+   "t": 705.164
+  },
+  {
+   "name": "suspension",
+   "t": 708.404
+  },
+  {
+   "name": "creakMetal",
+   "t": 708.564
+  },
+  {
+   "name": "creek",
+   "t": 712.504,
+   "dur": 4
+  },
+  {
+   "name": "pop",
+   "t": 715.804
+  },
+  {
+   "name": "pop",
+   "t": 721.504
+  },
+  {
+   "name": "pop",
+   "t": 724.024
+  },
+  {
+   "name": "pop",
+   "t": 725.224
+  },
+  {
+   "name": "water",
+   "t": 726.464,
+   "dur": 2
+  },
+  {
+   "name": "waterLap",
+   "t": 727.904
+  },
+  {
+   "name": "sinkBubbles",
+   "t": 731.424,
+   "dur": 2
+  },
+  {
+   "name": "underwater",
+   "t": 734.724,
+   "dur": 3
+  },
+  {
+   "name": "impact",
+   "t": 738.784,
+   "v": 0.6
+  },
+  {
+   "name": "rainHeavy",
+   "t": 741.024,
+   "dur": 3
+  },
+  {
+   "name": "thunder",
+   "t": 741.324
+  },
+  {
+   "name": "floodRush",
+   "t": 744.544,
+   "dur": 3
+  },
+  {
+   "name": "floodRush",
+   "t": 749.264,
+   "dur": 2
+  },
+  {
+   "name": "chalk",
+   "t": 751.124
+  },
+  {
+   "name": "splash",
+   "t": 753.844
+  },
+  {
+   "name": "chalk",
+   "t": 755.164
+  },
+  {
+   "name": "waterLap",
+   "t": 755.764
+  },
+  {
+   "name": "chalk",
+   "t": 757.744
+  },
+  {
+   "name": "whoosh",
+   "t": 759.284
+  },
+  {
+   "name": "floodRush",
+   "t": 761.564,
+   "dur": 3
+  },
+  {
+   "name": "carCreak",
+   "t": 765.844
+  },
+  {
+   "name": "rainOnCar",
+   "t": 770.044,
+   "dur": 3
+  },
+  {
+   "name": "kidCry",
+   "t": 770.344
+  },
+  {
+   "name": "underwaterHum",
+   "t": 772.204,
+   "dur": 2.5
+  },
+  {
+   "name": "swell",
+   "t": 776.544,
+   "v": 0.7
+  },
+  {
+   "name": "wadeIn",
+   "t": 776.744
+  },
+  {
+   "name": "waterSlam",
+   "t": 778.784
+  },
+  {
+   "name": "splashBig",
+   "t": 778.884
+  },
+  {
+   "name": "silenceHit",
+   "t": 782.904
+  },
+  {
+   "name": "cellDoor",
+   "t": 784.844
+  },
+  {
+   "name": "anchorChain",
+   "t": 788.244
+  },
+  {
+   "name": "impact",
+   "t": 788.744,
+   "v": 0.5
+  },
+  {
+   "name": "waterPile",
+   "t": 790.104,
+   "dur": 3
+  },
+  {
+   "name": "carRush",
+   "t": 794.004,
+   "dur": 2
+  },
+  {
+   "name": "metalGrab",
+   "t": 796.084
+  },
+  {
+   "name": "impact",
+   "t": 796.104,
+   "v": 0.6
+  },
+  {
+   "name": "carSwing",
+   "t": 797.844,
+   "dur": 2
+  },
+  {
+   "name": "impact",
+   "t": 800.904,
+   "v": 1
+  },
+  {
+   "name": "metalThunk",
+   "t": 800.914
+  },
+  {
+   "name": "strainLong",
+   "t": 802.444,
+   "dur": 2
+  },
+  {
+   "name": "floodRush",
+   "t": 804.284,
+   "dur": 2
+  },
+  {
+   "name": "chalk",
+   "t": 807.084
+  },
+  {
+   "name": "chalk",
+   "t": 809.904
+  },
+  {
+   "name": "chalk",
+   "t": 811.924
+  },
+  {
+   "name": "impact",
+   "t": 813.264,
+   "v": 0.5
+  },
+  {
+   "name": "led",
+   "t": 814.144
+  },
+  {
+   "name": "siren",
+   "t": 817.764,
+   "dur": 3
+  },
+  {
+   "name": "wading",
+   "t": 818.264
+  },
+  {
+   "name": "ropeTie",
+   "t": 823.224
+  },
+  {
+   "name": "ropeTaut",
+   "t": 823.924
+  },
+  {
+   "name": "wading",
+   "t": 825.044,
+   "dur": 4
+  },
+  {
+   "name": "birds",
+   "t": 832.504
+  },
+  {
+   "name": "vanDoor",
+   "t": 833.004
+  },
+  {
+   "name": "cameraZoom",
+   "t": 836.464
+  },
+  {
+   "name": "kidGiggle",
+   "t": 840.704
+  },
+  {
+   "name": "clockFast",
+   "t": 843.784,
+   "dur": 2
+  },
+  {
+   "name": "footstepsHeavy",
+   "t": 846.384,
+   "n": 4
+  },
+  {
+   "name": "shopBell",
+   "t": 847.584
+  },
+  {
+   "name": "creek",
+   "t": 848.364,
+   "dur": 2
+  },
+  {
+   "name": "windSoft",
+   "t": 849.884,
+   "dur": 3
+  },
+  {
+   "name": "swellSad",
+   "t": 853.544,
+   "v": 0.4
+  },
+  {
+   "name": "roller",
+   "t": 856.084,
+   "dur": 2
+  },
+  {
+   "name": "pop",
+   "t": 856.384
+  },
+  {
+   "name": "bikeBell",
+   "t": 859.144
+  },
+  {
+   "name": "kidsLaugh",
+   "t": 859.444,
+   "dur": 2
+  },
+  {
+   "name": "kidsLaugh",
+   "t": 860.984,
+   "dur": 3
+  },
+  {
+   "name": "applauseSmall",
+   "t": 866.344,
+   "dur": 2
+  },
+  {
+   "name": "woodCrack",
+   "t": 870.324
+  },
+  {
+   "name": "scratch",
+   "t": 870.624
+  },
+  {
+   "name": "footstepsGrass",
+   "t": 872.344,
+   "n": 4
+  },
+  {
+   "name": "tiptoe",
+   "t": 876.304,
+   "n": 3
+  },
+  {
+   "name": "applause",
+   "t": 877.604,
+   "dur": 1.5,
+   "v": 0.6
+  },
+  {
+   "name": "chalk",
+   "t": 879.204
+  },
+  {
+   "name": "chalk",
+   "t": 879.804
+  },
+  {
+   "name": "atticCreak",
+   "t": 880.104
+  },
+  {
+   "name": "footstepsStairs",
+   "t": 886.164,
+   "n": 4
+  },
+  {
+   "name": "boxThud",
+   "t": 887.764
+  },
+  {
+   "name": "cardboard",
+   "t": 888.864
+  },
+  {
+   "name": "paperUnfold",
+   "t": 891.424
+  },
+  {
+   "name": "cameraFocus",
+   "t": 894.224
+  },
+  {
+   "name": "swell",
+   "t": 898.104,
+   "v": 0.5
+  },
+  {
+   "name": "typewriter",
+   "t": 901.704,
+   "dur": 1.6
+  },
+  {
+   "name": "shimmer",
+   "t": 906.084
+  },
+  {
+   "name": "stinger",
+   "t": 909.824,
+   "v": 0.5
+  },
+  {
+   "name": "clockTick",
+   "t": 911.664,
+   "n": 5,
+   "gap": 0.55
+  },
+  {
+   "name": "footstepsHeavy",
+   "t": 914.344,
+   "n": 3
+  },
+  {
+   "name": "swellSad",
+   "t": 923.904,
+   "v": 0.5
+  },
+  {
+   "name": "birdsEvening",
+   "t": 926.304
+  },
+  {
+   "name": "murmur",
+   "t": 926.604,
+   "dur": 3
+  },
+  {
+   "name": "shimmer",
+   "t": 927.804
+  },
+  {
+   "name": "crowdMurmur",
+   "t": 934.724,
+   "dur": 3
+  },
+  {
+   "name": "chairUnfold",
+   "t": 937.544
+  },
+  {
+   "name": "pop",
+   "t": 940.484
+  },
+  {
+   "name": "kidGiggle",
+   "t": 940.984
+  },
+  {
+   "name": "clockTick",
+   "t": 943.164,
+   "n": 4,
+   "gap": 0.5
+  },
+  {
+   "name": "tickLoud",
+   "t": 946.444,
+   "n": 3,
+   "gap": 0.5
+  },
+  {
+   "name": "tickLoud",
+   "t": 947.539,
+   "n": 3,
+   "gap": 0.5
+  },
+  {
+   "name": "heartbeat",
+   "t": 948.607,
+   "n": 2
+  },
+  {
+   "name": "tickLoud",
+   "t": 948.607,
+   "n": 3,
+   "gap": 0.5
+  },
+  {
+   "name": "riser",
+   "t": 950.344,
+   "dur": 3.5
+  },
+  {
+   "name": "clockClick",
+   "t": 951.414
+  },
+  {
+   "name": "heartbeat",
+   "t": 952.124,
+   "n": 3
+  },
+  {
+   "name": "clankOpen",
+   "t": 954.454
+  },
+  {
+   "name": "impact",
+   "t": 954.454,
+   "v": 0.9
+  },
+  {
+   "name": "swell",
+   "t": 954.604,
+   "v": 0.9
+  },
+  {
+   "name": "thudDeep",
+   "t": 955.984
+  },
+  {
+   "name": "thudDeep",
+   "t": 956.134
+  },
+  {
+   "name": "soilSink",
+   "t": 956.284,
+   "dur": 2
+  },
+  {
+   "name": "whooshDown",
+   "t": 958.944
+  },
+  {
+   "name": "silence",
+   "t": 961.724
+  },
+  {
+   "name": "swell",
+   "t": 962.864,
+   "v": 0.8
+  },
+  {
+   "name": "bull",
+   "t": 965.084,
+   "v": 0.5
+  },
+  {
+   "name": "neuronBuzz",
+   "t": 970.364,
+   "dur": 2.5
+  },
+  {
+   "name": "whooshUp",
+   "t": 976.504
+  },
+  {
+   "name": "pop",
+   "t": 977.244
+  },
+  {
+   "name": "whoosh",
+   "t": 978.564
+  },
+  {
+   "name": "thudGrass",
+   "t": 981.904
+  },
+  {
+   "name": "crowdOoh",
+   "t": 982.104
+  },
+  {
+   "name": "chalk",
+   "t": 983.864
+  },
+  {
+   "name": "stumble",
+   "t": 984.664
+  },
+  {
+   "name": "impact",
+   "t": 986.414,
+   "v": 0.7
+  },
+  {
+   "name": "chalk",
+   "t": 989.024
+  },
+  {
+   "name": "pop",
+   "t": 991.864
+  },
+  {
+   "name": "led",
+   "t": 994.324
+  },
+  {
+   "name": "laughGirl",
+   "t": 996.364,
+   "dur": 2
+  },
+  {
+   "name": "swellSad",
+   "t": 998.724,
+   "v": 0.6
+  },
+  {
+   "name": "crouch",
+   "t": 1002.784
+  },
+  {
+   "name": "riserLow",
+   "t": 1002.884,
+   "dur": 2
+  },
+  {
+   "name": "chalk",
+   "t": 1004.384
+  },
+  {
+   "name": "chalk",
+   "t": 1005.904
+  },
+  {
+   "name": "pop",
+   "t": 1006.104
+  },
+  {
+   "name": "chalk",
+   "t": 1009.024
+  },
+  {
+   "name": "pop",
+   "t": 1009.424
+  },
+  {
+   "name": "scratch",
+   "t": 1012.696
+  },
+  {
+   "name": "impact",
+   "t": 1013.864,
+   "v": 0.9
+  },
+  {
+   "name": "chalk",
+   "t": 1014.744
+  },
+  {
+   "name": "chalk",
+   "t": 1017.104
+  },
+  {
+   "name": "breathIn",
+   "t": 1018.484
+  },
+  {
+   "name": "launchBoom",
+   "t": 1018.784,
+   "v": 1
+  },
+  {
+   "name": "whooshUp",
+   "t": 1018.834
+  },
+  {
+   "name": "windRush",
+   "t": 1020.584,
+   "dur": 2
+  },
+  {
+   "name": "crowdCheerFar",
+   "t": 1022.464,
+   "dur": 2
+  },
+  {
+   "name": "windHigh",
+   "t": 1023.484,
+   "dur": 4
+  },
+  {
+   "name": "swell",
+   "t": 1023.684,
+   "v": 1
+  },
+  {
+   "name": "windHigh",
+   "t": 1029.944,
+   "dur": 3,
+   "v": 0.5
+  },
+  {
+   "name": "silenceAir",
+   "t": 1033.504
+  },
+  {
+   "name": "shimmer",
+   "t": 1034.064
+  },
+  {
+   "name": "landSoft",
+   "t": 1036.584
+  },
+  {
+   "name": "crowdCheer",
+   "t": 1036.784
+  },
+  {
+   "name": "pop",
+   "t": 1039.784
+  },
+  {
+   "name": "chalk",
+   "t": 1041.764
+  },
+  {
+   "name": "chalk",
+   "t": 1042.284
+  },
+  {
+   "name": "chalk",
+   "t": 1044.324
+  },
+  {
+   "name": "swellSad",
+   "t": 1046.624,
+   "v": 0.5
+  },
+  {
+   "name": "paper",
+   "t": 1052.524
+  },
+  {
+   "name": "pen",
+   "t": 1055.764,
+   "dur": 0.8
+  },
+  {
+   "name": "pen",
+   "t": 1056.424,
+   "dur": 0.8
+  },
+  {
+   "name": "pen",
+   "t": 1058.884,
+   "dur": 0.8
+  },
+  {
+   "name": "pen",
+   "t": 1059.624,
+   "dur": 0.8
+  },
+  {
+   "name": "swell",
+   "t": 1060.124,
+   "v": 0.7
+  },
+  {
+   "name": "breezeGrass",
+   "t": 1062.064,
+   "dur": 3
+  },
+  {
+   "name": "strain",
+   "t": 1065.744
+  },
+  {
+   "name": "kidGrunt",
+   "t": 1066.044
+  },
+  {
+   "name": "footstepsStairsLight",
+   "t": 1069.124,
+   "n": 4
+  },
+  {
+   "name": "footstepsLight",
+   "t": 1074.384,
+   "n": 4
+  },
+  {
+   "name": "bull",
+   "t": 1078.184,
+   "v": 0.5
+  },
+  {
+   "name": "swellEnd",
+   "t": 1078.184,
+   "v": 1
+  }
+ ],
+ "amb": [
+  {
+   "name": "pasture",
+   "start": 0,
+   "v": 1,
+   "end": 14.040000000000001
+  },
+  {
+   "name": "void",
+   "start": 14.040000000000001,
+   "v": 1,
+   "end": 17.259999999999998
+  },
+  {
+   "name": "pasture",
+   "start": 17.259999999999998,
+   "v": 1,
+   "end": 19.279999999999998
+  },
+  {
+   "name": "stadium",
+   "start": 19.279999999999998,
+   "v": 1,
+   "end": 24.36
+  },
+  {
+   "name": "void",
+   "start": 24.36,
+   "v": 1,
+   "end": 35.04
+  },
+  {
+   "name": "street",
+   "start": 35.04,
+   "v": 1,
+   "end": 44.28
+  },
+  {
+   "name": "street",
+   "start": 47.580000000000005,
+   "v": 1,
+   "end": 51.24
+  },
+  {
+   "name": "bedroom",
+   "start": 65.8,
+   "v": 1,
+   "end": 67.74
+  },
+  {
+   "name": "memory",
+   "start": 67.74,
+   "v": 1,
+   "end": 77.94
+  },
+  {
+   "name": "bedroom",
+   "start": 77.94,
+   "v": 1,
+   "end": 88.47999999999999
+  },
+  {
+   "name": "bedroom",
+   "start": 90.24,
+   "v": 1,
+   "end": 108.74
+  },
+  {
+   "name": "void",
+   "start": 108.74,
+   "v": 1,
+   "end": 110.44
+  },
+  {
+   "name": "bedroom",
+   "start": 111.72,
+   "v": 1,
+   "end": 113.83999999999999
+  },
+  {
+   "name": "bedroom",
+   "start": 115.72,
+   "v": 1,
+   "end": 119.19999999999999
+  },
+  {
+   "name": "void",
+   "start": 121.66,
+   "v": 1,
+   "end": 153.48
+  },
+  {
+   "name": "bedroom",
+   "start": 153.48,
+   "v": 1,
+   "end": 156.07999999999998
+  },
+  {
+   "name": "void",
+   "start": 156.07999999999998,
+   "v": 1,
+   "end": 163.22
+  },
+  {
+   "name": "bedroom",
+   "start": 163.22,
+   "v": 1,
+   "end": 174.76
+  },
+  {
+   "name": "void",
+   "start": 174.76,
+   "v": 1,
+   "end": 177.04
+  },
+  {
+   "name": "basement",
+   "start": 177.04,
+   "v": 1,
+   "end": 204.82
+  },
+  {
+   "name": "basement",
+   "start": 210.54,
+   "v": 1,
+   "end": 242.29999999999998
+  },
+  {
+   "name": "kitchen",
+   "start": 242.29999999999998,
+   "v": 1,
+   "end": 250.5
+  },
+  {
+   "name": "basement",
+   "start": 250.5,
+   "v": 1,
+   "end": 253.01999999999998
+  },
+  {
+   "name": "void",
+   "start": 253.01999999999998,
+   "v": 1,
+   "end": 261.88
+  },
+  {
+   "name": "basement",
+   "start": 265.84,
+   "v": 1,
+   "end": 274.56
+  },
+  {
+   "name": "night",
+   "start": 274.56,
+   "v": 1,
+   "end": 279.54
+  },
+  {
+   "name": "void",
+   "start": 279.54,
+   "v": 1,
+   "end": 310.08
+  },
+  {
+   "name": "basement",
+   "start": 310.08,
+   "v": 1,
+   "end": 321.26
+  },
+  {
+   "name": "void",
+   "start": 321.26,
+   "v": 1,
+   "end": 323.42
+  },
+  {
+   "name": "basement",
+   "start": 323.42,
+   "v": 1,
+   "end": 325.7
+  },
+  {
+   "name": "void",
+   "start": 325.7,
+   "v": 1,
+   "end": 327.4
+  },
+  {
+   "name": "basement",
+   "start": 327.4,
+   "v": 1,
+   "end": 368.82
+  },
+  {
+   "name": "void",
+   "start": 368.82,
+   "v": 1,
+   "end": 369.76
+  },
+  {
+   "name": "basement",
+   "start": 369.76,
+   "v": 1,
+   "end": 376.94
+  },
+  {
+   "name": "void",
+   "start": 376.94,
+   "v": 1,
+   "end": 393.64
+  },
+  {
+   "name": "basement",
+   "start": 393.64,
+   "v": 1,
+   "end": 396.78
+  },
+  {
+   "name": "void",
+   "start": 396.78,
+   "v": 1,
+   "end": 400.44
+  },
+  {
+   "name": "basement",
+   "start": 400.44,
+   "v": 1,
+   "end": 404.32
+  },
+  {
+   "name": "void",
+   "start": 404.32,
+   "v": 1,
+   "end": 407.86
+  },
+  {
+   "name": "basement",
+   "start": 407.86,
+   "v": 1,
+   "end": 413.96
+  },
+  {
+   "name": "void",
+   "start": 413.96,
+   "v": 1,
+   "end": 415.2
+  },
+  {
+   "name": "basement",
+   "start": 415.2,
+   "v": 1,
+   "end": 443.42
+  },
+  {
+   "name": "street",
+   "start": 443.42,
+   "v": 1,
+   "end": 445.45
+  },
+  {
+   "name": "street",
+   "start": 452.4,
+   "v": 1,
+   "end": 464.78
+  },
+  {
+   "name": "void",
+   "start": 467.02,
+   "v": 1,
+   "end": 469.92
+  },
+  {
+   "name": "basement",
+   "start": 473.96,
+   "v": 1,
+   "end": 507.32
+  },
+  {
+   "name": "street",
+   "start": 507.32,
+   "v": 1,
+   "end": 510.424
+  },
+  {
+   "name": "basement",
+   "start": 510.424,
+   "v": 1,
+   "end": 549.144
+  },
+  {
+   "name": "void",
+   "start": 549.144,
+   "v": 1,
+   "end": 552.084
+  },
+  {
+   "name": "basement",
+   "start": 552.084,
+   "v": 1,
+   "end": 553.824
+  },
+  {
+   "name": "void",
+   "start": 553.824,
+   "v": 1,
+   "end": 558.164
+  },
+  {
+   "name": "void",
+   "start": 561.204,
+   "v": 1,
+   "end": 563.724
+  },
+  {
+   "name": "void",
+   "start": 566.164,
+   "v": 1,
+   "end": 568.174
+  },
+  {
+   "name": "basement",
+   "start": 568.174,
+   "v": 1,
+   "end": 571.304
+  },
+  {
+   "name": "void",
+   "start": 571.304,
+   "v": 1,
+   "end": 573.304
+  },
+  {
+   "name": "basement",
+   "start": 573.304,
+   "v": 1,
+   "end": 576.504
+  },
+  {
+   "name": "void",
+   "start": 576.504,
+   "v": 1,
+   "end": 579.884
+  },
+  {
+   "name": "basement",
+   "start": 587.184,
+   "v": 1,
+   "end": 596.284
+  },
+  {
+   "name": "void",
+   "start": 596.284,
+   "v": 1,
+   "end": 599.124
+  },
+  {
+   "name": "basement",
+   "start": 599.124,
+   "v": 1,
+   "end": 602.424
+  },
+  {
+   "name": "void",
+   "start": 602.424,
+   "v": 1,
+   "end": 605.064
+  },
+  {
+   "name": "basement",
+   "start": 605.064,
+   "v": 1,
+   "end": 606.744
+  },
+  {
+   "name": "void",
+   "start": 606.744,
+   "v": 1,
+   "end": 611.9639999999999
+  },
+  {
+   "name": "basement",
+   "start": 611.9639999999999,
+   "v": 1,
+   "end": 615.284
+  },
+  {
+   "name": "void",
+   "start": 615.284,
+   "v": 1,
+   "end": 619.124
+  },
+  {
+   "name": "basement",
+   "start": 619.124,
+   "v": 1,
+   "end": 626.564
+  },
+  {
+   "name": "street",
+   "start": 626.564,
+   "v": 1,
+   "end": 629.504
+  },
+  {
+   "name": "basement",
+   "start": 629.504,
+   "v": 1,
+   "end": 631.624
+  },
+  {
+   "name": "street",
+   "start": 631.624,
+   "v": 1,
+   "end": 635.044
+  },
+  {
+   "name": "void",
+   "start": 635.044,
+   "v": 1,
+   "end": 637.724
+  },
+  {
+   "name": "street",
+   "start": 637.724,
+   "v": 1,
+   "end": 639.624
+  },
+  {
+   "name": "night",
+   "start": 642.784,
+   "v": 1,
+   "end": 646.844
+  },
+  {
+   "name": "street",
+   "start": 646.844,
+   "v": 1,
+   "end": 669.104
+  },
+  {
+   "name": "void",
+   "start": 669.104,
+   "v": 1,
+   "end": 677.244
+  },
+  {
+   "name": "street",
+   "start": 677.244,
+   "v": 1,
+   "end": 688.164
+  },
+  {
+   "name": "void",
+   "start": 688.164,
+   "v": 1,
+   "end": 691.704
+  },
+  {
+   "name": "elevator",
+   "start": 691.704,
+   "v": 1,
+   "end": 695.904
+  },
+  {
+   "name": "void",
+   "start": 695.904,
+   "v": 1,
+   "end": 698.544
+  },
+  {
+   "name": "elevator",
+   "start": 698.544,
+   "v": 1,
+   "end": 703.9639999999999
+  },
+  {
+   "name": "street",
+   "start": 703.9639999999999,
+   "v": 1,
+   "end": 712.504
+  },
+  {
+   "name": "creek",
+   "start": 712.504,
+   "v": 1,
+   "end": 721.504
+  },
+  {
+   "name": "creek",
+   "start": 726.4639999999999,
+   "v": 1,
+   "end": 727.904
+  },
+  {
+   "name": "void",
+   "start": 727.904,
+   "v": 1,
+   "end": 741.024
+  },
+  {
+   "name": "storm",
+   "start": 741.024,
+   "v": 1,
+   "end": 749.264
+  },
+  {
+   "name": "void",
+   "start": 749.264,
+   "v": 1,
+   "end": 761.564
+  },
+  {
+   "name": "storm",
+   "start": 761.564,
+   "v": 1,
+   "end": 784.544
+  },
+  {
+   "name": "void",
+   "start": 784.544,
+   "v": 1,
+   "end": 790.104
+  },
+  {
+   "name": "storm",
+   "start": 790.104,
+   "v": 1,
+   "end": 806.684
+  },
+  {
+   "name": "void",
+   "start": 806.684,
+   "v": 1,
+   "end": 817.764
+  },
+  {
+   "name": "storm",
+   "start": 817.764,
+   "v": 1,
+   "end": 832.504
+  },
+  {
+   "name": "street",
+   "start": 832.504,
+   "v": 1,
+   "end": 843.784
+  },
+  {
+   "name": "void",
+   "start": 843.784,
+   "v": 1,
+   "end": 846.384
+  },
+  {
+   "name": "street",
+   "start": 846.384,
+   "v": 1,
+   "end": 848.364
+  },
+  {
+   "name": "creek",
+   "start": 848.364,
+   "v": 1,
+   "end": 849.884
+  },
+  {
+   "name": "cemetery",
+   "start": 849.884,
+   "v": 1,
+   "end": 856.084
+  },
+  {
+   "name": "street",
+   "start": 856.084,
+   "v": 1,
+   "end": 870.124
+  },
+  {
+   "name": "street",
+   "start": 872.344,
+   "v": 1,
+   "end": 877.504
+  },
+  {
+   "name": "void",
+   "start": 879.204,
+   "v": 1,
+   "end": 882.344
+  },
+  {
+   "name": "basement",
+   "start": 882.344,
+   "v": 1,
+   "end": 926.304
+  },
+  {
+   "name": "street",
+   "start": 926.304,
+   "v": 1,
+   "end": 927.704
+  },
+  {
+   "name": "street",
+   "start": 930.204,
+   "v": 1,
+   "end": 940.184
+  },
+  {
+   "name": "street",
+   "start": 943.164,
+   "v": 1,
+   "end": 946.444
+  },
+  {
+   "name": "street",
+   "start": 950.344,
+   "v": 1,
+   "end": 951.364
+  },
+  {
+   "name": "street",
+   "start": 952.124,
+   "v": 1,
+   "end": 954.304
+  },
+  {
+   "name": "street",
+   "start": 955.984,
+   "v": 1,
+   "end": 958.944
+  },
+  {
+   "name": "void",
+   "start": 958.944,
+   "v": 1,
+   "end": 961.724
+  },
+  {
+   "name": "street",
+   "start": 961.724,
+   "v": 1,
+   "end": 970.364
+  },
+  {
+   "name": "void",
+   "start": 970.364,
+   "v": 1,
+   "end": 978.564
+  },
+  {
+   "name": "street",
+   "start": 978.564,
+   "v": 1,
+   "end": 983.864
+  },
+  {
+   "name": "void",
+   "start": 983.864,
+   "v": 1,
+   "end": 996.264
+  },
+  {
+   "name": "street",
+   "start": 996.264,
+   "v": 1,
+   "end": 1004.284
+  },
+  {
+   "name": "void",
+   "start": 1004.284,
+   "v": 1,
+   "end": 1014.744
+  },
+  {
+   "name": "street",
+   "start": 1014.744,
+   "v": 1,
+   "end": 1020.584
+  },
+  {
+   "name": "sky",
+   "start": 1020.584,
+   "v": 1,
+   "end": 1029.9440000000002
+  },
+  {
+   "name": "void",
+   "start": 1029.9440000000002,
+   "v": 1,
+   "end": 1035.384
+  },
+  {
+   "name": "street",
+   "start": 1035.384,
+   "v": 1,
+   "end": 1041.6640000000002
+  },
+  {
+   "name": "void",
+   "start": 1041.6640000000002,
+   "v": 1,
+   "end": 1046.624
+  },
+  {
+   "name": "street",
+   "start": 1046.624,
+   "v": 1,
+   "end": 1052.2240000000002
+  },
+  {
+   "name": "street",
+   "start": 1062.064,
+   "v": 1,
+   "end": 1069.124
+  },
+  {
+   "name": "basement",
+   "start": 1069.124,
+   "v": 1,
+   "end": 1069.9840000000002
+  },
+  {
+   "name": "street",
+   "start": 1069.9840000000002,
+   "v": 1,
+   "end": 1071.2040000000002
+  },
+  {
+   "name": "storm",
+   "start": 1071.2040000000002,
+   "v": 1,
+   "end": 1074.384
+  },
+  {
+   "name": "street",
+   "start": 1074.384,
+   "v": 1,
+   "end": 1081.442
+  }
+ ],
+ "total": 1081.442,
+ "lead": 0.7,
+ "part2": 510.544,
+ "beats": [
+  {
+   "id": "L0",
+   "start": 0,
+   "dur": 9.100000000000001,
+   "text": "Twenty-five centuries ago, a wrestler in ancient Greece picked up a newborn calf and carried it across his shoulders."
+  },
+  {
+   "id": "L1",
+   "start": 9.100000000000001,
+   "dur": 2.6999999999999993,
+   "text": "The next day, he did it again."
+  },
+  {
+   "id": "L2",
+   "start": 11.8,
+   "dur": 2.24,
+   "text": "And the day after that."
+  },
+  {
+   "id": "L3",
+   "start": 14.040000000000001,
+   "dur": 3.219999999999997,
+   "text": "The calf got a little heavier every day."
+  },
+  {
+   "id": "L4",
+   "start": 17.259999999999998,
+   "dur": 2.0199999999999996,
+   "text": "So did the wrestler."
+  },
+  {
+   "id": "L5",
+   "start": 19.279999999999998,
+   "dur": 5.080000000000002,
+   "text": "Years later, he walked into the stadium at Olympia with a full-grown bull on his back."
+  },
+  {
+   "id": "L6",
+   "start": 24.36,
+   "dur": 4.099999999999998,
+   "text": "A full-grown bull weighs about two thousand pounds."
+  },
+  {
+   "id": "L7",
+   "start": 28.459999999999997,
+   "dur": 1.2000000000000028,
+   "text": "Owen doesn't get the calf."
+  },
+  {
+   "id": "L8",
+   "start": 29.66,
+   "dur": 2.0599999999999987,
+   "text": "He gets the BULL."
+  },
+  {
+   "id": "L9",
+   "start": 31.72,
+   "dur": 1.1000000000000014,
+   "text": "On day one."
+  },
+  {
+   "id": "L10",
+   "start": 32.82,
+   "dur": 2.219999999999999,
+   "text": "And he carries it for ten years."
+  },
+  {
+   "id": "L11",
+   "start": 35.04,
+   "dur": 3.5,
+   "text": "The crate shows up on Owen's fourteenth birthday."
+  },
+  {
+   "id": "L12",
+   "start": 38.54,
+   "dur": 2.5800000000000054,
+   "text": "It takes a forklift to get it off the truck."
+  },
+  {
+   "id": "L13",
+   "start": 41.120000000000005,
+   "dur": 2.239999999999995,
+   "text": "The driver won't say who sent it."
+  },
+  {
+   "id": "L14",
+   "start": 43.36,
+   "dur": 4.220000000000006,
+   "text": "Only that it was paid for a long, long time ago."
+  },
+  {
+   "id": "L15",
+   "start": 47.580000000000005,
+   "dur": 3.6599999999999966,
+   "text": "Inside, on black foam, are two iron bands."
+  },
+  {
+   "id": "L16",
+   "start": 51.24,
+   "dur": 2.3400000000000034,
+   "text": "No buttons. No keyhole."
+  },
+  {
+   "id": "L17",
+   "start": 53.580000000000005,
+   "dur": 5.159999999999997,
+   "text": "Just a date engraved on the inside... exactly ten years from today."
+  },
+  {
+   "id": "L18",
+   "start": 58.74,
+   "dur": 3.6600000000000037,
+   "text": "And a letter, in his grandfather's handwriting."
+  },
+  {
+   "id": "L19",
+   "start": 62.400000000000006,
+   "dur": 3.3999999999999915,
+   "text": "Owen's grandfather has been dead for SIX years."
+  },
+  {
+   "id": "L20",
+   "start": 65.8,
+   "dur": 1.9399999999999977,
+   "text": "Owen barely remembers him."
+  },
+  {
+   "id": "L21",
+   "start": 67.74,
+   "dur": 1.3599999999999994,
+   "text": "Huge hands."
+  },
+  {
+   "id": "L22",
+   "start": 69.1,
+   "dur": 2.739999999999995,
+   "text": "Always barefoot, even in winter."
+  },
+  {
+   "id": "L23",
+   "start": 71.83999999999999,
+   "dur": 6.1000000000000085,
+   "text": "And a strange way of walking... carefully, like he was never sure the ground would hold him."
+  },
+  {
+   "id": "L24",
+   "start": 77.94,
+   "dur": 2.299999999999997,
+   "text": "Owen. Put them on."
+  },
+  {
+   "id": "L25",
+   "start": 80.24,
+   "dur": 2.5,
+   "text": "Don't let your mother talk you out of it."
+  },
+  {
+   "id": "L26",
+   "start": 82.74,
+   "dur": 2.4000000000000057,
+   "text": "It will hurt, and it will be slow."
+  },
+  {
+   "id": "L27",
+   "start": 85.14,
+   "dur": 3.339999999999989,
+   "text": "Ten years... then they open."
+  },
+  {
+   "id": "L28",
+   "start": 88.47999999999999,
+   "dur": 1.7600000000000051,
+   "text": "The bands are cold."
+  },
+  {
+   "id": "L29",
+   "start": 90.24,
+   "dur": 3.280000000000001,
+   "text": "They're also, somehow, light."
+  },
+  {
+   "id": "L30",
+   "start": 93.52,
+   "dur": 2.480000000000004,
+   "text": "Owen can lift one with two fingers."
+  },
+  {
+   "id": "L31",
+   "start": 96,
+   "dur": 7.159999999999997,
+   "text": "So he sits on the edge of his bed, rolls up his pants... and closes the first one around his ankle."
+  },
+  {
+   "id": "L32",
+   "start": 103.16,
+   "dur": 2.8599999999999994,
+   "text": "For about a second, nothing happens."
+  },
+  {
+   "id": "L33",
+   "start": 106.02,
+   "dur": 4.420000000000002,
+   "text": "Then something deep inside the iron turns toward the center of the Earth..."
+  },
+  {
+   "id": "L34",
+   "start": 110.44,
+   "dur": 1.2800000000000011,
+   "text": "and PULLS."
+  },
+  {
+   "id": "L35",
+   "start": 111.72,
+   "dur": 4,
+   "text": "His heel hits the floor so hard the boards split."
+  },
+  {
+   "id": "L36",
+   "start": 115.72,
+   "dur": 5.939999999999998,
+   "text": "And before Owen understands what the first band just did, his hands have already closed the second one."
+  },
+  {
+   "id": "L37",
+   "start": 121.66,
+   "dur": 1.6799999999999926,
+   "text": "Two thousand pounds."
+  },
+  {
+   "id": "L38",
+   "start": 123.33999999999999,
+   "dur": 2.720000000000013,
+   "text": "A thousand on each ankle."
+  },
+  {
+   "id": "L39",
+   "start": 126.06,
+   "dur": 3.579999999999984,
+   "text": "That's a concert grand piano chained to each foot."
+  },
+  {
+   "id": "L40",
+   "start": 129.64,
+   "dur": 4.280000000000001,
+   "text": "The strongest people alive can squat about eleven hundred pounds."
+  },
+  {
+   "id": "L41",
+   "start": 133.92,
+   "dur": 3.240000000000009,
+   "text": "With BOTH legs. For a few seconds."
+  },
+  {
+   "id": "L42",
+   "start": 137.16,
+   "dur": 7.060000000000002,
+   "text": "To take one normal step, Owen would have to lift a thousand pounds with one leg, from the hip."
+  },
+  {
+   "id": "L43",
+   "start": 144.22,
+   "dur": 2.359999999999985,
+   "text": "His hip can lift maybe twenty."
+  },
+  {
+   "id": "L44",
+   "start": 146.57999999999998,
+   "dur": 2,
+   "text": "He is not going to walk."
+  },
+  {
+   "id": "L45",
+   "start": 148.57999999999998,
+   "dur": 2.0800000000000125,
+   "text": "He is not going to stand."
+  },
+  {
+   "id": "L46",
+   "start": 150.66,
+   "dur": 2.819999999999993,
+   "text": "He is barely going to crawl."
+  },
+  {
+   "id": "L47",
+   "start": 153.48,
+   "dur": 2.5999999999999943,
+   "text": "And then... there's the floor."
+  },
+  {
+   "id": "L48",
+   "start": 156.07999999999998,
+   "dur": 4.260000000000019,
+   "text": "A bedroom floor is built for about forty pounds per square foot."
+  },
+  {
+   "id": "L49",
+   "start": 160.34,
+   "dur": 2.8799999999999955,
+   "text": "Owen is pressing down with more than a THOUSAND."
+  },
+  {
+   "id": "L50",
+   "start": 163.22,
+   "dur": 1.759999999999991,
+   "text": "Wood is honest about this."
+  },
+  {
+   "id": "L51",
+   "start": 164.98,
+   "dur": 2.2600000000000193,
+   "text": "First it groans."
+  },
+  {
+   "id": "L52",
+   "start": 167.24,
+   "dur": 1.579999999999984,
+   "text": "Then it pops."
+  },
+  {
+   "id": "L53",
+   "start": 168.82,
+   "dur": 8.219999999999999,
+   "text": "And at fourteen minutes past seven, on his fourteenth birthday, Owen and the bedroom floor go into the basement together."
+  },
+  {
+   "id": "L54",
+   "start": 177.04,
+   "dur": 2.259999999999991,
+   "text": "Owen wakes up on concrete."
+  },
+  {
+   "id": "L55",
+   "start": 179.29999999999998,
+   "dur": 2.5400000000000205,
+   "text": "Dust hangs in the light from the stairwell."
+  },
+  {
+   "id": "L56",
+   "start": 181.84,
+   "dur": 4.939999999999998,
+   "text": "His mother is at the top of the stairs, saying his name like it's a question."
+  },
+  {
+   "id": "L57",
+   "start": 186.78,
+   "dur": 0.5999999999999943,
+   "text": "Owen?"
+  },
+  {
+   "id": "L58",
+   "start": 187.38,
+   "dur": 2.3400000000000034,
+   "text": "Owen... can you move them?"
+  },
+  {
+   "id": "L59",
+   "start": 189.72,
+   "dur": 1.0600000000000023,
+   "text": "He can't."
+  },
+  {
+   "id": "L60",
+   "start": 190.78,
+   "dur": 1.7800000000000011,
+   "text": "He can wiggle his toes."
+  },
+  {
+   "id": "L61",
+   "start": 192.56,
+   "dur": 1.1200000000000045,
+   "text": "That's ALL."
+  },
+  {
+   "id": "L62",
+   "start": 193.68,
+   "dur": 4.079999999999984,
+   "text": "The fire department brings a hydraulic cutter built for car doors."
+  },
+  {
+   "id": "L63",
+   "start": 197.76,
+   "dur": 1.3000000000000114,
+   "text": "The blade chips."
+  },
+  {
+   "id": "L64",
+   "start": 199.06,
+   "dur": 1.4799999999999898,
+   "text": "A locksmith laughs..."
+  },
+  {
+   "id": "L65",
+   "start": 200.54,
+   "dur": 1.6200000000000045,
+   "text": "and then stops laughing."
+  },
+  {
+   "id": "L66",
+   "start": 202.16,
+   "dur": 2.6599999999999966,
+   "text": "A hospital sends a portable X-ray."
+  },
+  {
+   "id": "L67",
+   "start": 204.82,
+   "dur": 1.6999999999999886,
+   "text": "Nothing is broken."
+  },
+  {
+   "id": "L68",
+   "start": 206.51999999999998,
+   "dur": 4.02000000000001,
+   "text": "Owen's bones are bruised from heel to hip... but they hold."
+  },
+  {
+   "id": "L69",
+   "start": 210.54,
+   "dur": 3.280000000000001,
+   "text": "Someone slides a freight scale under one of the bands."
+  },
+  {
+   "id": "L70",
+   "start": 213.82,
+   "dur": 3.9399999999999977,
+   "text": "The needle swings to one thousand pounds... and stops."
+  },
+  {
+   "id": "L71",
+   "start": 217.76,
+   "dur": 1.8199999999999932,
+   "text": "Exactly one thousand."
+  },
+  {
+   "id": "L72",
+   "start": 219.57999999999998,
+   "dur": 3.2600000000000193,
+   "text": "Not a pound more. Not a pound less."
+  },
+  {
+   "id": "L73",
+   "start": 222.84,
+   "dur": 5.159999999999997,
+   "text": "Whatever is inside that iron, it is very, very PRECISE."
+  },
+  {
+   "id": "L74",
+   "start": 228,
+   "dur": 2.259999999999991,
+   "text": "So the basement becomes Owen's room."
+  },
+  {
+   "id": "L75",
+   "start": 230.26,
+   "dur": 6.259999999999991,
+   "text": "His mother drags down a mattress, a lamp, an extension cord, and every blanket in the house."
+  },
+  {
+   "id": "L76",
+   "start": 236.51999999999998,
+   "dur": 3.5800000000000125,
+   "text": "That first night, she sits on the bottom step until morning."
+  },
+  {
+   "id": "L77",
+   "start": 240.1,
+   "dur": 2.1999999999999886,
+   "text": "She doesn't know what else to do."
+  },
+  {
+   "id": "L78",
+   "start": 242.29999999999998,
+   "dur": 4.440000000000026,
+   "text": "Upstairs, Owen's birthday cake sits on the kitchen table all night."
+  },
+  {
+   "id": "L79",
+   "start": 246.74,
+   "dur": 2.1399999999999864,
+   "text": "Fourteen candles."
+  },
+  {
+   "id": "L80",
+   "start": 248.88,
+   "dur": 1.6200000000000045,
+   "text": "Nobody lights them."
+  },
+  {
+   "id": "L81",
+   "start": 250.5,
+   "dur": 2.519999999999982,
+   "text": "The first weeks are the worst."
+  },
+  {
+   "id": "L82",
+   "start": 253.01999999999998,
+   "dur": 1.9400000000000261,
+   "text": "Lying still is dangerous."
+  },
+  {
+   "id": "L83",
+   "start": 254.96,
+   "dur": 1.9399999999999693,
+   "text": "Blood that doesn't move can clot."
+  },
+  {
+   "id": "L84",
+   "start": 256.9,
+   "dur": 4.980000000000018,
+   "text": "Skin under constant pressure starts to break down in just a few hours."
+  },
+  {
+   "id": "L85",
+   "start": 261.88,
+   "dur": 6.680000000000007,
+   "text": "So every two hours, day and night, an alarm goes off... and his mother helps him roll."
+  },
+  {
+   "id": "L86",
+   "start": 268.56,
+   "dur": 1.5600000000000023,
+   "text": "His body turns."
+  },
+  {
+   "id": "L87",
+   "start": 270.12,
+   "dur": 4.439999999999998,
+   "text": "His ankles drag after it, iron scraping across concrete."
+  },
+  {
+   "id": "L88",
+   "start": 274.56,
+   "dur": 4.980000000000018,
+   "text": "At three in the morning, the neighbors hear it and decide the house is HAUNTED."
+  },
+  {
+   "id": "L89",
+   "start": 279.54,
+   "dur": 2.4399999999999977,
+   "text": "But here's the thing about a body."
+  },
+  {
+   "id": "L90",
+   "start": 281.98,
+   "dur": 2.1999999999999886,
+   "text": "It doesn't build what it wants."
+  },
+  {
+   "id": "L91",
+   "start": 284.18,
+   "dur": 2.1999999999999886,
+   "text": "It builds what it NEEDS."
+  },
+  {
+   "id": "L92",
+   "start": 286.38,
+   "dur": 1.339999999999975,
+   "text": "Bone is alive."
+  },
+  {
+   "id": "L93",
+   "start": 287.71999999999997,
+   "dur": 6.480000000000018,
+   "text": "Put weight on it, and tiny cells start laying down new bone right where the force runs through."
+  },
+  {
+   "id": "L94",
+   "start": 294.2,
+   "dur": 2.3000000000000114,
+   "text": "It's called Wolff's law."
+  },
+  {
+   "id": "L95",
+   "start": 296.5,
+   "dur": 4.439999999999998,
+   "text": "It's why astronauts come home from six months in space with weaker hips..."
+  },
+  {
+   "id": "L96",
+   "start": 300.94,
+   "dur": 4.740000000000009,
+   "text": "and why a tennis player's racket arm has thicker bones than the other one."
+  },
+  {
+   "id": "L97",
+   "start": 305.68,
+   "dur": 4.399999999999977,
+   "text": "Owen's legs have just been told they need to carry a bull."
+  },
+  {
+   "id": "L98",
+   "start": 310.08,
+   "dur": 3.900000000000034,
+   "text": "Since his legs can't go anywhere, the rest of him does the moving."
+  },
+  {
+   "id": "L99",
+   "start": 313.98,
+   "dur": 3.17999999999995,
+   "text": "His mother ties a climbing rope to a ceiling beam."
+  },
+  {
+   "id": "L100",
+   "start": 317.15999999999997,
+   "dur": 2.140000000000043,
+   "text": "Owen pulls himself upright with it."
+  },
+  {
+   "id": "L101",
+   "start": 319.3,
+   "dur": 1.1800000000000068,
+   "text": "Then down."
+  },
+  {
+   "id": "L102",
+   "start": 320.48,
+   "dur": 0.7799999999999727,
+   "text": "Then up again."
+  },
+  {
+   "id": "L103",
+   "start": 321.26,
+   "dur": 2.160000000000025,
+   "text": "A hundred times a day."
+  },
+  {
+   "id": "L104",
+   "start": 323.42,
+   "dur": 3.9799999999999613,
+   "text": "By spring, his arms look like they belong to somebody ELSE."
+  },
+  {
+   "id": "L105",
+   "start": 327.4,
+   "dur": 1.2800000000000296,
+   "text": "Day nine."
+  },
+  {
+   "id": "L106",
+   "start": 328.68,
+   "dur": 3.180000000000007,
+   "text": "Owen pushes his heel one centimeter across the floor."
+  },
+  {
+   "id": "L107",
+   "start": 331.86,
+   "dur": 1.079999999999984,
+   "text": "It takes four minutes."
+  },
+  {
+   "id": "L108",
+   "start": 332.94,
+   "dur": 3.3799999999999955,
+   "text": "His mother marks the spot with a pencil."
+  },
+  {
+   "id": "L109",
+   "start": 336.32,
+   "dur": 0.8999999999999773,
+   "text": "Day forty."
+  },
+  {
+   "id": "L110",
+   "start": 337.21999999999997,
+   "dur": 1.5400000000000205,
+   "text": "Two centimeters."
+  },
+  {
+   "id": "L111",
+   "start": 338.76,
+   "dur": 4.360000000000014,
+   "text": "By day ninety, the pencil marks on the floor look like a ruler."
+  },
+  {
+   "id": "L112",
+   "start": 343.12,
+   "dur": 2.079999999999984,
+   "text": "Owen has started talking to the bands."
+  },
+  {
+   "id": "L113",
+   "start": 345.2,
+   "dur": 1.8600000000000136,
+   "text": "He's even named them."
+  },
+  {
+   "id": "L114",
+   "start": 347.06,
+   "dur": 1.8799999999999955,
+   "text": "The left one is Grandpa."
+  },
+  {
+   "id": "L115",
+   "start": 348.94,
+   "dur": 2.5600000000000023,
+   "text": "The right one is the Bull."
+  },
+  {
+   "id": "L116",
+   "start": 351.5,
+   "dur": 3.680000000000007,
+   "text": "Maya, from next door, starts coming down after school."
+  },
+  {
+   "id": "L117",
+   "start": 355.18,
+   "dur": 2.0399999999999636,
+   "text": "She's the ONLY one who does."
+  },
+  {
+   "id": "L118",
+   "start": 357.21999999999997,
+   "dur": 4.180000000000007,
+   "text": "She brings Owen's homework, a bag of pretzels... and a tape measure."
+  },
+  {
+   "id": "L119",
+   "start": 361.4,
+   "dur": 4.78000000000003,
+   "text": "She's the one who notices his calves before he does."
+  },
+  {
+   "id": "L120",
+   "start": 366.18,
+   "dur": 2.6399999999999864,
+   "text": "Owen... your legs are getting weird."
+  },
+  {
+   "id": "L121",
+   "start": 368.82,
+   "dur": 0.9399999999999977,
+   "text": "They are."
+  },
+  {
+   "id": "L122",
+   "start": 369.76,
+   "dur": 3.079999999999984,
+   "text": "She measures them every Friday and writes the numbers on the wall."
+  },
+  {
+   "id": "L123",
+   "start": 372.84,
+   "dur": 1.2000000000000455,
+   "text": "Twelve inches."
+  },
+  {
+   "id": "L124",
+   "start": 374.04,
+   "dur": 1.6399999999999864,
+   "text": "Fourteen."
+  },
+  {
+   "id": "L125",
+   "start": 375.68,
+   "dur": 5,
+   "text": "By the end of the first year, seventeen... bigger than most bodybuilders."
+  },
+  {
+   "id": "L126",
+   "start": 380.68,
+   "dur": 2.7199999999999704,
+   "text": "But muscle answers load in weeks."
+  },
+  {
+   "id": "L127",
+   "start": 383.4,
+   "dur": 1.740000000000009,
+   "text": "Tendons take MONTHS."
+  },
+  {
+   "id": "L128",
+   "start": 385.14,
+   "dur": 3.420000000000016,
+   "text": "So the real danger isn't weak muscle."
+  },
+  {
+   "id": "L129",
+   "start": 388.56,
+   "dur": 5.079999999999984,
+   "text": "It's muscle getting strong faster than the ropes that hold it to the bone."
+  },
+  {
+   "id": "L130",
+   "start": 393.64,
+   "dur": 3.1399999999999864,
+   "text": "In month five, Owen pushes too hard."
+  },
+  {
+   "id": "L131",
+   "start": 396.78,
+   "dur": 3.660000000000025,
+   "text": "Something at the back of his ankle makes a sound like a wet rope stretching..."
+  },
+  {
+   "id": "L132",
+   "start": 400.44,
+   "dur": 3.8799999999999955,
+   "text": "and he spends three weeks unable to move at all."
+  },
+  {
+   "id": "L133",
+   "start": 404.32,
+   "dur": 3.5400000000000205,
+   "text": "After that, Owen learns to go slow."
+  },
+  {
+   "id": "L134",
+   "start": 407.86,
+   "dur": 1.240000000000009,
+   "text": "Month eleven."
+  },
+  {
+   "id": "L135",
+   "start": 409.1,
+   "dur": 4.859999999999957,
+   "text": "Owen drags one foot, then the other, from the mattress to the wall."
+  },
+  {
+   "id": "L136",
+   "start": 413.96,
+   "dur": 1.240000000000009,
+   "text": "Six feet."
+  },
+  {
+   "id": "L137",
+   "start": 415.2,
+   "dur": 2.2200000000000273,
+   "text": "It takes the entire afternoon."
+  },
+  {
+   "id": "L138",
+   "start": 417.42,
+   "dur": 2.5600000000000023,
+   "text": "His shirt is soaked through."
+  },
+  {
+   "id": "L139",
+   "start": 419.98,
+   "dur": 5.839999999999975,
+   "text": "Maya films the whole thing on her phone, and Owen watches it ELEVEN times."
+  },
+  {
+   "id": "L140",
+   "start": 425.82,
+   "dur": 3.839999999999975,
+   "text": "School happens on a laptop balanced on a paint can."
+  },
+  {
+   "id": "L141",
+   "start": 429.65999999999997,
+   "dur": 1.5200000000000387,
+   "text": "His old friends message less..."
+  },
+  {
+   "id": "L142",
+   "start": 431.18,
+   "dur": 3.079999999999984,
+   "text": "and then not at all."
+  },
+  {
+   "id": "L143",
+   "start": 434.26,
+   "dur": 2.6399999999999864,
+   "text": "Birthdays come down the stairs on a plate."
+  },
+  {
+   "id": "L144",
+   "start": 436.9,
+   "dur": 1.4800000000000182,
+   "text": "His fifteenth."
+  },
+  {
+   "id": "L145",
+   "start": 438.38,
+   "dur": 1.4800000000000182,
+   "text": "His sixteenth."
+  },
+  {
+   "id": "L146",
+   "start": 439.86,
+   "dur": 3.5600000000000023,
+   "text": "Every one of them in the same room where the first one ended."
+  },
+  {
+   "id": "L147",
+   "start": 443.42,
+   "dur": 2.0299999999999727,
+   "text": "By then, people know."
+  },
+  {
+   "id": "L148",
+   "start": 445.45,
+   "dur": 4.7900000000000205,
+   "text": "A video of the hole in Owen's bedroom floor has nine MILLION views."
+  },
+  {
+   "id": "L149",
+   "start": 450.24,
+   "dur": 2.159999999999968,
+   "text": "Someone finds the address."
+  },
+  {
+   "id": "L150",
+   "start": 452.4,
+   "dur": 1.740000000000009,
+   "text": "Cars slow down on his street."
+  },
+  {
+   "id": "L151",
+   "start": 454.14,
+   "dur": 4.519999999999982,
+   "text": "A news van parks across the road for a week and films a basement window."
+  },
+  {
+   "id": "L152",
+   "start": 458.65999999999997,
+   "dur": 3.8000000000000114,
+   "text": "And in year two, a man in a gray suit knocks on the door."
+  },
+  {
+   "id": "L153",
+   "start": 462.46,
+   "dur": 4.560000000000002,
+   "text": "He brings a lawyer, a doctor, and a contract thirty pages long."
+  },
+  {
+   "id": "L154",
+   "start": 467.02,
+   "dur": 2.900000000000034,
+   "text": "His company builds things for the military."
+  },
+  {
+   "id": "L155",
+   "start": 469.92,
+   "dur": 1.9599999999999795,
+   "text": "He has seen the X-rays."
+  },
+  {
+   "id": "L156",
+   "start": 471.88,
+   "dur": 2.079999999999984,
+   "text": "He has seen the broken cutter."
+  },
+  {
+   "id": "L157",
+   "start": 473.96,
+   "dur": 2.2200000000000273,
+   "text": "He doesn't care about Owen."
+  },
+  {
+   "id": "L158",
+   "start": 476.18,
+   "dur": 4.259999999999991,
+   "text": "He cares about whatever is INSIDE those bands..."
+  },
+  {
+   "id": "L159",
+   "start": 480.44,
+   "dur": 4.660000000000025,
+   "text": "and he offers Owen's mother four million dollars to find out."
+  },
+  {
+   "id": "L160",
+   "start": 485.1,
+   "dur": 3.2199999999999704,
+   "text": "We'd take them off him. Carefully."
+  },
+  {
+   "id": "L161",
+   "start": 488.32,
+   "dur": 2.3600000000000136,
+   "text": "Owen's mother looks at the man."
+  },
+  {
+   "id": "L162",
+   "start": 490.68,
+   "dur": 3.519999999999982,
+   "text": "Then she looks at the dent the bands have pressed into the concrete."
+  },
+  {
+   "id": "L163",
+   "start": 494.2,
+   "dur": 5.840000000000032,
+   "text": "And she asks him, very politely, how exactly he plans to carry them to his car."
+  },
+  {
+   "id": "L164",
+   "start": 500.04,
+   "dur": 3.4799999999999613,
+   "text": "The man comes back the next week with a diamond saw."
+  },
+  {
+   "id": "L165",
+   "start": 503.52,
+   "dur": 2.319999999999993,
+   "text": "The saw lasts forty seconds."
+  },
+  {
+   "id": "L166",
+   "start": 505.84,
+   "dur": 1.4800000000000182,
+   "text": "Then the blade shatters..."
+  },
+  {
+   "id": "L167",
+   "start": 507.32,
+   "dur": 3.103999999999985,
+   "text": "and he never comes back at ALL."
+  },
+  {
+   "id": "L168",
+   "start": 510.424,
+   "dur": 1.8400000000000318,
+   "text": "Year three."
+  },
+  {
+   "id": "L169",
+   "start": 512.264,
+   "dur": 1.3199999999999363,
+   "text": "Owen stands up."
+  },
+  {
+   "id": "L170",
+   "start": 513.584,
+   "dur": 1.6600000000000819,
+   "text": "Not all at once."
+  },
+  {
+   "id": "L171",
+   "start": 515.244,
+   "dur": 3.8799999999999955,
+   "text": "First onto his knees, both hands gripping the workbench."
+  },
+  {
+   "id": "L172",
+   "start": 519.124,
+   "dur": 2.4599999999999227,
+   "text": "Then one foot flat on the floor."
+  },
+  {
+   "id": "L173",
+   "start": 521.584,
+   "dur": 1.8000000000000682,
+   "text": "Then everything he has..."
+  },
+  {
+   "id": "L174",
+   "start": 523.384,
+   "dur": 1.6999999999999318,
+   "text": "and his hips rise."
+  },
+  {
+   "id": "L175",
+   "start": 525.084,
+   "dur": 6.800000000000068,
+   "text": "For the first time in three years, Owen is looking DOWN at the basement instead of up at it."
+  },
+  {
+   "id": "L176",
+   "start": 531.884,
+   "dur": 2.259999999999991,
+   "text": "He lasts nine seconds."
+  },
+  {
+   "id": "L177",
+   "start": 534.144,
+   "dur": 4.6200000000000045,
+   "text": "Then his knees fold, and he sits down hard enough to crack the concrete."
+  },
+  {
+   "id": "L178",
+   "start": 538.764,
+   "dur": 2.17999999999995,
+   "text": "Nine seconds."
+  },
+  {
+   "id": "L179",
+   "start": 540.944,
+   "dur": 2.160000000000082,
+   "text": "His mother writes it on the wall."
+  },
+  {
+   "id": "L180",
+   "start": 543.104,
+   "dur": 6.039999999999964,
+   "text": "At Owen's next checkup, the bone scan comes back so dense the doctor runs it TWICE."
+  },
+  {
+   "id": "L181",
+   "start": 549.144,
+   "dur": 2.939999999999941,
+   "text": "His shins have thickened like fence posts."
+  },
+  {
+   "id": "L182",
+   "start": 552.084,
+   "dur": 1.740000000000009,
+   "text": "And there's a new problem."
+  },
+  {
+   "id": "L183",
+   "start": 553.824,
+   "dur": 1.2200000000000273,
+   "text": "His heart."
+  },
+  {
+   "id": "L184",
+   "start": 555.044,
+   "dur": 6.159999999999968,
+   "text": "When Owen strains against the weight, he holds his breath, and his blood pressure spikes."
+  },
+  {
+   "id": "L185",
+   "start": 561.204,
+   "dur": 4.960000000000036,
+   "text": "Researchers once measured a weightlifter during a heavy leg press at four hundred and eighty."
+  },
+  {
+   "id": "L186",
+   "start": 566.164,
+   "dur": 2.009999999999991,
+   "text": "About FOUR times normal."
+  },
+  {
+   "id": "L187",
+   "start": 568.174,
+   "dur": 3.1299999999999955,
+   "text": "So the doctor gives Owen one rule."
+  },
+  {
+   "id": "L188",
+   "start": 571.304,
+   "dur": 2,
+   "text": "Breathe out on every step."
+  },
+  {
+   "id": "L189",
+   "start": 573.304,
+   "dur": 1.82000000000005,
+   "text": "And Owen is hungry."
+  },
+  {
+   "id": "L190",
+   "start": 575.124,
+   "dur": 1.3799999999999955,
+   "text": "All the time."
+  },
+  {
+   "id": "L191",
+   "start": 576.504,
+   "dur": 3.3799999999999955,
+   "text": "Building that much bone and muscle burns energy like a furnace."
+  },
+  {
+   "id": "L192",
+   "start": 579.884,
+   "dur": 2.3199999999999363,
+   "text": "Six meals a day."
+  },
+  {
+   "id": "L193",
+   "start": 582.204,
+   "dur": 2.1000000000000227,
+   "text": "Around five thousand calories."
+  },
+  {
+   "id": "L194",
+   "start": 584.304,
+   "dur": 2.8799999999999955,
+   "text": "His mother's grocery bill doubles."
+  },
+  {
+   "id": "L195",
+   "start": 587.184,
+   "dur": 4.660000000000082,
+   "text": "Maya starts calling the basement the zoo... and herself the zookeeper."
+  },
+  {
+   "id": "L196",
+   "start": 591.844,
+   "dur": 2.419999999999959,
+   "text": "Year four."
+  },
+  {
+   "id": "L197",
+   "start": 594.264,
+   "dur": 2.019999999999982,
+   "text": "Owen's first real step."
+  },
+  {
+   "id": "L198",
+   "start": 596.284,
+   "dur": 1.4800000000000182,
+   "text": "He can't lift a foot..."
+  },
+  {
+   "id": "L199",
+   "start": 597.764,
+   "dur": 1.3600000000000136,
+   "text": "so he SLIDES it."
+  },
+  {
+   "id": "L200",
+   "start": 599.124,
+   "dur": 5.939999999999941,
+   "text": "Twelve inches across the concrete, with a sound like a boat being dragged up a beach."
+  },
+  {
+   "id": "L201",
+   "start": 605.064,
+   "dur": 1.6800000000000637,
+   "text": "Then the other foot."
+  },
+  {
+   "id": "L202",
+   "start": 606.744,
+   "dur": 1.2999999999999545,
+   "text": "Owen doesn't walk."
+  },
+  {
+   "id": "L203",
+   "start": 608.044,
+   "dur": 3.919999999999959,
+   "text": "He skates... on a thousand pounds per skate."
+  },
+  {
+   "id": "L204",
+   "start": 611.9639999999999,
+   "dur": 7.160000000000082,
+   "text": "The doctor brings a force plate, the kind sports labs use to measure how hard an athlete can push."
+  },
+  {
+   "id": "L205",
+   "start": 619.124,
+   "dur": 1.6999999999999318,
+   "text": "Owen steps onto it."
+  },
+  {
+   "id": "L206",
+   "start": 620.824,
+   "dur": 2.240000000000009,
+   "text": "The screen jumps to its maximum..."
+  },
+  {
+   "id": "L207",
+   "start": 623.064,
+   "dur": 2.080000000000041,
+   "text": "and then goes BLACK."
+  },
+  {
+   "id": "L208",
+   "start": 625.144,
+   "dur": 1.419999999999959,
+   "text": "Owen is eighteen."
+  },
+  {
+   "id": "L209",
+   "start": 626.564,
+   "dur": 2.9400000000000546,
+   "text": "Most people his age are learning to drive."
+  },
+  {
+   "id": "L210",
+   "start": 629.504,
+   "dur": 2.1200000000000045,
+   "text": "Owen is learning to walk."
+  },
+  {
+   "id": "L211",
+   "start": 631.624,
+   "dur": 3.419999999999959,
+   "text": "Year five, Owen goes outside."
+  },
+  {
+   "id": "L212",
+   "start": 635.044,
+   "dur": 2.6800000000000637,
+   "text": "The wooden stairs would never hold him."
+  },
+  {
+   "id": "L213",
+   "start": 637.724,
+   "dur": 5.059999999999945,
+   "text": "So his mother and Maya spend an entire summer pouring a concrete ramp."
+  },
+  {
+   "id": "L214",
+   "start": 642.784,
+   "dur": 4.060000000000059,
+   "text": "His mother takes a second job just to pay for the cement."
+  },
+  {
+   "id": "L215",
+   "start": 646.844,
+   "dur": 5.519999999999982,
+   "text": "At the top, the sun hits Owen's face for the first time in five years..."
+  },
+  {
+   "id": "L216",
+   "start": 652.364,
+   "dur": 2.439999999999941,
+   "text": "and he has to close his eyes."
+  },
+  {
+   "id": "L217",
+   "start": 654.804,
+   "dur": 2.980000000000018,
+   "text": "The air smells like cut grass and rain."
+  },
+  {
+   "id": "L218",
+   "start": 657.784,
+   "dur": 2.759999999999991,
+   "text": "Across the street, a neighbor starts clapping."
+  },
+  {
+   "id": "L219",
+   "start": 660.544,
+   "dur": 1.2799999999999727,
+   "text": "Then another one."
+  },
+  {
+   "id": "L220",
+   "start": 661.824,
+   "dur": 1.7000000000000455,
+   "text": "Then ALL of them."
+  },
+  {
+   "id": "L221",
+   "start": 663.524,
+   "dur": 3.019999999999982,
+   "text": "Then Owen steps onto the lawn..."
+  },
+  {
+   "id": "L222",
+   "start": 666.544,
+   "dur": 2.560000000000059,
+   "text": "and the lawn swallows his feet."
+  },
+  {
+   "id": "L223",
+   "start": 669.104,
+   "dur": 4.1200000000000045,
+   "text": "Soft soil can hold maybe two thousand pounds per square foot."
+  },
+  {
+   "id": "L224",
+   "start": 673.224,
+   "dur": 4.019999999999982,
+   "text": "Each of Owen's feet presses down with more than DOUBLE that."
+  },
+  {
+   "id": "L225",
+   "start": 677.244,
+   "dur": 4.3799999999999955,
+   "text": "Every step leaves a hole, like somebody pulled out a fence post."
+  },
+  {
+   "id": "L226",
+   "start": 681.624,
+   "dur": 2.8600000000000136,
+   "text": "His mother stops mowing that part of the yard."
+  },
+  {
+   "id": "L227",
+   "start": 684.484,
+   "dur": 2.5599999999999454,
+   "text": "She says it looks like a crime scene."
+  },
+  {
+   "id": "L228",
+   "start": 687.044,
+   "dur": 1.1200000000000045,
+   "text": "Year six."
+  },
+  {
+   "id": "L229",
+   "start": 688.164,
+   "dur": 3.5399999999999636,
+   "text": "The rest of the world isn't built for Owen either."
+  },
+  {
+   "id": "L230",
+   "start": 691.704,
+   "dur": 4.2000000000000455,
+   "text": "A small elevator is rated for about twenty-one hundred pounds."
+  },
+  {
+   "id": "L231",
+   "start": 695.904,
+   "dur": 2.6399999999999864,
+   "text": "Owen alone is almost twenty-two hundred."
+  },
+  {
+   "id": "L232",
+   "start": 698.544,
+   "dur": 1.6599999999999682,
+   "text": "The doors close..."
+  },
+  {
+   "id": "L233",
+   "start": 700.204,
+   "dur": 1.3799999999999955,
+   "text": "the elevator beeps..."
+  },
+  {
+   "id": "L234",
+   "start": 701.584,
+   "dur": 2.3799999999999955,
+   "text": "and it REFUSES to go anywhere."
+  },
+  {
+   "id": "L235",
+   "start": 703.9639999999999,
+   "dur": 3.160000000000082,
+   "text": "His mother trades her car for a pickup truck."
+  },
+  {
+   "id": "L236",
+   "start": 707.124,
+   "dur": 5.3799999999999955,
+   "text": "When Owen climbs into the back, the whole thing squats like it's sitting down."
+  },
+  {
+   "id": "L237",
+   "start": 712.504,
+   "dur": 5.2999999999999545,
+   "text": "There's a little footbridge over the creek with a sign that says five-ton limit."
+  },
+  {
+   "id": "L238",
+   "start": 717.804,
+   "dur": 3.7000000000000455,
+   "text": "It's the ONLY bridge in town Owen is allowed to cross."
+  },
+  {
+   "id": "L239",
+   "start": 721.504,
+   "dur": 2.519999999999982,
+   "text": "He reads every sign now."
+  },
+  {
+   "id": "L240",
+   "start": 724.024,
+   "dur": 1.2000000000000455,
+   "text": "Every floor."
+  },
+  {
+   "id": "L241",
+   "start": 725.224,
+   "dur": 1.2399999999998954,
+   "text": "Every bridge."
+  },
+  {
+   "id": "L242",
+   "start": 726.4639999999999,
+   "dur": 1.4400000000000546,
+   "text": "And water..."
+  },
+  {
+   "id": "L243",
+   "start": 727.904,
+   "dur": 3.32000000000005,
+   "text": "water is the one place Owen can never go."
+  },
+  {
+   "id": "L244",
+   "start": 731.224,
+   "dur": 3.5,
+   "text": "Two thousand pounds doesn't swim."
+  },
+  {
+   "id": "L245",
+   "start": 734.724,
+   "dur": 3.1399999999999864,
+   "text": "Anywhere deeper than his chin, he would walk down..."
+  },
+  {
+   "id": "L246",
+   "start": 737.864,
+   "dur": 3.159999999999968,
+   "text": "and NEVER walk back up."
+  },
+  {
+   "id": "L247",
+   "start": 741.024,
+   "dur": 8.240000000000009,
+   "text": "Which is why, in year seven, when the river comes up through the middle of town, everyone expects Owen to stay inside."
+  },
+  {
+   "id": "L248",
+   "start": 749.264,
+   "dur": 1.8600000000000136,
+   "text": "Here's what moving water does."
+  },
+  {
+   "id": "L249",
+   "start": 751.124,
+   "dur": 4.039999999999964,
+   "text": "Six inches of it can knock an adult off their feet."
+  },
+  {
+   "id": "L250",
+   "start": 755.164,
+   "dur": 2.580000000000041,
+   "text": "One foot can float a small car."
+  },
+  {
+   "id": "L251",
+   "start": 757.744,
+   "dur": 3.8199999999999363,
+   "text": "Two feet can carry away almost ANYTHING on wheels."
+  },
+  {
+   "id": "L252",
+   "start": 761.564,
+   "dur": 3.980000000000018,
+   "text": "The water in Owen's street is two feet deep and still rising."
+  },
+  {
+   "id": "L253",
+   "start": 765.544,
+   "dur": 4.5,
+   "text": "And somewhere in it, a silver hatchback is turning in slow circles..."
+  },
+  {
+   "id": "L254",
+   "start": 770.044,
+   "dur": 2.159999999999968,
+   "text": "with Maya and her little brother inside."
+  },
+  {
+   "id": "L255",
+   "start": 772.204,
+   "dur": 4.340000000000032,
+   "text": "Its headlights are underwater, glowing green."
+  },
+  {
+   "id": "L256",
+   "start": 776.544,
+   "dur": 2.0399999999999636,
+   "text": "Owen goes in."
+  },
+  {
+   "id": "L257",
+   "start": 778.584,
+   "dur": 3.980000000000018,
+   "text": "The current slams into his legs so hard it sprays over his head..."
+  },
+  {
+   "id": "L258",
+   "start": 782.564,
+   "dur": 1.9800000000000182,
+   "text": "and NOTHING happens."
+  },
+  {
+   "id": "L259",
+   "start": 784.544,
+   "dur": 3.6000000000000227,
+   "text": "For seven years, those bands have been his prison."
+  },
+  {
+   "id": "L260",
+   "start": 788.144,
+   "dur": 1.9600000000000364,
+   "text": "Tonight, they're an anchor."
+  },
+  {
+   "id": "L261",
+   "start": 790.104,
+   "dur": 3.8999999999999773,
+   "text": "The water piles up against his shins like he's a bridge post."
+  },
+  {
+   "id": "L262",
+   "start": 794.004,
+   "dur": 1.9800000000000182,
+   "text": "The car comes sideways."
+  },
+  {
+   "id": "L263",
+   "start": 795.984,
+   "dur": 1.8600000000000136,
+   "text": "Owen grabs the bumper."
+  },
+  {
+   "id": "L264",
+   "start": 797.844,
+   "dur": 2.8599999999999,
+   "text": "It swings around him like a door on a hinge..."
+  },
+  {
+   "id": "L265",
+   "start": 800.704,
+   "dur": 1.740000000000009,
+   "text": "and it STOPS."
+  },
+  {
+   "id": "L266",
+   "start": 802.444,
+   "dur": 1.8400000000000318,
+   "text": "It's the hardest thing he's ever held."
+  },
+  {
+   "id": "L267",
+   "start": 804.284,
+   "dur": 2.3999999999999773,
+   "text": "The river wants that car."
+  },
+  {
+   "id": "L268",
+   "start": 806.684,
+   "dur": 3.2200000000000273,
+   "text": "But for once, physics is on Owen's side."
+  },
+  {
+   "id": "L269",
+   "start": 809.904,
+   "dur": 1.919999999999959,
+   "text": "The water has to move the car..."
+  },
+  {
+   "id": "L270",
+   "start": 811.824,
+   "dur": 2.32000000000005,
+   "text": "and the car has to move OWEN."
+  },
+  {
+   "id": "L271",
+   "start": 814.144,
+   "dur": 3.6200000000000045,
+   "text": "And nothing has moved Owen in seven years."
+  },
+  {
+   "id": "L272",
+   "start": 817.764,
+   "dur": 2.759999999999991,
+   "text": "The firefighters arrive with ropes."
+  },
+  {
+   "id": "L273",
+   "start": 820.524,
+   "dur": 2.3999999999999773,
+   "text": "There's nothing solid to tie them to..."
+  },
+  {
+   "id": "L274",
+   "start": 822.924,
+   "dur": 2.1200000000000045,
+   "text": "so they tie them to Owen."
+  },
+  {
+   "id": "L275",
+   "start": 825.044,
+   "dur": 7.460000000000036,
+   "text": "One by one, the people on that street walk to safety along a line anchored to a twenty-one-year-old in a soaked tank top."
+  },
+  {
+   "id": "L276",
+   "start": 832.504,
+   "dur": 3.8600000000000136,
+   "text": "The next morning, the news van is back."
+  },
+  {
+   "id": "L277",
+   "start": 836.364,
+   "dur": 3.339999999999918,
+   "text": "This time, nobody is filming the WINDOW."
+  },
+  {
+   "id": "L278",
+   "start": 839.704,
+   "dur": 4.080000000000041,
+   "text": "Maya's little brother won't let go of Owen's arm for an hour."
+  },
+  {
+   "id": "L279",
+   "start": 843.784,
+   "dur": 2.6000000000000227,
+   "text": "Years eight and nine go fast."
+  },
+  {
+   "id": "L280",
+   "start": 846.384,
+   "dur": 1.9800000000000182,
+   "text": "Owen walks to the corner store."
+  },
+  {
+   "id": "L281",
+   "start": 848.364,
+   "dur": 1.5199999999999818,
+   "text": "Then to the river."
+  },
+  {
+   "id": "L282",
+   "start": 849.884,
+   "dur": 6.199999999999932,
+   "text": "Then all the way up the hill to the cemetery, to the grave of the man who sent the crate."
+  },
+  {
+   "id": "L283",
+   "start": 856.084,
+   "dur": 2.7600000000001046,
+   "text": "The city repaves his street twice."
+  },
+  {
+   "id": "L284",
+   "start": 858.844,
+   "dur": 2.1399999999999864,
+   "text": "Kids race Owen on their bikes and lose..."
+  },
+  {
+   "id": "L285",
+   "start": 860.984,
+   "dur": 5.059999999999945,
+   "text": "not because he's fast, but because they're laughing too hard to pedal."
+  },
+  {
+   "id": "L286",
+   "start": 866.044,
+   "dur": 6.300000000000068,
+   "text": "Owen finishes high school two years late, on the front lawn, because the gym floor can't hold him."
+  },
+  {
+   "id": "L287",
+   "start": 872.344,
+   "dur": 3.659999999999968,
+   "text": "The principal walks across the grass to hand him his diploma..."
+  },
+  {
+   "id": "L288",
+   "start": 876.004,
+   "dur": 3.199999999999932,
+   "text": "stepping carefully around his footprints."
+  },
+  {
+   "id": "L289",
+   "start": 879.204,
+   "dur": 3.1400000000001,
+   "text": "His grandfather's things are still in the attic."
+  },
+  {
+   "id": "L290",
+   "start": 882.344,
+   "dur": 3.8199999999999363,
+   "text": "Owen can't go up there. That floor would never hold him."
+  },
+  {
+   "id": "L291",
+   "start": 886.164,
+   "dur": 2.5,
+   "text": "So Maya brings the boxes down."
+  },
+  {
+   "id": "L292",
+   "start": 888.664,
+   "dur": 5.560000000000059,
+   "text": "In the last one, folded flat, there's a newspaper from nineteen seventy-one."
+  },
+  {
+   "id": "L293",
+   "start": 894.224,
+   "dur": 1.3999999999999773,
+   "text": "A blurry photo."
+  },
+  {
+   "id": "L294",
+   "start": 895.624,
+   "dur": 4.039999999999964,
+   "text": "A young man, high above a barn roof... in MID-AIR."
+  },
+  {
+   "id": "L295",
+   "start": 899.664,
+   "dur": 1.9400000000000546,
+   "text": "Under it, one line."
+  },
+  {
+   "id": "L296",
+   "start": 901.604,
+   "dur": 2.939999999999941,
+   "text": "Local man's leap remains unexplained."
+  },
+  {
+   "id": "L297",
+   "start": 904.544,
+   "dur": 1.240000000000009,
+   "text": "He's barefoot."
+  },
+  {
+   "id": "L298",
+   "start": 905.784,
+   "dur": 3.9400000000000546,
+   "text": "And around both of his ankles, there are pale stripes of skin..."
+  },
+  {
+   "id": "L299",
+   "start": 909.724,
+   "dur": 1.9399999999999409,
+   "text": "where something USED to be."
+  },
+  {
+   "id": "L300",
+   "start": 911.664,
+   "dur": 2.6800000000000637,
+   "text": "The night before, Owen can't sleep."
+  },
+  {
+   "id": "L301",
+   "start": 914.344,
+   "dur": 6.579999999999927,
+   "text": "He goes down to the basement and stands on the cracked concrete where he woke up ten years ago."
+  },
+  {
+   "id": "L302",
+   "start": 920.924,
+   "dur": 2.7799999999999727,
+   "text": "The pencil marks are still on the floor."
+  },
+  {
+   "id": "L303",
+   "start": 923.704,
+   "dur": 2.6000000000000227,
+   "text": "Nine seconds is still on the wall."
+  },
+  {
+   "id": "L304",
+   "start": 926.304,
+   "dur": 1.3999999999999773,
+   "text": "Then it's the day."
+  },
+  {
+   "id": "L305",
+   "start": 927.704,
+   "dur": 2.5,
+   "text": "The date engraved inside the bands."
+  },
+  {
+   "id": "L306",
+   "start": 930.204,
+   "dur": 4.5200000000000955,
+   "text": "His mother, Maya, the doctor, the firefighters..."
+  },
+  {
+   "id": "L307",
+   "start": 934.724,
+   "dur": 2.6200000000000045,
+   "text": "half the town is standing at the fence."
+  },
+  {
+   "id": "L308",
+   "start": 937.344,
+   "dur": 2.839999999999918,
+   "text": "Somebody's grandmother has brought a lawn chair."
+  },
+  {
+   "id": "L309",
+   "start": 940.184,
+   "dur": 2.980000000000018,
+   "text": "Somebody's kid is holding a sign that just says jump."
+  },
+  {
+   "id": "L310",
+   "start": 943.164,
+   "dur": 3.2799999999999727,
+   "text": "Nobody knows what TIME it will happen."
+  },
+  {
+   "id": "L311",
+   "start": 946.444,
+   "dur": 1.0950000000000273,
+   "text": "Seven o'clock."
+  },
+  {
+   "id": "L312",
+   "start": 947.539,
+   "dur": 1.0679999999999836,
+   "text": "Seven-ten."
+  },
+  {
+   "id": "L313",
+   "start": 948.607,
+   "dur": 1.73700000000008,
+   "text": "Seven-thirteen..."
+  },
+  {
+   "id": "L314",
+   "start": 950.344,
+   "dur": 1.7799999999999727,
+   "text": "At fourteen minutes past seven..."
+  },
+  {
+   "id": "L315",
+   "start": 952.124,
+   "dur": 2.17999999999995,
+   "text": "ten years to the minute..."
+  },
+  {
+   "id": "L316",
+   "start": 954.304,
+   "dur": 1.6800000000000637,
+   "text": "The bands open."
+  },
+  {
+   "id": "L317",
+   "start": 955.984,
+   "dur": 5.740000000000009,
+   "text": "They hit the lawn and sink into it, like they're trying to get back to the center of the Earth."
+  },
+  {
+   "id": "L318",
+   "start": 961.724,
+   "dur": 1.0399999999999636,
+   "text": "And Owen..."
+  },
+  {
+   "id": "L319",
+   "start": 962.764,
+   "dur": 5.240000000000009,
+   "text": "Owen is standing on legs that have carried a BULL for ten years."
+  },
+  {
+   "id": "L320",
+   "start": 968.004,
+   "dur": 2.3600000000000136,
+   "text": "His first step is a disaster."
+  },
+  {
+   "id": "L321",
+   "start": 970.364,
+   "dur": 6.039999999999964,
+   "text": "For a decade, Owen's brain has fired every muscle to fight a thousand pounds."
+  },
+  {
+   "id": "L322",
+   "start": 976.404,
+   "dur": 2.159999999999968,
+   "text": "Now there's NOTHING to fight."
+  },
+  {
+   "id": "L323",
+   "start": 978.564,
+   "dur": 5.300000000000068,
+   "text": "His foot launches past his face, and he lands flat on his back in the grass."
+  },
+  {
+   "id": "L324",
+   "start": 983.864,
+   "dur": 2.5,
+   "text": "It's the feeling of missing a stair..."
+  },
+  {
+   "id": "L325",
+   "start": 986.364,
+   "dur": 2.659999999999968,
+   "text": "times a thousand."
+  },
+  {
+   "id": "L326",
+   "start": 989.024,
+   "dur": 5.2000000000000455,
+   "text": "Astronauts coming home from space can need days to walk normally again."
+  },
+  {
+   "id": "L327",
+   "start": 994.224,
+   "dur": 2.0399999999999636,
+   "text": "Owen needs about an hour."
+  },
+  {
+   "id": "L328",
+   "start": 996.264,
+   "dur": 2.0599999999999454,
+   "text": "Maya laughs until she cries."
+  },
+  {
+   "id": "L329",
+   "start": 998.324,
+   "dur": 4.360000000000014,
+   "text": "So does his mother... for different reasons."
+  },
+  {
+   "id": "L330",
+   "start": 1002.684,
+   "dur": 1.6000000000000227,
+   "text": "Then Owen crouches."
+  },
+  {
+   "id": "L331",
+   "start": 1004.284,
+   "dur": 1.5199999999999818,
+   "text": "Here's the math."
+  },
+  {
+   "id": "L332",
+   "start": 1005.804,
+   "dur": 3.2200000000000273,
+   "text": "Legs strong enough to move more than two thousand pounds..."
+  },
+  {
+   "id": "L333",
+   "start": 1009.024,
+   "dur": 2.82000000000005,
+   "text": "pushing a body that weighs less than two hundred."
+  },
+  {
+   "id": "L334",
+   "start": 1011.844,
+   "dur": 1.419999999999959,
+   "text": "That's not a jump."
+  },
+  {
+   "id": "L335",
+   "start": 1013.264,
+   "dur": 1.4800000000000182,
+   "text": "That's a LAUNCH."
+  },
+  {
+   "id": "L336",
+   "start": 1014.744,
+   "dur": 2.3600000000000136,
+   "text": "About twenty feet, straight up."
+  },
+  {
+   "id": "L337",
+   "start": 1017.104,
+   "dur": 1.3799999999999955,
+   "text": "Two stories."
+  },
+  {
+   "id": "L338",
+   "start": 1018.484,
+   "dur": 2.099999999999909,
+   "text": "Owen pushes."
+  },
+  {
+   "id": "L339",
+   "start": 1020.584,
+   "dur": 1.8799999999999955,
+   "text": "The ground drops away."
+  },
+  {
+   "id": "L340",
+   "start": 1022.4639999999999,
+   "dur": 1.0200000000000955,
+   "text": "The crowd shrinks."
+  },
+  {
+   "id": "L341",
+   "start": 1023.484,
+   "dur": 6.46000000000015,
+   "text": "The roofs, the river, the hill, the cemetery... all of it at once."
+  },
+  {
+   "id": "L342",
+   "start": 1029.9440000000002,
+   "dur": 3.5599999999999454,
+   "text": "And at the very top, for one long second..."
+  },
+  {
+   "id": "L343",
+   "start": 1033.5040000000001,
+   "dur": 1.8799999999998818,
+   "text": "Owen weighs NOTHING at all."
+  },
+  {
+   "id": "L344",
+   "start": 1035.384,
+   "dur": 4.100000000000136,
+   "text": "When he lands, it's as gentle as stepping off a curb."
+  },
+  {
+   "id": "L345",
+   "start": 1039.4840000000002,
+   "dur": 2.1800000000000637,
+   "text": "Owen is twenty-four years old."
+  },
+  {
+   "id": "L346",
+   "start": 1041.6640000000002,
+   "dur": 4.959999999999809,
+   "text": "He's missed dances, road trips, and a thousand ordinary days."
+  },
+  {
+   "id": "L347",
+   "start": 1046.624,
+   "dur": 2,
+   "text": "Nobody gives those back."
+  },
+  {
+   "id": "L348",
+   "start": 1048.624,
+   "dur": 7.040000000000191,
+   "text": "And tucked inside one of the open bands, right where his ankle used to be, there's a second letter."
+  },
+  {
+   "id": "L349",
+   "start": 1055.6640000000002,
+   "dur": 0.6599999999998545,
+   "text": "Owen."
+  },
+  {
+   "id": "L350",
+   "start": 1056.324,
+   "dur": 2.4600000000000364,
+   "text": "Now you know what you can carry."
+  },
+  {
+   "id": "L351",
+   "start": 1058.784,
+   "dur": 0.7400000000000091,
+   "text": "Everything else..."
+  },
+  {
+   "id": "L352",
+   "start": 1059.5240000000001,
+   "dur": 2.5399999999999636,
+   "text": "will feel LIGHT."
+  },
+  {
+   "id": "L353",
+   "start": 1062.064,
+   "dur": 3.380000000000109,
+   "text": "The bands are still there, in the grass."
+  },
+  {
+   "id": "L354",
+   "start": 1065.4440000000002,
+   "dur": 2.740000000000009,
+   "text": "No one has ever been able to move them."
+  },
+  {
+   "id": "L355",
+   "start": 1068.1840000000002,
+   "dur": 0.9399999999998272,
+   "text": "And Owen?"
+  },
+  {
+   "id": "L356",
+   "start": 1069.124,
+   "dur": 5.259999999999991,
+   "text": "For the rest of his life, every stair, every box, every bad day..."
+  },
+  {
+   "id": "L357",
+   "start": 1074.384,
+   "dur": 2.060000000000173,
+   "text": "weighs almost nothing."
+  },
+  {
+   "id": "L358",
+   "start": 1076.4440000000002,
+   "dur": 4.99799999999982,
+   "text": "Because he's already carried the BULL."
+  }
+ ]
+}
