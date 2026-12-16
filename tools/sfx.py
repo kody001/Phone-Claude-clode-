@@ -670,7 +670,7 @@ R = {
  'stumble':     (lambda r, o: mix_parts((1, f_steps(r, 'light', 3, 0.14)), (1, np.concatenate([np.zeros((N(0.45), 2)), f_thud(r, 60, 0.6)]))), -11),
  'thud':        (lambda r, o: f_thud(r, 70), -9),
  'thudSoft':    (lambda r, o: f_thud(r, 80, 0.4, 0.2), -13),
- 'thudDeep':    (lambda r, o: f_thud(r, 45, 0.9, 0.5, 0.8, 0.3), -7),
+ 'thudDeep':    (lambda r, o: f_thud(r, 45, 0.9, 0.5, 0.8, 0.3), -10),
  'thudGrass':   (lambda r, o: mix_parts((1, f_thud(r, 60, 0.6)), (0.5, f_steps(r, 'grass', 1))), -9),
  'landSoft':    (lambda r, o: mix_parts((1, f_thud(r, 75, 0.4, 0.2)), (0.6, f_steps(r, 'grass', 1))), -13),
  'hitSoft':     (lambda r, o: f_thud(r, 90, 0.3, 0.3), -13),
