@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><link rel="stylesheet" href="fonts.css"></head><body style="margin:0;background:#222">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../src/core.js"></script><script src="../src/owen.js"></script>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const SP='/tmp/claude-0/s/012627202427/scratchpad/ref/';
+function bg(X,Y,w,h){x.fillStyle=vgrad(x,Y,Y+h,[[0,'#5a4a72'],[0.6,'#8a6f8c'],[1,'#c9a58e']]);x.fillRect(X,Y,w,h);}
+const a=new Image(),b=new Image();let n=0;const go=()=>{if(++n<2)return;
+ x.fillStyle='#1c1a22';x.fillRect(0,0,W,H);
+ x.drawImage(a,60,136,540,808); bg(620,136,540,808);
+ x.save();x.beginPath();x.rect(620,136,540,808);x.clip();
+ drawOwen(x,{x:890,y:401+3.42*190,s:190,ground:false,bands:false,expr:'worried',t:0.4,blink:false,light:-1.0,pose:{armL:[-0.06,0.02],armR:[0.06,-0.02]}});x.restore();
+ x.drawImage(b,1190,120,360,841); bg(1560,120,340,841);
+ x.save();x.beginPath();x.rect(1560,120,340,841);x.clip();
+ drawOwen(x,{x:1725,y:304+3.42*116,s:116,ground:false,bands:false,expr:'determined',yaw:-0.4,t:0.4,blink:false,light:-0.7});x.restore();
+ x.font='30px Oswald';x.fillStyle='#fff';x.fillText('REFERENCE MASCOT',70,110);x.fillText('OWEN',630,110);x.fillText('REFERENCE',1200,100);x.fillText('OWEN',1570,100);
+};
+a.onload=go;b.onload=go;a.src=SP+'mk_c_crop.png';b.src=SP+'mk_b_crop.png';
+</script></body></html>

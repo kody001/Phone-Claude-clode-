@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>What If You Wore 2,000-Pound Ankle Weights for 10 Years?</title>
+<meta name="assets" content="assets/">
+<style>
+ body{margin:0;background:#0d0b12;color:#ddd;font:14px system-ui;display:flex;flex-direction:column;align-items:center}
+ canvas{width:min(100vw,177vh);height:auto;aspect-ratio:16/9;background:#000;display:block}
+ #bar{display:flex;gap:10px;align-items:center;width:min(100vw,177vh);padding:8px;box-sizing:border-box}
+ #seek{flex:1} button{background:#2a2433;color:#fff;border:0;padding:6px 12px;border-radius:6px}
+ #beat{width:100%;padding:0 10px;box-sizing:border-box;color:#aaa;font-size:13px;min-height:36px}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="bar"><button id="pp">Play</button><input id="seek" type="range" min="0" max="1000" value="0"><span id="tm">0:00</span></div>
+<div id="beat"></div>
+<audio id="sfx" src="build/sfx.wav" preload="auto"></audio>
+<script src="src/core.js"></script><script src="src/owen.js"></script><script src="src/people.js"></script>
+<script src="src/props.js"></script><script src="src/sets.js"></script><script src="src/fx.js"></script>
+<script src="src/timeline.js"></script><script src="src/shots1.js"></script><script src="src/shots2.js"></script>
+<script src="build/timing.js" onerror="0"></script><script src="src/main.js"></script>
+<script>
+(async () => {
+  const total = await RENDER.boot();
+  const au = document.getElementById('sfx'), seek = document.getElementById('seek'), tm = document.getElementById('tm'), pp = document.getElementById('pp'), bt = document.getElementById('beat');
+  let playing = false, t0 = 0, start = 0, lastShot = null;
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const now = () => playing ? (au.readyState > 2 && !au.paused ? au.currentTime : start + (performance.now() - t0) / 1000) : start;
+  function loop() {
+    const t = Math.min(now(), total - 0.001);
+    drawAt(Math.floor(t * FPS));
+    seek.value = Math.round(t / total * 1000); tm.textContent = fmt(t) + ' / ' + fmt(total);
+    const sh = shotAt(t); if (sh !== lastShot) { lastShot = sh; bt.textContent = '[' + sh.beat.id + '] ' + sh.beat.text.replace(/\[[^\]]*\]/g, ''); }
+    requestAnimationFrame(loop);
+  }
+  pp.onclick = () => { playing = !playing; pp.textContent = playing ? 'Pause' : 'Play'; if (playing) { t0 = performance.now(); au.currentTime = start; au.play().catch(() => {}); } else { start = now(); au.pause(); } };
+  seek.oninput = () => { start = seek.value / 1000 * total; t0 = performance.now(); au.currentTime = start; };
+  loop();
+})();
+</script></body></html>

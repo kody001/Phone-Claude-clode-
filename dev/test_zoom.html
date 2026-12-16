@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><link rel="stylesheet" href="fonts.css"></head><body style="margin:0;background:#222">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../src/core.js"></script><script src="../src/owen.js"></script>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+x.fillStyle='#626161';x.fillRect(0,0,W,H);
+drawOwen(x,{x:500,y:2000,s:200,pose:'stand',expr:'determined',outfit:'tankRoll',calf:0.2,t:1});
+drawOwen(x,{x:1400,y:1150,s:120,pose:'stand',expr:'determined',outfit:'tankRoll',calf:0.9,arm:1,t:1});
+</script></body></html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><link rel="stylesheet" href="fonts.css"></head><body style="margin:0;background:#222">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../src/core.js"></script><script src="../src/owen.js"></script><script src="../src/people.js"></script>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+x.fillStyle='#7a7380';x.fillRect(0,0,W,H);
+const L=[['mom','stand','worried'],['maya','point','smile'],['grandpa','stand','smile'],['suit','stand','smug'],['doctor','armsX','neutral'],['fire','pull','neutral'],['kid','wave','laugh'],['milo','bull','neutral'],['townB','clap','smile']];
+L.forEach((a,i)=>drawPerson(x,{x:120+i*210,y:1040,s:52,who:a[0],pose:a[1],expr:a[2],t:1}));
+drawOwen(x,{x:1840,y:1040,s:52,pose:'stand',outfit:'tankRoll',expr:'determined',t:1});
+// face closeups
+['mom','maya','grandpa','suit','doctor'].forEach((w,i)=>{x.save();x.translate(220+i*360,260);x.scale(190,190);drawPersonHead(x,CAST[w],{yaw:i%2?0.2:-0.15,back:false,expr:['cry','smile','smile','smug','neutral'][i],t:1,lw:0.025,C:c=>c,talk:0});x.restore();});
+</script></body></html>

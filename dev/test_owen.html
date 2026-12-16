@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><link rel="stylesheet" href="fonts.css"></head><body style="margin:0;background:#222">
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../src/core.js"></script><script src="../src/owen.js"></script>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+x.fillStyle=vgrad(x,0,H,[[0,'#4c3f66'],[0.65,'#86698a'],[1,'#c49e86']]);x.fillRect(0,0,W,H);
+x.fillStyle='rgba(30,20,40,0.35)';x.fillRect(0,880,W,200);
+const items=[
+ {pose:'stand',expr:'neutral',outfit:'tank'},
+ {pose:'pockets',expr:'unimpressed',outfit:'tank',yaw:0.3},
+ {pose:'point',expr:'determined',outfit:'tank'},
+ {pose:'strainUp',expr:'strain',outfit:'tankRoll',calf:0.7,arm:0.9},
+ {pose:'fistChest',expr:'smirk',outfit:'tank'},
+ {pose:'armsUp',expr:'happy',outfit:'hoodie'},
+ {pose:'stand',expr:'neutral',outfit:'tank',view:'back'},
+ {pose:'hold',expr:'worried',outfit:'barefoot'},
+];
+items.forEach((o,i)=>drawOwen(x,Object.assign({x:130+i*235,y:960,s:64,t:1.3+i,blink:false},o)));
+['worried','pain','cry','awe','tired','laugh','dread','shock','yell'].forEach((e,i)=>{x.save();x.translate(110+i*212,150);x.scale(88,88);drawOwenHead(x,{yaw:i%2?0.25:-0.15,pitch:0,expr:e,LW:0.045,C:c=>c,t:2,light:-1.0,shade:0.75,hard:i==4?1:0,blink:false,hairSway:1,seed:0});x.restore();});
+</script></body></html>
