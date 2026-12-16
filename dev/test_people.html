@@ -4,7 +4,7 @@
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d');
 x.fillStyle='#7a7380';x.fillRect(0,0,W,H);
-const L=[['mom','stand','worried'],['maya','point','smile'],['grandpa','stand','smile'],['suit','stand','smug'],['doctor','armsX','neutral'],['fire','pull','neutral'],['kid','wave','laugh'],['milo','bull','neutral'],['townB','clap','smile']];
+const L=[['mom','stand','worried'],['maya','point','smile'],['grandpa','stand','smile'],['suit','stand','smug'],['doctor','armsX','neutral'],['fire','pull','neutral'],['kid','wave','laugh'],['wrestler','bull','neutral'],['townB','clap','smile']];
 L.forEach((a,i)=>drawPerson(x,{x:120+i*210,y:1040,s:52,who:a[0],pose:a[1],expr:a[2],t:1}));
 drawOwen(x,{x:1840,y:1040,s:52,pose:'stand',outfit:'tankRoll',expr:'determined',t:1});
 // face closeups
