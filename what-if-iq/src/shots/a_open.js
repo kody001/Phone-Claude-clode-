@@ -8,7 +8,26 @@ export const nobelTable = (h, st, writing = 1) => {
   h.S.bill(0.2, 0.76, 1.45, (c, x, y, s) => { for (const [, xx] of sci) { const p = h.proj(xx, 0.77, 1.75); I.notepad(c, p[0], p[1] - 0.05 * s, 0.22 * s, 0.4 + 0.6 * ((st.t * 0.4 + xx) % 1), -0.1); } });
 };
 
+const TITLE_IQ = [50, 100, 150, 300, 1000];
 export const A = [
+  // ---------------- SPOKEN TITLE ----------------
+  { id: 'title', at: 'What if you could choose your IQ', iq: null, music: 'curious', move: 'in',
+    bg(ctx, st) { burst(ctx, st.t, { a: '#9466f5', b: '#7446e2', n: 20, cx: 560, cy: 700, spin: 0.05 }); aura(ctx, 560, 640, 520, '255,236,255', 0.45); },
+    draw(ctx, st, h) {
+      const t = st.t, turned = t > 1.0;
+      const k = Math.min(TITLE_IQ.length - 1, Math.floor(Math.max(0, t - 0.6) / 0.42));
+      h.char2('cody', 560, 1250, 175, P(t, 1, turned ? { eyes: 'open', brows: 'raised', mouth: t > 2.4 ? 'grin' : 'smile', look: 0.5, arms: 'present' } : { eyes: 'happy', mouth: 'grin', yaw: 0, arms: 'wave' }), { iq: TITLE_IQ[k], badge: { pop: Math.max(0, 1 - ((t - 0.6) % 0.42) * 5) * (t > 0.6 ? 1 : 0) } });
+      for (let i = 0; i < 5; i++) { const a = pop(t, 0.7 + i * 0.25); if (a <= 0) continue; const ang = 2.05 + i * 0.52 + Math.sin(t * 0.8 + i) * 0.04, r = 440; chip(ctx, 540 + Math.cos(ang) * r, 610 + Math.sin(ang) * r * 0.72, String(TITLE_IQ[i]), { size: 44, a: a * 0.95, bg: ['#7bd88f', '#ffffff', '#ffd23f', '#ff9f43', '#ff6b8a'][i], rot: Math.sin(ang) * 0.15 }); }
+    },
+    ui(ctx, st) {
+      const t = st.t, word = (s, x, y, t0, o) => { const a = clamp((t - t0) / 0.28); if (a <= 0) return; const sc = ease.outBack(a); ctx.save(); ctx.globalAlpha = clamp(a * 1.6); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(sc, sc); text(ctx, s, 0, 0, { size: o.size, color: o.color || '#ffffff', stroke: C.ink, sw: o.size * 0.16 }); ctx.restore(); };
+      word('WHAT IF', 1330, 250, 0.45, { size: 78 });
+      word('YOU COULD CHOOSE', 1330, 380, 0.85, { size: 92 });
+      word('YOUR IQ', 1330, 540, 1.45, { size: 168, color: '#ffd23f', rot: -0.03 });
+      word('EVERY DAY?', 1330, 720, 2.2, { size: 120, color: '#7bf0c0', rot: 0.03 });
+      if (t > 2.4) sparkles(ctx, 1330, 700, 330, t, 7);
+    },
+    sfx: [[0.05, 'whoosh_big', 0.6], [0.45, 'pop', 0.6], [0.85, 'pop', 0.6], [1.45, 'pop_big', 0.7], [2.2, 'tada_small', 0.6], [2.3, 'shimmer', 0.5], [0.6, 'tick', 0.5], [1.02, 'tick', 0.5], [1.44, 'tick', 0.5], [1.86, 'tick', 0.5], [-0.5, 'whoosh_out', 0.5]] },
   // ---------------- COLD OPEN ----------------
   { id: 'open', at: 'Your IQ is one thousand', iq: 1000, music: 'eerie', env: 'kitchen', envOpts: { heli: true, t: 0 }, soft: 3, fadeIn: 0.8,
     cam: CU(0.2, 2.2), move: 'in',

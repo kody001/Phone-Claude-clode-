@@ -148,6 +148,14 @@ def steps(d=2.0, rate=1.9, f=90, amp=0.45, wood=False):
     return norm(out, amp)
 
 
+def onestep(k=0, wood=False):
+    """one natural footfall (heel + soft scuff); k alternates left/right foot timbre"""
+    f = 95 if k == 0 else 84
+    st = thump(f, 0.12, 1.0) + bp(noise(0.06), 300, 2000) * env_ad(int(0.06 * SR), 0.002, None, 20) * (0.55 if wood else 0.3)
+    if wood: st = st + bp(noise(0.1), 180, 260) * env_ad(int(0.1 * SR), 0.002, None, 12) * 0.8
+    return norm(st, 0.42 if k == 0 else 0.36)
+
+
 def crowd(d=3.0, n=10, amp=0.4, f0=180, excite=0.0):
     out = np.zeros(int(d * SR))
     for i in range(n):
@@ -344,7 +352,7 @@ def make(name, dur=None):
         'cash': lambda: _st(cash()), 'car_door': lambda: _st(norm(thump(90, 0.3) + click(1200, 0.06, 0.6), 0.7)), 'doorbell': lambda: reverb(_st(norm(np.concatenate([bell(659, 0.5), bell(523, 1.2)]), 0.5)), 1.2, 0.3),
         'handshake': lambda: _st(norm(bp(noise(0.15), 600, 3000) * env_ad(int(0.15 * SR), 0.01, None, 6), 0.35)), 'hair_ruffle': lambda: _st(norm(bp(noise(0.6), 1500, 6000) * (0.5 + 0.5 * np.sin(2 * np.pi * 9 * t_(0.6))), 0.25)), 'shades_on': lambda: _st(norm(click(2500, 0.03, 1) + ding(3136, 0.6, 0.4), 0.5)), 'shades_off': lambda: _st(norm(click(2000, 0.03, 1) + whoosh(0.3, 1000, 5000, 0.5, 0.4), 0.45)),
         'kneel': lambda: _st(thump(120, 0.15, 0.4)), 'sit_thump': lambda: _st(thump(80, 0.3, 0.6)), 'shrug': lambda: _st(norm(whoosh(0.3, 600, 3000, 0.5, 0.3), 0.3)), 'squint': lambda: _st(squeak(2400, 0.1)), 'twitch': lambda: _st(norm(boing(600, 900, 0.1, 0.4), 0.35)), 'peek': lambda: _st(norm(squeak(1400, 0.15) + 0.3 * pop(900), 0.4)),
-        'step': lambda: _st(thump(90, 0.15, 0.4)), 'step_firm': lambda: _st(thump(80, 0.2, 0.6)), 'footsteps': lambda: _st(steps(d or 2.0, 1.9)), 'footsteps_wood': lambda: _st(steps(d or 2.0, 1.9, wood=True)), 'steps_wood': lambda: _st(steps(d or 1.6, 2.2, wood=True)), 'steps_wood_slow': lambda: _st(steps(d or 2.0, 1.2, wood=True, amp=0.35)),
+        'step': lambda: _st(thump(90, 0.15, 0.4)), 'fstep1': lambda: _st(onestep(0)), 'fstep2': lambda: _st(onestep(1)), 'fwood1': lambda: _st(onestep(0, True)), 'fwood2': lambda: _st(onestep(1, True)), 'step_firm': lambda: _st(thump(80, 0.2, 0.6)), 'footsteps': lambda: _st(steps(d or 2.0, 1.9)), 'footsteps_wood': lambda: _st(steps(d or 2.0, 1.9, wood=True)), 'steps_wood': lambda: _st(steps(d or 1.6, 2.2, wood=True)), 'steps_wood_slow': lambda: _st(steps(d or 2.0, 1.2, wood=True, amp=0.35)),
         'run_steps': lambda: _st(steps(d or 2.0, 3.2, 110)), 'run_small': lambda: _st(steps(d or 2.0, 4.0, 140, 0.35)), 'tap_foot': lambda: _st(steps(d or 3.0, 3.0, 150, 0.25)), 'dog_scurry': lambda: _st(steps(1.0, 8, 250, 0.3)),
         'crowd_murmur': lambda: _st(crowd(d or 3.0, 10, 0.3), w=0.6), 'crowd_hall': lambda: _st(crowd(d or 3.0, 8, 0.22), w=0.6), 'crowd_argue': lambda: _st(crowd(d or 4.0, 8, 0.45, 160, 0.6), w=0.6), 'grumble_crowd': lambda: _st(crowd(2.0, 6, 0.35, 120), w=0.6),
         'crowd_ooh': lambda: reverb(_st(norm(sum(voice(glide(f, f * 1.3, 1.0), 1.0, 'u', 0.1) for f in (180, 220, 260, 300, 340)) * np.sin(np.pi * np.linspace(0, 1, int(SR))), 0.45), w=0.6), 1.0, 0.25),

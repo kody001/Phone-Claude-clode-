@@ -1,23 +1,34 @@
 // Shared helpers for the shot list.
 export { W, H, C, clamp, lerp, ease, rr, circle, ell, poly, fillStroke, text, rng, line, mix, rgb, shade, kf, softLayer } from '../engine.js';
-export { idle, talk, walk, walkSpeed, run, ARMS, arms, pose, drift, shake } from '../anim.js';
+export { idle, talk, walk, walkSpeed, run, ARMS, arms, pose, drift, shake, laughPose } from '../anim.js';
 export { look, lookLerp, label, chip, callout, speech, thought, bokeh, dots, burst, voidBg, check, cross, arrow, sparkles, whooshLines, marks, glyphLine, win, pop, inn, io, fadeOut, pulse, blurOverlay } from '../kit.js';
 export { badge, bigDial, dialAngle, alarmClock, sticker, bigGlove, phone, paper, sandwich, pizza, trophy, speedLines, sparkle, cloudFrame, rollNum } from '../props.js';
 export * as I from '../inserts.js';
 export { table, chair, couch, helicopter, car, bus } from '../envs.js';
 export { CAST, crowdSpec, drawChar, drawDog } from '../characters.js';
-import { idle, talk, ARMS } from '../anim.js';
+import { idle, talk, ARMS, laughPose } from '../anim.js';
 import { look } from '../kit.js';
 import { clamp, ease, lerp, rgb, shade } from '../engine.js';
 import { inn, fadeOut } from '../kit.js';
 
 // pose builder: P(t, seed, {arms:'cross', talk:1, ...expression})
 export function P(t, seed = 0, o = {}) {
-  const { arms: an, talking, ...rest } = o;
+  const { arms: an, talking, laughing, ...rest0 } = o;
+  const rest = {}; for (const k in rest0) if (rest0[k] !== undefined) rest[k] = rest0[k];
   const base = idle(t, seed);
   const a = an ? (typeof ARMS[an] === 'function' ? ARMS[an](t) : ARMS[an]) : {};
   const tk = talking ? talk(t, talking === true ? 1 : talking) : {};
-  return { ...base, ...a, ...tk, ...rest };
+  // people talk with their hands and heads: a free hand gestures and the head nods on the beat
+  const k = talking === true ? 1 : (talking || 0);
+  let gest = {};
+  if (k > 0.2 && !an && rest.aR === undefined && !rest.sit) {
+    const g = (Math.sin(t * 2.1 + seed) * 0.5 + 0.5), g2 = Math.abs(Math.sin(t * 3.3 + seed * 1.7));
+    gest = { aR: [24 + g * 30, -30 - g2 * 45], hR: g > 0.55 ? 'open' : 'point' };
+    if (rest.aL === undefined && Math.sin(t * 0.9 + seed) > 0.35) gest = { ...gest, aL: [20 + g2 * 22, -25 - g * 40], hL: 'open' };
+  }
+  const nod = k > 0.2 && rest.headRot === undefined ? { headRot: Math.sin(t * 3.7 + seed) * 2.6 } : {};
+  const lg = laughing ? laughPose(t, laughing === true ? 1 : laughing) : {};
+  return { ...base, ...a, ...tk, ...gest, ...nod, ...lg, ...rest };
 }
 // label alpha envelope within a shot
 export const lab = (st, d0 = 0.15) => inn(st.t, d0, 0.35) * fadeOut(st.t, st.d - 0.25, 0.25);

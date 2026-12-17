@@ -262,9 +262,9 @@ export function busInside(S, o = {}) {
 export function classroom(S, o = {}) {
   const wallC = '#f0e2c4';
   S.floor(-4, -3, 4, 5, { kind: 'tiles', base: '#c7b79a', line: 'rgba(90,70,50,0.25)', s: 0.5, poolX: -1, poolZ: 2 });
-  S.wall({ z: 5, x0: -4, x1: 4 }, { base: wallC, wains: 0.9, wainCol: '#7fa0b8' });
-  S.wall({ x: -4, z0: -3, z1: 5 }, { base: rgb(shade(wallC, -0.06)), wains: 0.9, wainCol: '#6f90a8', side: 0.04 });
-  S.wall({ x: 4, z0: -3, z1: 5 }, { base: rgb(shade(wallC, -0.03)), wains: 0.9, wainCol: '#7fa0b8' });
+  S.wall({ z: 5, x0: -4, x1: 4 }, { base: wallC, wains: 0.9, wainCol: '#7fa0b8' }, { y1: 3 });
+  S.wall({ x: -4, z0: -3, z1: 5 }, { base: rgb(shade(wallC, -0.06)), wains: 0.9, wainCol: '#6f90a8', side: 0.04 }, { y1: 3 });
+  S.wall({ x: 4, z0: -3, z1: 5 }, { base: rgb(shade(wallC, -0.03)), wains: 0.9, wainCol: '#7fa0b8' }, { y1: 3 });
   S.ceiling(-4, -3, 4, 5, 3, '#f4efe6');
   // board
   S.decal({ z: 5 }, -2.2, 1.0, 4.4, 1.5, (ctx, pw, ph) => { ctx.fillStyle = '#8a5a34'; ctx.fillRect(0, 0, pw, ph); ctx.fillStyle = '#2f5d4a'; ctx.fillRect(10, 10, pw - 20, ph - 20); ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(10, 10, pw - 20, ph - 20); if (o.board) o.board(ctx, pw, ph); ctx.fillStyle = '#8a5a34'; ctx.fillRect(0, ph - 14, pw, 14); });
@@ -284,9 +284,9 @@ export function classroom(S, o = {}) {
 export function cafeteria(S, o = {}) {
   const wallC = '#f4d7a6';
   S.floor(-5, -3, 5, 6, { kind: 'checker', a: '#e9e1cf', b: '#c95a4a', s: 0.5, base: '#ddd', poolZ: 2 });
-  S.wall({ z: 6, x0: -5, x1: 5 }, { base: wallC, wains: 1.0, wainCol: '#e2914a' });
-  S.wall({ x: -5, z0: -3, z1: 6 }, { base: rgb(shade(wallC, -0.06)), wains: 1.0, wainCol: '#d6853e', side: 0.04 });
-  S.wall({ x: 5, z0: -3, z1: 6 }, { base: rgb(shade(wallC, -0.03)), wains: 1.0, wainCol: '#e2914a' });
+  S.wall({ z: 6, x0: -5, x1: 5 }, { base: wallC, wains: 1.0, wainCol: '#e2914a' }, { y1: 3.2 });
+  S.wall({ x: -5, z0: -3, z1: 6 }, { base: rgb(shade(wallC, -0.06)), wains: 1.0, wainCol: '#d6853e', side: 0.04 }, { y1: 3.2 });
+  S.wall({ x: 5, z0: -3, z1: 6 }, { base: rgb(shade(wallC, -0.03)), wains: 1.0, wainCol: '#e2914a' }, { y1: 3.2 });
   S.ceiling(-5, -3, 5, 6, 3.2, '#f4efe6');
   S.decal({ z: 6 }, -1.5, 2.2, 3, 0.55, (ctx, pw, ph) => { ctx.fillStyle = '#3aa39b'; rr(ctx, 0, 0, pw, ph, 12); ctx.fill(); text(ctx, 'CAFETERIA', pw / 2, ph / 2 + 2, { size: ph * 0.55, color: '#fff' }); });
   for (let k = 0; k < 2; k++) windowOnWall(S, { x: 5 }, -1.5 + k * 3, 1.2, 1.8, 1.4, { curtains: null });
@@ -300,9 +300,9 @@ export function cafeteria(S, o = {}) {
 export function hallway(S, o = {}) {
   const wallC = '#efe2c8';
   S.floor(-2.2, -3, 2.2, 14, { kind: 'checker', a: '#e8e2d4', b: '#5f8fbf', s: 0.55, base: '#ccc', poolZ: 5 });
-  S.wall({ x: -2.2, z0: -3, z1: 14 }, { base: wallC, side: 0.04 });
-  S.wall({ x: 2.2, z0: -3, z1: 14 }, { base: rgb(shade(wallC, -0.03)) });
-  S.wall({ z: 14, x0: -2.2, x1: 2.2 }, { base: '#e7d6b4' });
+  S.wall({ x: -2.2, z0: -3, z1: 14 }, { base: wallC, side: 0.04 }, { y1: 3 });
+  S.wall({ x: 2.2, z0: -3, z1: 14 }, { base: rgb(shade(wallC, -0.03)) }, { y1: 3 });
+  S.wall({ z: 14, x0: -2.2, x1: 2.2 }, { base: '#e7d6b4' }, { y1: 3 });
   S.ceiling(-2.2, -3, 2.2, 14, 3, '#f4efe6');
   S.q([-2.0, 1, 5], () => { for (let z = -1; z < 12; z += 0.42) { S.box(-2.0, 0, z + 0.21, 0.4, 1.85, 0.4, Math.round(z / 0.42) % 2 ? '#3f6fd8' : '#3a5fc0', { noq: true }); } });
   door(S, { x: 2.2 }, 2.0, 1.0, 2.1, '#e2914a', o.doorOpen); door(S, { x: 2.2 }, 7.0, 1.0, 2.1, '#e2914a');

@@ -147,18 +147,25 @@ export function grade(ctx, { warmth = 1, vignette = 1, bloom = 1, lift = 1 } = {
     ctx.imageSmoothingEnabled = true; ctx.drawImage(_bloom, 0, 0, W, H);
     ctx.globalAlpha = 1;
   }
-  // warm highlights / plum shadows (split-tone)
+  // warm highlights (split-tone), very light shadow lift
   ctx.globalCompositeOperation = 'soft-light';
-  ctx.fillStyle = `rgba(255,186,110,${0.16 * warmth})`; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = `rgba(255,180,100,${0.12 * warmth})`; ctx.fillRect(0, 0, W, H);
   ctx.globalCompositeOperation = 'screen';
-  ctx.fillStyle = `rgba(34,16,52,${0.13 * lift})`; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = `rgba(34,16,52,${0.025 * lift})`; ctx.fillRect(0, 0, W, H);
   // vignette
   ctx.globalCompositeOperation = 'multiply';
-  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.05);
-  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, `rgba(${lerp(255, 150, vignette)},${lerp(255, 128, vignette)},${lerp(255, 160, vignette)},1)`);
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 1.08);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, `rgba(${lerp(255, 170, vignette)},${lerp(255, 150, vignette)},${lerp(255, 175, vignette)},1)`);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // rich, punchy colour like the reference: more saturation and contrast, deeper midtones
+  if (!_gbuf) _gbuf = makeCanvas(W, H);
+  const gb = _gbuf.getContext('2d'); gb.globalCompositeOperation = 'copy'; gb.drawImage(ctx.canvas, 0, 0);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'copy';
+  ctx.filter = `saturate(${GRADE.sat}) contrast(${GRADE.con}) brightness(${GRADE.bri})`; ctx.drawImage(_gbuf, 0, 0); ctx.filter = 'none';
   ctx.restore();
 }
+let _gbuf = null;
+export const GRADE = { sat: 1.35, con: 1.16, bri: 0.88 };
 
 // soft-focus helper: render fn into a reduced canvas and draw it back blurred
 const _soft = {};

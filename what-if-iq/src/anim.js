@@ -12,12 +12,14 @@ export const STEP_HZ = 0.95;            // gait cycles per second (two steps per
 export const STRIDE_M = 0.62;            // metres travelled per gait cycle (matches the leg swing, so feet do not slide)
 export function walk(t, dir = 1, extra = {}) {
   const ph = t * Math.PI * 2 * STEP_HZ * (extra.rate || 1);
-  return { gait: { ph, dir, amt: extra.amt ?? 1 }, look: dir * 0.35, t, ...extra };
+  const yaw = extra.yaw ?? (extra.look !== undefined ? extra.look : dir * 0.78);
+  return { gait: { ph, dir, amt: extra.amt ?? 1 }, t, ...extra, yaw };
 }
 export const walkSpeed = (rate = 1) => STEP_HZ * STRIDE_M * rate; // m/s that matches the leg motion (no foot sliding)
 export function run(t, dir = 1, extra = {}) { // a brisk human jog, still no cartoon flailing
   const ph = t * Math.PI * 2 * 1.45;
-  return { gait: { ph, dir, amt: 1.35 }, look: dir * 0.35, lean: dir * 0.04, t, ...extra };
+  const yaw = extra.yaw ?? (extra.look !== undefined ? extra.look : dir * 0.8);
+  return { gait: { ph, dir, amt: 1.35 }, lean: dir * 0.04, t, ...extra, yaw };
 }
 // arm presets
 export const ARMS = {
@@ -41,6 +43,12 @@ export const ARMS = {
   type: t => ({ aL: [25, -95 + Math.sin(t * 20) * 6], aR: [25, -95 + Math.sin(t * 22 + 1) * 6], hL: 'point', hR: 'point' }),
   clap: t => { const k = Math.abs(Math.sin(t * 9)); return { aL: [35, -100 + k * 25], aR: [35, -100 + k * 25], hL: 'open', hR: 'open' }; },
 };
+// a real belly laugh: head tipped back, shoulders bouncing, one hand on the stomach
+export function laughPose(t, amt = 1) {
+  const b = Math.abs(Math.sin(t * 15));
+  return { eyes: 'happy', mouth: 'laugh', talk: b * amt, bob: (b * 0.035 - 0.01) * amt, headRot: (-7 + Math.sin(t * 15) * 2.5) * amt, headY: -0.03 * b * amt,
+    aL: [18, -105], hL: 'open', aR: [28 + b * 6, -55 - b * 10], hR: 'open', browUp: 0.6 };
+}
 export const arms = (name, t) => (typeof ARMS[name] === 'function' ? ARMS[name](t) : ARMS[name]);
 export const pose = (...parts) => Object.assign({}, ...parts);
 

@@ -110,12 +110,12 @@ export const B = [
   // laces + Maya
   { at: 'Then your laces come undone', bg(ctx, st) { ctx.fillStyle = '#a8703f'; ctx.fillRect(0, 0, W, H); for (let k = 0; k < 8; k++) { ctx.fillStyle = k % 2 ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.05)'; ctx.fillRect(0, k * 140, W, 138); } }, move: 'in',
     draw(ctx, st) { I.shoe(ctx, W / 2, 700, 300, { letter: false, untied: seg(st.t, 0.2, 1.0, 0, 1, ease.outBack) }); }, sfx: [[0.2, 'unzip', 0.6]] },
-  { at: 'Then your laces come undone', frac: 0.42, env: 'living', cam: look(0.0, 0.8, 2.4, 3.4, 0, 8, 46), move: 'in',
+  { at: 'Then your laces come undone', frac: 0.42, env: 'living', cam: look(0.0, 0.92, 2.4, 3.6, 0, 6, 46), move: 'in',
     draw(ctx, st, h) { h.char('cody', 0.4, 2.6, P(st.t, 1, { eyes: 'open', mouth: 'flat', look: -0.5, lookY: 0.5 })); h.char('maya', -0.45, 2.3, P(st.t, 5, { kneel: true, eyes: 'focus', brows: 'focus', mouth: 'flat', aL: [40, -60], aR: [45, -60], hL: 'point', hR: 'open', look: 0.6, lookY: 0.4 })); }, sfx: [] },
   { at: 'Bunny ears, she says', bg(ctx, st) { ctx.fillStyle = '#a8703f'; ctx.fillRect(0, 0, W, H); }, move: 'in',
     draw(ctx, st) { const stg = Math.min(4, Math.floor(seg(st.t, 0.1, st.d * 0.95, 0, 4.99, ease.lin))); I.bunnyLaces(ctx, W / 2 - 120, H / 2 + 60, 380, stg, st.t); },
     ui(ctx, st) { ['BUNNY EARS', 'AROUND THE TREE', 'INTO THE HOLE'].forEach((s, i) => chip(ctx, 1480, 300 + i * 170, s, { size: 46, a: pop(st.t, st.d * (0.05 + i * 0.32)), bg: i === 2 ? '#ffd23f' : '#ffffff' })); }, sfx: [[0.1, 'pop', 0.5], [1.0, 'pop', 0.5], [2.0, 'pop', 0.5], [-0.5, 'tie', 0.5]] },
-  { at: 'She makes you practice six times', env: 'living', cam: look(0.0, 0.85, 2.4, 3.6, 0, 7, 46), move: 'in',
+  { at: 'She makes you practice six times', env: 'living', cam: look(0.0, 0.95, 2.4, 3.7, 0, 6, 46), move: 'in',
     draw(ctx, st, h) { const proud = st.t > st.d * 0.45; h.char('cody', 0.4, 2.6, P(st.t, 1, { eyes: 'happy', mouth: 'smile' })); h.char('maya', -0.5, 2.3, P(st.t, 5, proud ? { eyes: 'happy', brows: 'raised', mouth: 'grin', arms: 'hips' } : { kneel: true, eyes: 'focus', mouth: 'flat', aL: [40, -60], aR: [45, -60], hL: 'point', hR: 'open', look: 0.6, lookY: 0.4 }), { after: (c, a, R) => { if (proud) sparkles(c, a.head[0], a.head[1], R * 2, st.t, 7); } }); },
     ui(ctx, st) { const n = Math.min(6, Math.floor(st.t / (st.d * 0.45 / 6)) + 1); for (let k = 0; k < n; k++) { ctx.strokeStyle = C.ink; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); if (k < 5 && k !== 4) { ctx.moveTo(1460 + k * 50, 120); ctx.lineTo(1460 + k * 50, 250); } else if (k === 4) { ctx.moveTo(1430, 230); ctx.lineTo(1660, 140); } else { ctx.moveTo(1720, 120); ctx.lineTo(1720, 250); } ctx.stroke(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 8; ctx.stroke(); } }, sfx: [[0.1, 'tick', 0.4], [0.5, 'tick', 0.4], [0.9, 'tick', 0.4], [1.3, 'tick', 0.4], [1.7, 'tick', 0.4], [2.1, 'tick', 0.5], [-2.6, 'tada_small', 0.6]] },
   // dinner

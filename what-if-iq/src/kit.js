@@ -15,7 +15,7 @@ export const pulse = (t, f = 1.5) => 0.5 + 0.5 * Math.sin(t * Math.PI * 2 * f);
 export function look(tx, ty, tz, dist, yaw = 0, pitch = 4, fov = 50) {
   const y = yaw * Math.PI / 180, p = pitch * Math.PI / 180;
   const fx = Math.sin(y) * Math.cos(p), fy = -Math.sin(p), fz = Math.cos(y) * Math.cos(p);
-  return { x: tx - fx * dist, y: ty - fy * dist, z: tz - fz * dist, yaw, pitch, fov };
+  return { x: tx - fx * dist, y: ty - fy * dist, z: tz - fz * dist, yaw, pitch, fov, tx, ty, tz, dist };
 }
 // animated framing: lerp between two look() configs
 export function lookLerp(a, b, k) { const o = {}; for (const key of Object.keys(a)) o[key] = lerp(a[key], b[key], k); return o; }
@@ -93,7 +93,17 @@ export function thought(ctx, x, y, w, h, { tx = null, ty = null, a = 1, fill = '
 
 // ---------- backgrounds ----------
 // soft bokeh backdrop (reference: UI inserts over a blurred warm room)
+// push pale backdrop colours toward the reference's rich, saturated look
+export function rich(c, sk = 1.5, lk = 0.86) {
+  let [r, g, b] = hex(c).map(v => v / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, sat = 0; const l = (mx + mn) / 2;
+  if (mx !== mn) { const d = mx - mn; sat = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; }
+  sat = Math.min(0.9, sat * sk + 0.1); const L = l * lk;
+  const q = L < 0.5 ? L * (1 + sat) : L + sat - L * sat, p = 2 * L - q;
+  const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < 1 / 2 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  return `rgb(${Math.round(f(h + 1 / 3) * 255)},${Math.round(f(h) * 255)},${Math.round(f(h - 1 / 3) * 255)})`;
+}
 export function bokeh(ctx, t = 0, { top = '#f2c58a', bot = '#c98a6a', seed = 3, n = 26, tint = '#fff3d6' } = {}) {
+  top = rich(top); bot = rich(bot);
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bot); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const r = rng(seed); ctx.save(); ctx.globalCompositeOperation = 'screen';
   for (let k = 0; k < n; k++) { const x = r() * W + Math.sin(t * 0.3 + k) * 20, y = r() * H + Math.cos(t * 0.25 + k) * 14, s = 40 + r() * 140; const gg = ctx.createRadialGradient(x, y, 0, x, y, s); const c = hex(tint); gg.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${0.18 + r() * 0.2})`); gg.addColorStop(0.7, `rgba(${c[0]},${c[1]},${c[2]},0.08)`); gg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gg; ctx.fillRect(x - s, y - s, s * 2, s * 2); }
@@ -101,6 +111,7 @@ export function bokeh(ctx, t = 0, { top = '#f2c58a', bot = '#c98a6a', seed = 3, 
 }
 // dotted paper / desk backdrop for flat cards
 export function dots(ctx, { bg = '#efe6f8', dot = 'rgba(120,90,180,0.18)', step = 46, ox = 0 } = {}) {
+  bg = rich(bg, 1.6, 0.9);
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.fillStyle = dot;
   for (let y = step / 2; y < H; y += step) for (let x = (ox % step) + step / 2 - step; x < W + step; x += step) { circle(ctx, x, y, 3.2); ctx.fill(); }
 }
