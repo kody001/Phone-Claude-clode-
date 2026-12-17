@@ -1,0 +1,13 @@
+import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
+import { setCanvasFactory } from '../src/engine.js';
+import { fileURLToPath } from 'url'; import path from 'path';
+const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'fonts');
+GlobalFonts.registerFromPath(path.join(dir, 'Fredoka_700Bold.ttf'), 'Fredoka');
+GlobalFonts.registerFromPath(path.join(dir, 'Fredoka_600SemiBold.ttf'), 'Fredoka');
+GlobalFonts.registerFromPath(path.join(dir, 'Fredoka_500Medium.ttf'), 'Fredoka');
+GlobalFonts.registerFromPath(path.join(dir, 'Nunito_900Black.ttf'), 'Nunito');
+GlobalFonts.registerFromPath(path.join(dir, 'Nunito_800ExtraBold.ttf'), 'Nunito');
+GlobalFonts.registerFromPath(path.join(dir, 'Nunito_700Bold.ttf'), 'Nunito');
+GlobalFonts.registerFromPath(path.join(dir, 'PatrickHand_400Regular.ttf'), 'Patrick Hand');
+setCanvasFactory((w, h) => createCanvas(w, h));
+export { createCanvas };

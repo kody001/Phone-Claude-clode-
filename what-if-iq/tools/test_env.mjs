@@ -1,0 +1,18 @@
+import { createCanvas } from './node_host.mjs';
+import { W, H, Cam, grade } from '../src/engine.js';
+import { Set3 } from '../src/world.js';
+import { ENVS } from '../src/envs.js';
+import { drawChar } from '../src/characters.js';
+import { badge } from '../src/props.js';
+import fs from 'fs';
+const [env, cx, cy, cz, yaw, pitch, fov, chx, chz, out, extra] = process.argv.slice(2);
+const c = createCanvas(W, H), ctx = c.getContext('2d');
+const cam = new Cam({ x: +cx, y: +cy, z: +cz, yaw: +yaw, pitch: +pitch, fov: +fov });
+const S = new Set3(ctx, cam);
+let t0 = Date.now();
+ENVS[env](S, extra ? JSON.parse(extra) : {});
+S.bill(+chx, 0, +chz, (ctx, x, y, s) => { const a = drawChar(ctx, 'cody', x, y, 0.31 * s, { eyes: 'smug', mouth: 'smirk', aR: [20, -60] }); badge(ctx, a.top[0], a.top[1] - 0.12 * s, 115, 0.31 * s); });
+S.flush();
+grade(ctx);
+console.log('ms', Date.now() - t0);
+fs.writeFileSync(out, c.toBuffer('image/png'));
