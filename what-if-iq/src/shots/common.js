@@ -8,7 +8,7 @@ export { table, chair, couch, helicopter, car, bus } from '../envs.js';
 export { CAST, crowdSpec, drawChar, drawDog } from '../characters.js';
 import { idle, talk, ARMS } from '../anim.js';
 import { look } from '../kit.js';
-import { clamp, ease, lerp } from '../engine.js';
+import { clamp, ease, lerp, rgb, shade } from '../engine.js';
 import { inn, fadeOut } from '../kit.js';
 
 // pose builder: P(t, seed, {arms:'cross', talk:1, ...expression})
@@ -82,4 +82,15 @@ export function bedTop(ctx, st, h, { eyes = 'closed', mouth = 'smile', night = t
   ctx.restore();
   if (night) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(80,90,170,0.45)'; ctx.fillRect(0, 0, _W, _H); ctx.restore(); }
   return { head: [a.head[0], a.head[1] + 150, a.head[2]] };
+}
+
+// A pupil seen from behind, sitting on a school chair at the desk at (x, deskZ): the chair back hides the hips so they read as seated.
+export function seatedBack(h, spec, x, deskZ, pose, o = {}) {
+  const z = deskZ - 0.45, zb = z - 0.2, col = o.col || '#c98b52', leg = '#8a8fa6';
+  h.char(spec, x, z, { ...pose, sit: true, view: 'back' }, { y: 0.07 });
+  h.S.q([x, 0.4, zb - 0.05], () => {
+    for (const dx of [-1, 1]) h.S.box(x + dx * 0.2, 0, zb, 0.035, 0.52, 0.035, leg, { noq: true });
+    h.S.box(x, 0.26, zb + 0.06, 0.46, 0.04, 0.14, col, { noq: true });
+    h.S.box(x, 0.5, zb, 0.48, 0.3, 0.035, col, { noq: true, top: rgb(shade(col, 0.08)) });
+  });
 }
